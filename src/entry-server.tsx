@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { AppProviders, AppRoutes } from "./App";
+import { ScrollToTop } from "./components/ScrollToTop";
 import { BLOG_POSTS, faqsOf, wordCountOf } from "./data/blogs";
 import { DERIVED_LASTMOD, withBrand } from "./lib/seo";
 import { schemaImage } from "./lib/images";
@@ -321,8 +322,9 @@ export function pageSchema(siteUrl: string): Record<string, object[]> {
  */
 export function render(url: string): string {
   return renderToString(
-    <AppProviders withToasters={false}>
+    <AppProviders>
       <StaticRouter location={url}>
+        <ScrollToTop />
         <AppRoutes />
       </StaticRouter>
     </AppProviders>

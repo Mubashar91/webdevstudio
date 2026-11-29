@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import type { PropsWithChildren } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -119,29 +120,28 @@ export const AppRoutes = () => (
   </Routes>
 );
 
-/**
- * Providers shared by the client and the prerenderer. `withToasters` is off
- * during prerendering: the toast portals render no crawlable content and only
- * add markup to every static page.
- */
-export const AppProviders = ({
-  children,
-  withToasters = true,
-}: {
-  children: React.ReactNode;
-  withToasters?: boolean;
-}) => {
+function AppNotifications() {
+  // The prerender and the initial browser render both omit the notification
+  // containers. Mount them after React has attached to the existing page.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) return null;
+  return (
+    <>
+      <Toaster />
+      <Sonner />
+    </>
+  );
+}
+
+export const AppProviders = ({ children }: PropsWithChildren) => {
   const queryClient = new QueryClient();
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        {withToasters && (
-          <>
-            <Toaster />
-            <Sonner />
-          </>
-        )}
         {children}
+        <AppNotifications />
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -168,7 +168,7 @@ export const Services = ({
     : services.filter((s) => s.proof.href !== "/services/website-maintenance");
 
   return (
-    <section id="services" className="py-32 relative overflow-hidden">
+    <section id="services" className={`relative overflow-hidden ${aboveFold ? "pb-20 pt-12 md:py-32" : "py-32"}`}>
       <div className="absolute inset-0 dot-grid opacity-[0.15] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-primary/6 rounded-full blur-[160px] pointer-events-none" />
 

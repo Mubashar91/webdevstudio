@@ -176,6 +176,7 @@ const BlogDetail = () => {
                 month: "long",
                 day: "numeric",
                 year: "numeric",
+                timeZone: "UTC",
               })}
             </span>
             <span className="inline-flex items-center gap-1">

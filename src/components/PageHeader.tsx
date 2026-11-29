@@ -92,7 +92,7 @@ export const PageHeader = ({
       )}
 
       {footnote && (
-        <p className="text-sm text-muted-foreground/80 leading-relaxed max-w-2xl mt-5">
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl mt-5">
           {footnote}
         </p>
       )}

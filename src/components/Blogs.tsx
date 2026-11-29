@@ -85,6 +85,7 @@ export const Blogs = ({ compactHeader = false, aboveFold = false }: BlogsProps) 
                       month: "short",
                       day: "numeric",
                       year: "numeric",
+                      timeZone: "UTC",
                     })}
                   </span>
                   <span className="inline-flex items-center gap-1">

@@ -95,7 +95,8 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
 
   // text-base on mobile: iOS Safari zooms the viewport when a focused
   // field is under 16px and never zooms back out.
-  const inputCls = "text-base md:text-sm bg-background/50 border-border/50 focus:border-primary focus-visible:ring-1 focus-visible:ring-primary h-11 rounded-xl transition-all duration-200 placeholder:text-muted-foreground/70";
+  const fieldClass = "text-base md:text-sm bg-background/50 border-muted-foreground/75 focus:border-primary focus-visible:ring-1 focus-visible:ring-primary rounded-xl transition-colors duration-200";
+  const inputClass = `${fieldClass} h-11`;
 
   // scroll-mt-20 matches the fixed nav's height (pt-20 on <main>), so the
   // "Send a message" anchor in the page header lands the form below the
@@ -162,11 +163,11 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label htmlFor="name" className="text-sm font-bold text-foreground/75">Your Name</label>
-                    <Input id="name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="John Doe" required className={inputCls} />
+                    <Input id="name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="John Doe" required className={inputClass} />
                   </div>
                   <div className="space-y-1.5">
                     <label htmlFor="email" className="text-sm font-bold text-foreground/75">Email Address</label>
-                    <Input id="email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="john@example.com" required className={inputCls} />
+                    <Input id="email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="john@example.com" required className={inputClass} />
                   </div>
                 </div>
 
@@ -176,8 +177,7 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
                     id="projectType"
                     value={form.projectType}
                     onChange={e => setForm({ ...form, projectType: e.target.value })}
-                    className="w-full h-11 rounded-xl border border-border/50 bg-background/50 px-3 text-base md:text-sm
-                      focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all duration-200"
+                    className={`${fieldClass} h-11 w-full border px-3 focus:outline-none focus:ring-1 focus:ring-primary`}
                   >
                     {/* Named by what the buyer wants, not by the stack that
                         delivers it. "MERN Application / Node.js Backend /
@@ -210,7 +210,7 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
                     placeholder="Tell me about your project, goals, and requirements..."
                     rows={5}
                     required
-                    className="bg-background/50 border-border/50 focus:border-primary focus-visible:ring-1 focus-visible:ring-primary rounded-xl resize-none transition-all duration-200 placeholder:text-muted-foreground/70 text-base md:text-sm"
+                    className={`${fieldClass} resize-none`}
                   />
                 </div>
 
@@ -219,13 +219,13 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
                     <label htmlFor="budget" className="text-sm font-bold text-foreground/75">
                       Budget <span className="text-muted-foreground font-normal">(optional)</span>
                     </label>
-                    <Input id="budget" value={form.budget} onChange={e => setForm({ ...form, budget: e.target.value })} placeholder="e.g. $1,000 – $3,000" className={inputCls} />
+                    <Input id="budget" value={form.budget} onChange={e => setForm({ ...form, budget: e.target.value })} placeholder="e.g. $1,000 – $3,000" className={inputClass} />
                   </div>
                   <div className="space-y-1.5">
                     <label htmlFor="timeline" className="text-sm font-bold text-foreground/75">
                       Timeline <span className="text-muted-foreground font-normal">(optional)</span>
                     </label>
-                    <Input id="timeline" value={form.timeline} onChange={e => setForm({ ...form, timeline: e.target.value })} placeholder="e.g. 4–6 weeks" className={inputCls} />
+                    <Input id="timeline" value={form.timeline} onChange={e => setForm({ ...form, timeline: e.target.value })} placeholder="e.g. 4–6 weeks" className={inputClass} />
                   </div>
                 </div>
 
