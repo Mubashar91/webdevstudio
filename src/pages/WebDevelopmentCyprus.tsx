@@ -159,8 +159,9 @@ const WebDevelopmentCyprus = () => {
               <figcaption className="p-6">
                 <h2 className="text-xl font-bold mb-3">Salon website design: MK Nails &amp; Beauty</h2>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  A live website for a salon with branches in Larnaca and Nicosia.
-                  Visitors can explore treatments and choose the booking link for their branch.
+                  One salon website serving two branches in Larnaca and Nicosia.
+                  Each branch has its own booking link on the homepage, and visitors
+                  can browse treatments before choosing where to book.
                 </p>
                 <Link to="/projects/mk-nails-beauty" className="text-primary font-semibold hover:underline underline-offset-4">
                   See the project and screenshots →

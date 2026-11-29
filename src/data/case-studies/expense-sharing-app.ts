@@ -42,8 +42,9 @@ export const expenseSharingApp: CaseStudy = {
   // and expense count you actually tested at, and the snapshot you'd add past
   // it. That number is yours; the shape of the answer is above.
   hardPart: null,
-  outcome: null,
+  outcome:
+    "The app covers 2 mobile platforms, iOS and Android. Both use the same transaction history to show group balances and settlements.",
   retrospective: null,
   screenshots: [],
-  updatedAt: "2026-08-09",
+  updatedAt: "2026-11-29",
 };

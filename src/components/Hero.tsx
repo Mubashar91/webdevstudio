@@ -260,7 +260,7 @@ export const Hero = () => {
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-start
                 gap-6 animate-fade-in">
                 <p className="text-xs text-white/40 font-medium">
-                  Working with clients in{" "}
+                  Web development in{" "}
                   {regions.map((r, i) => (
                     <span key={r.to}>
                       <Link

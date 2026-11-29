@@ -278,6 +278,12 @@ const PerformanceCoreWebVitals = () => {
             <p className="text-muted-foreground mb-6 leading-relaxed">
               Speed optimization works best as part of broader development. You might also need a new site or app built.
             </p>
+            <p className="text-sm text-muted-foreground mb-6">
+              Built this way{" · "}
+              <Link to="/projects/software-house-website" className="text-primary font-semibold hover:underline underline-offset-4">
+                Software house website with performance-conscious animation
+              </Link>
+            </p>
             <div className="grid md:grid-cols-2 gap-4">
               <Link to="/services/business-marketing-websites" className="p-4 rounded-lg border border-border/50 hover:border-primary/35 transition-colors group">
                 <h3 className="font-bold mb-1 group-hover:text-primary transition-colors">Business & Marketing Websites</h3>

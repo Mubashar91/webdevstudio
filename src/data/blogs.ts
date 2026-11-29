@@ -8,12 +8,6 @@
  * that hard to fix without hacks.
  */
 
-// The Cyprus cost guide quotes prices in EUR while the rest of the site quotes
-// USD. Both come from one rate in site.config.mjs so this post and
-// /web-development-cyprus can't drift into two different price stories — the
-// exact inconsistency an SEO audit found between them.
-import { CYPRUS_EUR_APP_FROM, CYPRUS_EUR_FROM } from "@/lib/site.config.mjs";
-
 /**
  * `text` and list `items` support two inline markers, rendered by
  * `renderInline()` in BlogDetail: `**bold**` and `[label](/path)`. Everything
@@ -1052,7 +1046,7 @@ const Job = new Schema({
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=450&fit=crop",
     category: "Business",
     publishedAt: "2026-08-07",
-    updatedAt: "2026-11-15",
+    updatedAt: "2026-11-29",
     tags: ["Website Cost", "New Zealand", "Small Business"],
     content: [
       {
@@ -1185,14 +1179,10 @@ const Job = new Schema({
         type: "p",
         text: "The most common cause of overrun isn't development. It's content — the photos, the service descriptions, the team bios. If you want the timeline to hold, have the words ready before the build starts.",
       },
-      { type: "h2", text: "Where does WebDevStudio sit?" },
+      { type: "h2", text: "How to compare build-only and full-service quotes" },
       {
         type: "p",
-        text: "I build in React and TypeScript rather than WordPress, and I work remotely from Pakistan with NZ clients. Fixed price from **USD $900** for a marketing site and **USD $2,500** for a web application, invoiced in NZD if you prefer. At current rates that puts a marketing site at roughly NZ$1,500 — the bottom of the local band rather than below it.",
-      },
-      {
-        type: "p",
-        text: "I'd rather be straight about the trade-off than pretend there isn't one. At that price you are buying **build quality, not a full-service agency**: you supply the copy and photos, and you get a fast, accessible, well-structured site with a fixed number agreed before anything starts. If you need someone to write your service pages, interview your customers and run your Google Ads, a local studio at $5,000 is a genuinely different and better-fitting purchase.",
+        text: "A build-only quote assumes you supply the copy and photos. A full-service quote may include interviews, copywriting and help with the launch. Get the inclusions in writing so you can compare the total cost of getting the site live.",
       },
       {
         type: "p",
@@ -1235,18 +1225,13 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Book a free 30-minute call and you'll get a fixed written quote — scope and price agreed before any work begins.",
+        text: "For a fixed-price example and what's included, see the [web development options for New Zealand businesses](/web-development-new-zealand).",
       },
     ],
   },
   {
     slug: "website-cost-cyprus-2026",
-    updatedAt: "2026-11-15",
-    serviceCta: {
-      text: `Ready to price your own project? See the Cyprus website package from approximately €${CYPRUS_EUR_FROM} and a live salon project.`,
-      label: "See Cyprus web design packages",
-      href: "/web-development-cyprus",
-    },
+    updatedAt: "2026-11-29",
     title: "How Much Does a Website Cost in Cyprus in 2026?",
     excerpt:
       "Real 2026 Cyprus web design prices: €800–€3,500 for most business sites. What each band buys in Limassol and Nicosia, plus the multilingual cost nobody quotes.",
@@ -1363,14 +1348,10 @@ const Job = new Schema({
         type: "p",
         text: "A simple Cyprus site takes about **three weeks**. An online store or an integration-heavy build should be given at least two months. Add time for each additional language — realistically a week or more per language once content is being written rather than translated.",
       },
-      { type: "h2", text: "Where does WebDevStudio sit?" },
+      { type: "h2", text: "What a build-only quote covers" },
       {
         type: "p",
-        text: "I'm a remote React and MERN developer working with Cyprus clients from Pakistan, with a 2–3 hour time zone gap that gives genuine live overlap most afternoons rather than pure async hand-offs.",
-      },
-      {
-        type: "p",
-        text: `Pricing starts at roughly **€${CYPRUS_EUR_FROM}** for a marketing site and **€${CYPRUS_EUR_APP_FROM.toLocaleString("en-US")}** for a web application — invoiced as USD $900 and USD $2,500, or in EUR if you prefer, fixed before work starts. That puts the entry price at the bottom of the local band above. The honest framing: that's build capacity, not a full-service agency. You supply the copy; I build something fast, accessible and structured properly for search. If you need Greek and Russian copywriting, brand work and ongoing SEO, a local Limassol or Nicosia studio at €2,500+ is a different and more complete purchase.`,
+        text: "Check who supplies the text, translations and photos. A build-only quote may assume you provide all three. Price any work you still need separately before comparing it with a studio quote that includes copywriting, branding or ongoing SEO.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "How much does a small business website cost in Cyprus?" },
@@ -1409,7 +1390,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Ready to turn these figures into a project scope? [See my Cyprus web design package and a live client project](/web-development-cyprus), then [request a fixed written quote](/contact). Scope and price are agreed before any work begins.",
+        text: "For an example of a starting price with a written list of inclusions, see [web development Cyprus](/web-development-cyprus).",
       },
     ],
   },
@@ -3084,6 +3065,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
   },
   {
     slug: "website-redesign-cost-new-zealand",
+    updatedAt: "2026-11-29",
     // 43 chars, so withBrand() still fits the brand inside 62.
     title: "Website Redesign Cost in New Zealand (2026)",
     excerpt:
@@ -3298,7 +3280,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       },
       {
         type: "p",
-        text: "If you're mid-comparison right now, send me the brief you're sending everyone else and I'll tell you whether the scope makes sense and what a fair number looks like for it — including when I think you'd be better served elsewhere. Still deciding whether a redesign is the right move at all? [Should you fix your website or build a new one](/blogs/fix-or-rebuild-website) works through that question first. [Get in touch](/contact), or [see recent work](/projects).",
+        text: "Still deciding whether a redesign is the right move? [Should you fix your website or build a new one](/blogs/fix-or-rebuild-website) works through that decision. If a rebuild is in scope, see [web design and development in New Zealand](/web-development-new-zealand) for what a fixed-price build includes.",
       },
     ],
   },
@@ -3782,6 +3764,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
   },
   {
     slug: "annual-website-maintenance-costs-nz",
+    updatedAt: "2026-11-29",
     title: "Annual Website Maintenance Costs in NZ (2026)",
     excerpt:
       "What a NZ website costs to keep running each year — hosting, domain, SSL, plugins, updates and support — with three annual budgets and what a plan must include.",
@@ -4029,7 +4012,7 @@ updates:
       },
       {
         type: "p",
-        text: "Inherited a site nobody has touched in two years? Send me the URL and I'll tell you what state it's actually in: what's outdated, what's exposed, and what it would take to make it safe — and if you can't reach whoever built it, [taking over a website from another developer](/blogs/take-over-existing-website-developer) is the place to start. No charge for the look. [Get in touch](/contact), or see [my own maintenance plans](/services/website-maintenance) if you'd rather compare against a fixed monthly number.",
+        text: "If you can't reach whoever built the site, start with [taking over a website from another developer](/blogs/take-over-existing-website-developer). If you're budgeting for a rebuild as well as upkeep, see [web development for New Zealand businesses](/web-development-new-zealand) for build scope and pricing.",
       },
     ],
   },
@@ -7841,12 +7824,7 @@ PEOPLE
   },
   {
     slug: "web-developer-cyprus-what-to-look-for",
-    updatedAt: "2026-11-15",
-    serviceCta: {
-      text: "Ready to hire? Compare the starting package, project example and remote working arrangements for Cyprus businesses.",
-      label: "Explore Cyprus web design",
-      href: "/web-development-cyprus",
-    },
+    updatedAt: "2026-11-29",
     // 41 chars — withBrand() lands on 56.
     title: "Web Developer in Cyprus: What to Look For",
     excerpt:
@@ -7867,7 +7845,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Not sure what your project needs? Tell me who your customers are and what the site has to do, and I'll come back with a realistic scope and range — free. If a Cyprus-based developer is the better fit, I'll say so. [Get in touch](/contact).",
+        text: "Give each developer the same brief. Name your customers, the pages you need and what visitors should be able to do. That gives you comparable answers about scope and cost.",
       },
       { type: "h2", text: "Ask about languages before you ask about price" },
       {
@@ -8003,17 +7981,12 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Ready to hire? [See my web design and development service for Cyprus businesses](/web-development-cyprus), including the starting package and a live salon project. [Send your brief](/contact) for a scope and quote — and if a Cyprus-based developer is the better fit, I'll say so.",
+        text: "Use the checklist against a real service offer. The [web development Cyprus](/web-development-cyprus) page shows a starting scope and links to a live salon project you can review.",
       },
     ],
   },
   {
     slug: "website-cost-limassol-nicosia",
-    serviceCta: {
-      text: "See the starting website package and a live project for a salon in Larnaca and Nicosia.",
-      label: "Compare the Cyprus website package",
-      href: "/web-development-cyprus",
-    },
     // 50 chars — withBrand() lands on 65, so it ships without the brand suffix.
     title: "Website Cost in Cyprus (2026): Real Prices by City",
     excerpt:
@@ -8022,7 +7995,7 @@ PEOPLE
       "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&h=450&fit=crop",
     category: "Pricing",
     publishedAt: "2026-08-15",
-    updatedAt: "2026-11-15",
+    updatedAt: "2026-11-29",
     tags: ["Pricing", "Cyprus", "Small Business"],
     content: [
       {
@@ -8035,7 +8008,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Want a number for your actual project? Tell me who your customers are and which languages they read, and I'll give you a realistic scope and range — free, before you commit. [Get in touch](/contact).",
+        text: "When you ask for quotes in either city, give every provider the same page list and language requirements. Compare the amount of work included alongside the price.",
       },
       { type: "h2", text: "Website prices in Limassol, Nicosia and Larnaca" },
       {
@@ -8128,7 +8101,7 @@ PEOPLE
       { type: "h2", text: "When you should hire locally instead" },
       {
         type: "p",
-        text: "If your site needs Greek copy written from scratch rather than translated, hire in Cyprus — that's a copywriting job in a language I don't work in, and a translator bolted onto a remote build is the more expensive route to a worse result. Same if you need someone physically present, or an in-country supplier for procurement.",
+        text: "Ask for Greek copywriting, in-person workshops and any local supplier requirements to be priced separately. These can change the total in either city.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
@@ -8168,12 +8141,13 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Send me both answers and I'll come back with a scope and a range — free, and I'll tell you if a local developer suits you better. [Get in touch](/contact), or [see what I build](/services).",
+        text: "For an example of a country-wide starting price, see [web design and development in Cyprus](/web-development-cyprus) and compare the included work with your city quotes.",
       },
     ],
   },
   {
     slug: "cyprus-multilingual-website",
+    updatedAt: "2026-11-29",
     // 40 chars — withBrand() lands on 55.
     title: "Do Cyprus Businesses Need Two Languages?",
     excerpt:
@@ -8194,7 +8168,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Not sure which way to go? Tell me who your customers are and I'll tell you whether a second language earns its cost on your site — free, and if English alone will do, that's what I'll say. [Get in touch](/contact).",
+        text: "Include Russian when Russian-speaking customers make up a meaningful share of enquiries or bookings. Treat English, Greek and Russian as separate publishing commitments, with someone responsible for keeping each version current.",
       },
       { type: "h2", text: "How to decide: start from your customers" },
       {
@@ -8268,7 +8242,7 @@ PEOPLE
       { type: "h2", text: "When you should hire locally instead" },
       {
         type: "p",
-        text: "If the Greek version needs to be **written**, not translated — real marketing copy that persuades — hire a Cyprus-based developer or copywriter. That's a language job, and I work in English. I can build the structure that serves two languages properly; I can't write the Greek that fills it, and a translator bolted onto the end is the expensive route to something that reads translated.",
+        text: "If a Greek or Russian version needs original marketing copy, budget for a fluent copywriter. Give that writer the approved service details and page structure before the layout is final.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
@@ -8308,7 +8282,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Send me the list and I'll tell you what I'd build — free, including when the answer is one language and a structure that can take a second later. [Get in touch](/contact), or [see what I build](/services).",
+        text: "The guide to [website development for Cyprus businesses](/web-development-cyprus) shows where translation and extra language versions fit into a website scope.",
       },
     ],
   },
@@ -8319,6 +8293,7 @@ PEOPLE
   // arithmetic (EET/EEST vs PKT), not a claim about his schedule.
   {
     slug: "hiring-remote-developer-cyprus",
+    updatedAt: "2026-11-29",
     // 37 chars — withBrand() lands on 52.
     title: "Hiring a Remote Developer From Cyprus",
     excerpt:
@@ -8339,7 +8314,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Considering it and want the awkward version? Ask me the uncomfortable questions directly — what happens if you're unhappy, who owns what, what I'm not good at. [Get in touch](/contact).",
+        text: "On the first call, ask how feedback is handled, who owns each account and what happens if you need to hand the work over.",
       },
       { type: "h2", text: "What you give up" },
       {
@@ -8456,7 +8431,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Then send a short brief to two or three people and judge the replies. Send me one too if you like — and if a Cyprus-based developer is the better answer for your project, I'll tell you. [Get in touch](/contact), or [see recent work](/projects).",
+        text: "Then send a short brief to two or three developers and compare how they handle handover, overlap hours and scope changes. See [remote web design and development for Cyprus](/web-development-cyprus) for an example of a service offer you can assess against those criteria.",
       },
     ],
   },

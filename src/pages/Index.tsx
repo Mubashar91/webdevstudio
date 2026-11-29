@@ -7,6 +7,7 @@ import { Blogs } from "@/components/Blogs";
 import { TechStack } from "@/components/TechStack";
 import { CTA } from "@/components/CTA";
 import { Pricing } from "@/components/Pricing";
+import { Testimonials } from "@/components/Testimonials";
 import { Footer } from "@/components/Footer";
 import { useSEO } from "@/hooks/use-seo";
 import { canonicalPath, pageGraph, routeMeta } from "@/lib/seo";
@@ -33,6 +34,7 @@ const Index = () => {
         <Stats />
         <Services />
         <Projects />
+        <Testimonials />
         <Pricing />
         <Blogs />
         <TechStack />

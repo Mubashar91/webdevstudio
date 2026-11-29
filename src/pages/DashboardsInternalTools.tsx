@@ -295,6 +295,12 @@ const DashboardsInternalTools = () => {
             <p className="text-muted-foreground mb-6 leading-relaxed">
               Dashboards often work best alongside custom applications. Some benefit from performance optimization.
             </p>
+            <p className="text-sm text-muted-foreground mb-6">
+              Built this way{" · "}
+              <Link to="/projects/ecommerce-dashboard" className="text-primary font-semibold hover:underline underline-offset-4">
+                E-commerce dashboard with live stock, order and payment updates
+              </Link>
+            </p>
             <div className="grid md:grid-cols-2 gap-4">
               <Link to="/services/custom-web-applications" className="p-4 rounded-lg border border-border/50 hover:border-primary/35 transition-colors group">
                 <h3 className="font-bold mb-1 group-hover:text-primary transition-colors">Custom Web Applications</h3>

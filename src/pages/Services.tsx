@@ -57,19 +57,19 @@ const Services = () => {
           }}
           footnote={
             <>
-              Serving clients worldwide, including{" "}
-              <Link
-                to="/web-development-new-zealand"
-                className="text-primary hover:underline font-medium"
-              >
-                New Zealand
-              </Link>{" "}
-              and{" "}
+              Explore{" "}
               <Link
                 to="/web-development-cyprus"
                 className="text-primary hover:underline font-medium"
               >
-                Cyprus
+                web development in Cyprus
+              </Link>{" "}
+              or{" "}
+              <Link
+                to="/web-development-new-zealand"
+                className="text-primary hover:underline font-medium"
+              >
+                web development in New Zealand
               </Link>
               . Already have a site?{" "}
               <Link

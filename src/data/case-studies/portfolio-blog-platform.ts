@@ -53,8 +53,9 @@ export const portfolioBlogPlatform: CaseStudy = {
   approach:
     "Next.js with MDX keeps posts as content rather than markup, so writing does not require a deploy pipeline in your head. Prisma backs a small CMS layer for editing, theme state persists without a flash of the wrong colours, and the whole thing is built so search engines get real HTML rather than an empty shell.",
   hardPart: null,
-  outcome: null,
+  outcome:
+    "The 4-month build produced a portfolio with posts rendered as HTML and a CMS for content edits.",
   retrospective: null,
   screenshots: [],
-  updatedAt: "2026-08-09",
+  updatedAt: "2026-11-29",
 };

@@ -42,6 +42,30 @@ import {
   TrendingUp,
 } from "lucide-react";
 
+const serviceLabels = {
+  "/services/business-marketing-websites": "Business and marketing websites",
+  "/services/custom-web-applications": "Custom web applications",
+  "/services/dashboards-internal-tools": "Dashboards and internal tools",
+  "/services/performance-core-web-vitals": "Performance and Core Web Vitals",
+  "/services/website-maintenance": "Website maintenance and support",
+};
+
+const caseStudyServices: Record<string, (keyof typeof serviceLabels)[]> = {
+  "mk-nails-beauty": ["/services/business-marketing-websites"],
+  "expense-sharing-app": ["/services/custom-web-applications"],
+  "hospital-management-system": ["/services/custom-web-applications"],
+  "software-house-website": [
+    "/services/business-marketing-websites",
+    "/services/performance-core-web-vitals",
+  ],
+  "ecommerce-dashboard": ["/services/dashboards-internal-tools"],
+  "restful-api-service": ["/services/custom-web-applications"],
+  "portfolio-blog-platform": [
+    "/services/business-marketing-websites",
+    "/services/website-maintenance",
+  ],
+};
+
 /**
  * One row of the "At a glance" table.
  *
@@ -106,6 +130,7 @@ const ProjectDetail = () => {
   // means the HTML contains the real case study, and the fetch below only
   // upgrades it for API-backed projects.
   const seeded = id ? findStaticProject(id) : undefined;
+  const servicePaths = seeded ? caseStudyServices[seeded.slug] : undefined;
   const [project, setProject] = useState<Project | null>(seeded ?? null);
   const [loading, setLoading] = useState(!seeded);
 
@@ -493,19 +518,20 @@ const ProjectDetail = () => {
               ))}
             </div>
 
-            {/* The return path. /services links out to these case studies as
-                proof; without a link back, a reader who arrives here from
-                search has no route to the thing that's actually for sale, and
-                the page dead-ends at "interesting". */}
             <p className="mt-6 text-sm text-muted-foreground">
-              Work like this is quoted under{" "}
-              <Link
-                to="/services"
-                className="text-primary font-semibold hover:underline underline-offset-4"
-              >
-                web development services
-              </Link>
-              , with fixed prices agreed before anything starts.
+              Related services{" · "}
+              {servicePaths?.map((path, index) => (
+                <span key={path}>
+                  {index > 0 && " · "}
+                  <Link to={path} className="text-primary font-semibold hover:underline underline-offset-4">
+                    {serviceLabels[path]}
+                  </Link>
+                </span>
+              )) ?? (
+                <Link to="/services" className="text-primary font-semibold hover:underline underline-offset-4">
+                  Web development services
+                </Link>
+              )}
             </p>
 
             {/* Related reading. A visitor who has just read a case study is
@@ -521,13 +547,6 @@ const ProjectDetail = () => {
                     className="text-primary hover:underline underline-offset-4"
                   >
                     web design in Nicosia
-                  </Link>{" "}
-                  ·{" "}
-                  <Link
-                    to="/web-development-cyprus"
-                    className="text-primary hover:underline underline-offset-4"
-                  >
-                    web development for Cyprus businesses
                   </Link>{" "}
                   ·{" "}
                   <Link

@@ -372,6 +372,13 @@ const WebsiteMaintenance = () => {
               bookings or payments · you'd lose money from a day of downtime ·
               or nobody currently knows whether backups exist.
             </p>
+            <p className="mt-6 text-sm text-muted-foreground">
+              See how the{" "}
+              <Link to="/projects/portfolio-blog-platform" className="text-primary font-semibold hover:underline underline-offset-4">
+                Portfolio &amp; Blog Platform
+              </Link>{" "}
+              was built with a CMS for ongoing content edits.
+            </p>
           </div>
         </section>
 

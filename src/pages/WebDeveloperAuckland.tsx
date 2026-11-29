@@ -2,10 +2,7 @@ import { Link } from "react-router-dom";
 import { Coins, MessagesSquare, ShieldCheck, Code2 } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
-import { Services as ServicesSection } from "@/components/Services";
-import { Pricing } from "@/components/Pricing";
 import { FAQ } from "@/components/FAQ";
-import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 import { cityArea } from "@/data/geoPageData";
 import { useSEO } from "@/hooks/use-seo";
@@ -313,43 +310,25 @@ const WebDeveloperAuckland = () => {
           </div>
         </section>
 
-        <ServicesSection compactHeader />
-
-        <Pricing
-          marketContext={
-            <>
-              <h3 className="text-lg font-bold mb-2">
-                What this costs against Auckland rates
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                Auckland agencies typically quote{" "}
-                <strong className="text-foreground">
-                  NZ$15,000–$30,000+
-                </strong>{" "}
-                for work a lower-overhead provider delivers for{" "}
-                <strong className="text-foreground">NZ$4,000–$8,000</strong> —
-                the gap is office and account-management overhead, not the
-                quality of the build. My quotes are fixed-price and agreed
-                before anything starts.
-              </p>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                The honest trade-off: you supply the copy and photos. If you
-                need someone to write your service pages and run your ads too, a
-                local studio is a different and better-fitting purchase.
-              </p>
-              <Link
-                to="/blogs/website-cost-new-zealand-2026"
-                className="text-primary hover:underline font-medium text-sm"
-              >
-                Full NZ pricing breakdown, band by band →
-              </Link>
-            </>
-          }
-        />
+        <section className="py-16 bg-surface-alt border-y border-border/40">
+          <div className="container mx-auto px-6 max-w-3xl">
+            <h2 className="text-2xl font-bold mb-4">Comparing quotes from Auckland studios</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Give each studio the same page list and ask whether copy, photography
+              and launch support are included. Check which figures exclude GST so you
+              can compare what you would actually pay.
+            </p>
+            <Link
+              to="/blogs/website-cost-new-zealand-2026"
+              className="text-primary hover:underline font-medium"
+            >
+              Compare New Zealand website price ranges →
+            </Link>
+          </div>
+        </section>
 
         <FAQ items={faqs} title="Auckland web developer — common questions" />
 
-        <CTA />
       </main>
       <Footer />
     </div>

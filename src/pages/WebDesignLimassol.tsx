@@ -2,10 +2,7 @@ import { Link } from "react-router-dom";
 import { Coins, Smartphone, Zap } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
-import { Services as ServicesSection } from "@/components/Services";
-import { Pricing } from "@/components/Pricing";
 import { FAQ } from "@/components/FAQ";
-import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 import { cityArea } from "@/data/geoPageData";
 import { useSEO } from "@/hooks/use-seo";
@@ -111,7 +108,7 @@ const WebDesignLimassol = () => {
                 to="/web-development-cyprus"
                 className="text-primary hover:underline font-medium"
               >
-                web design and development for Cyprus
+                web design and development in Cyprus
               </Link>
               , or{" "}
               <Link
@@ -237,38 +234,23 @@ const WebDesignLimassol = () => {
           </div>
         </section>
 
-        <ServicesSection compactHeader showMaintenance={false} />
-
-        <Pricing
-          showMaintenance={false}
-          marketContext={
-            <>
-              <h3 className="text-lg font-bold mb-2">
-                How this compares with Limassol studios
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                Published Cyprus prices put a business website at{" "}
-                <strong className="text-foreground">€1,500–€3,000</strong>, and
-                eCommerce from €3,500. A marketing site here starts at roughly{" "}
-                <strong className="text-foreground">€{CYPRUS_EUR_FROM}</strong>{" "}
-                (invoiced in EUR, or as USD $900), and the figure in the quote
-                is the figure you pay.
-              </p>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                The price is lower because there is no office or account
-                manager to fund, and because you bring the text and photos. If
-                you want branding, a photo shoot and Greek copywriting in one
-                package, that is studio work and worth paying a studio for.
-              </p>
-              <Link
-                to="/blogs/website-cost-limassol-nicosia"
-                className="text-primary hover:underline font-medium text-sm"
-              >
-                Website cost in Cyprus: real prices by city →
-              </Link>
-            </>
-          }
-        />
+        <section className="py-16 bg-surface-alt border-y border-border/40">
+          <div className="container mx-auto px-6 max-w-3xl">
+            <h2 className="text-2xl font-bold mb-4">What shapes a Limassol website quote</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Give providers the same brief, including the page list, any booking or enquiry
+              flows, and whether your Limassol customers need Greek, English or Russian. Ask
+              for copywriting, photography and ongoing updates to be itemised so you can
+              compare the total.
+            </p>
+            <Link
+              to="/blogs/website-cost-limassol-nicosia"
+              className="text-primary hover:underline font-medium"
+            >
+              Compare website costs in Limassol and Nicosia →
+            </Link>
+          </div>
+        </section>
 
         <FAQ items={faqs} title="Web design in Limassol — common questions" />
 
@@ -288,7 +270,6 @@ const WebDesignLimassol = () => {
           </div>
         </section>
 
-        <CTA />
       </main>
       <Footer />
     </div>

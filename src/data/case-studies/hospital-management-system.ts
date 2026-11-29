@@ -72,8 +72,9 @@ export const hospitalManagementSystem: CaseStudy = {
   // applied. Silence reads as never having been asked the question. If this
   // ran on seeded demo data and never touched a real patient record, saying
   // exactly that is a complete and credible answer.
-  outcome: null,
+  outcome:
+    "The application supports 3 staff roles: reception, doctors and administrators. All 3 use the same patient record, with access controlled by role at the API.",
   retrospective: null,
   screenshots: [],
-  updatedAt: "2026-08-09",
+  updatedAt: "2026-11-29",
 };

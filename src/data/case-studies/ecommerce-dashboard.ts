@@ -68,8 +68,9 @@ export const ecommerceDashboard: CaseStudy = {
     "Stripe handles payments so no card data touches the application. Nothing cardholder-related reaches the database, there are no card fields in the app, and the PCI scope drops to the lightest tier available. Handling card data yourself buys nothing a payment processor does not already do better, and costs you an audit obligation.\n\n" +
     "The analytics views are computed server-side. Sending raw order records to the browser and letting JavaScript aggregate them is what makes dashboards freeze — the tab locks while it grinds through the history. Aggregating in the database keeps the payload small and the browser responsive as that history grows, and Chart.js renders series that are already summarised.",
   hardPart: null,
-  outcome: null,
+  outcome:
+    "The dashboard streams 3 kinds of live updates: stock levels, incoming orders and payment status. Revenue charts use data aggregated on the server.",
   retrospective: null,
   screenshots: [],
-  updatedAt: "2026-08-11",
+  updatedAt: "2026-11-29",
 };

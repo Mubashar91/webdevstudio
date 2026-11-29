@@ -2,10 +2,7 @@ import { Link } from "react-router-dom";
 import { Clock, Coins, MessagesSquare } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
-import { Services as ServicesSection } from "@/components/Services";
-import { Pricing } from "@/components/Pricing";
 import { FAQ } from "@/components/FAQ";
-import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 import { cityArea } from "@/data/geoPageData";
 import { useSEO } from "@/hooks/use-seo";
@@ -115,7 +112,7 @@ const WebDeveloperNicosia = () => {
                 to="/web-development-cyprus"
                 className="text-primary hover:underline font-medium"
               >
-                web design and development for Cyprus
+                web development for Cyprus businesses
               </Link>
               . Based on the coast? See{" "}
               <Link
@@ -129,11 +126,6 @@ const WebDeveloperNicosia = () => {
           }
         />
 
-        {/* Proof first, and it is the reason this page can win where Auckland
-            can't: a Nicosia client site anyone can open. No performance or
-            ranking figures here — the ones in the original draft of this page
-            were invented, and the case study itself now carries nulls until
-            the real numbers are measured. A live URL is the claim. */}
         <section className="py-16 bg-surface-alt border-y border-border/40">
           <div className="container mx-auto px-6 max-w-3xl">
             <p className="text-sm font-semibold uppercase tracking-[0.12em] text-primary mb-3">
@@ -142,17 +134,10 @@ const WebDeveloperNicosia = () => {
             <h2 className="text-2xl md:text-3xl font-bold mb-6">
               A Nicosia site you can open right now
             </h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              MK Nails &amp; Beauty runs branches in Nicosia and Larnaca. They
-              needed to move past Instagram-only discovery — someone comparing
-              three salons on a phone at night wants to see the work, understand
-              the services, and get in touch inside about a minute.
-            </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              The hard part wasn&apos;t technical. A salon has one booking
-              system and a long service list, and if every service lives on one
-              page, none of them can be found on its own terms. Each service got
-              its own page, linked from a clear two-location structure.
+              MK Nails &amp; Beauty runs branches in Nicosia and Larnaca. The
+              homepage lets visitors browse treatments and book directly with
+              the Nicosia branch.
             </p>
 
             <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
@@ -172,10 +157,6 @@ const WebDeveloperNicosia = () => {
               </Link>
             </div>
 
-            <p className="mt-8 text-sm text-muted-foreground">
-              Most portfolios show mockups. This is a real business you can look
-              up, with a site you can open and judge for yourself.
-            </p>
           </div>
         </section>
 
@@ -249,40 +230,22 @@ const WebDeveloperNicosia = () => {
           </div>
         </section>
 
-        <ServicesSection compactHeader showMaintenance={false} />
-
-        <Pricing
-          showMaintenance={false}
-          marketContext={
-            <>
-              <h3 className="text-lg font-bold mb-2">
-                How this compares in Nicosia
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                Cyprus studios typically quote{" "}
-                <strong className="text-foreground">€1,500–€3,000</strong> for a
-                business site, with eCommerce from €3,500. A marketing site here
-                starts at roughly{" "}
-                <strong className="text-foreground">€{CYPRUS_EUR_FROM}</strong>{" "}
-                (invoiced as USD $900, or in EUR if you prefer), fixed before
-                work starts.
-              </p>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                The city itself barely moves the number — languages, who writes
-                the copy, and who you hire move it far more. The honest exchange
-                for my price is that you supply your own copy and photos. If you
-                need someone to write your Greek service pages and run your ads,
-                a local studio is a different and better-fitting purchase.
-              </p>
-              <Link
-                to="/blogs/website-cost-limassol-nicosia"
-                className="text-primary hover:underline font-medium text-sm"
-              >
-                Does the city change a Cyprus website quote? →
-              </Link>
-            </>
-          }
-        />
+        <section className="py-16 bg-surface-alt border-y border-border/40">
+          <div className="container mx-auto px-6 max-w-3xl">
+            <h2 className="text-2xl font-bold mb-4">What shapes a Nicosia website quote</h2>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              List the services that need their own pages, the languages your customers use,
+              and the details visitors need for each location. If you serve customers in Greek
+              and English, ask who will write each version and what updates will cost.
+            </p>
+            <Link
+              to="/blogs/website-cost-limassol-nicosia"
+              className="text-primary hover:underline font-medium"
+            >
+              Compare website costs in Nicosia and Limassol →
+            </Link>
+          </div>
+        </section>
 
         <FAQ items={faqs} title="Web design in Nicosia — common questions" />
 
@@ -304,7 +267,6 @@ const WebDeveloperNicosia = () => {
           </div>
         </section>
 
-        <CTA />
       </main>
       <Footer />
     </div>

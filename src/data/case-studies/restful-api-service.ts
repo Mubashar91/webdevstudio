@@ -55,8 +55,9 @@ export const restfulApiService: CaseStudy = {
   approach:
     "Redis caches the read-heavy endpoints and JWT handles stateless auth so the service scales horizontally. Rate limiting sits in front of the routes that cost the most, errors follow one consistent shape, and Swagger documents the contract so consumers are not reverse-engineering responses. Docker keeps local and production environments identical.",
   hardPart: null,
-  outcome: null,
+  outcome:
+    "The API was built over 2 months, with Redis caching for read-heavy endpoints and a Swagger reference for consumers.",
   retrospective: null,
   screenshots: [],
-  updatedAt: "2026-08-09",
+  updatedAt: "2026-11-29",
 };
