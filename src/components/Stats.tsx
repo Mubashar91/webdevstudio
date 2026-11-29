@@ -103,7 +103,7 @@ export const Stats = () => {
 
   return (
     <section className="py-24 relative overflow-hidden" aria-label="Professional statistics">
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/4 via-transparent to-violet-500/4 pointer-events-none animate-gradient" />
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/4 via-transparent to-accent/4 pointer-events-none animate-gradient" />
 
       <div ref={ref} className="container mx-auto px-6 relative z-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 max-w-5xl mx-auto">

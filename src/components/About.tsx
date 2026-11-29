@@ -20,7 +20,7 @@ const experiences = [
     location: "Remote — worldwide",
     period: "2020 – Present",
     current: true,
-    color: "from-primary to-violet-600",
+    color: "bg-primary",
     points: [
       "Run an independent React, TypeScript and MERN stack practice serving clients in New Zealand, Cyprus, the UK and beyond",
       "Scope and deliver fixed-price projects end to end — discovery, build, deployment and post-launch support",
@@ -34,7 +34,7 @@ const experiences = [
     location: "Vehari",
     period: "Mar 2025 – Jul 2025",
     current: false,
-    color: "from-primary to-blue-500",
+    color: "bg-primary/70",
     points: [
       "Designed and developed responsive web & mobile apps using React.js",
       "Built secure authentication systems with access and refresh tokens",
@@ -49,7 +49,7 @@ const experiences = [
     location: "Lahore",
     period: "Jul 2021 – Jul 2024",
     current: false,
-    color: "from-violet-500 to-purple-500",
+    color: "bg-accent",
     points: [
       "Collaborated with teams to develop responsive, user-centric web applications",
       "Designed intuitive UIs with HTML, CSS, Bootstrap, Tailwind, and Vue.js",
@@ -75,7 +75,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
     <section id="about" className="py-32 relative overflow-hidden">
       <div className="absolute inset-0 dot-grid opacity-[0.15] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-primary/6 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-violet-500/6 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/6 rounded-full blur-[140px] pointer-events-none" />
 
       <div ref={ref} className="container mx-auto px-6 relative z-10">
 
@@ -87,7 +87,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">
             Muhammad Mubashar{" "}
-            <span className="gradient-text">Shahzad</span>
+            <span className="text-primary">Shahzad</span>
           </h1>
           <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
             {[
@@ -108,7 +108,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
         {/* Summary */}
         <div className={`max-w-4xl mx-auto mb-20 transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-card shadow-card p-9 pl-12">
-            <div className="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-primary to-violet-500 rounded-l-2xl" />
+            <div className="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-primary to-accent rounded-l-2xl" />
             <h2 className="text-xl font-bold mb-5 flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-primary" />
               Professional Summary
@@ -137,7 +137,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
         {/* Experience */}
         <div className={`mb-20 max-w-5xl mx-auto transition-all duration-700 delay-150 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-center">
-            Work <span className="gradient-text">Experience</span>
+            Work <span className="text-primary">Experience</span>
           </h2>
           {/* The WebDevStudio, Solvefy and BIT-degree periods below overlap on
               the calendar — that's freelance work running alongside study and
@@ -150,7 +150,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
 
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-6 top-6 bottom-6 w-px bg-gradient-to-b from-primary/60 via-violet-500/40 to-transparent hidden md:block" />
+            <div className="absolute left-6 top-6 bottom-6 w-px bg-gradient-to-b from-primary/60 via-accent/40 to-transparent hidden md:block" />
 
             <div className="space-y-10">
               {experiences.map((exp, i) => (
@@ -163,7 +163,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
                   <div className="hidden md:flex flex-col items-center flex-shrink-0">
                     <div className={`w-14 h-14 rounded-2xl flex items-center justify-center z-10 shadow-card
                       ${exp.current
-                        ? `bg-gradient-to-br ${exp.color} text-white shadow-glow-sm`
+                        ? `${exp.color} text-primary-foreground shadow-glow-sm`
                         : "bg-card border-2 border-primary/40 text-primary"}`}>
                       <Briefcase className="h-6 w-6" />
                     </div>
@@ -173,7 +173,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
                   <div className="flex-1 rounded-2xl border border-border/50 bg-card shadow-card
                     hover:border-primary/40 hover:shadow-card-hover transition-all duration-400 overflow-hidden">
                     {/* Top gradient bar */}
-                    <div className={`h-1.5 bg-gradient-to-r ${exp.color}`} />
+                    <div className={`h-1.5 ${exp.color}`} />
                     <div className="p-8">
                       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                         <div>
@@ -213,18 +213,18 @@ export const About = ({ aboveFold = false }: AboutProps) => {
         <div className={`mb-16 max-w-5xl mx-auto transition-all duration-700 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <div className="flex gap-8">
             <div className="hidden md:flex flex-col items-center flex-shrink-0">
-              <div className="w-14 h-14 rounded-2xl bg-violet-500/12 border-2 border-violet-500/30 text-violet-500 flex items-center justify-center shadow-card">
+              <div className="w-14 h-14 rounded-2xl bg-accent/12 border-2 border-accent/30 text-accent flex items-center justify-center shadow-card">
                 <GraduationCap className="h-6 w-6" />
               </div>
             </div>
             <div className="flex-1 rounded-2xl border border-border/50 bg-card shadow-card
-              hover:border-violet-500/40 hover:shadow-card-hover transition-all duration-400 overflow-hidden">
-              <div className="h-1.5 bg-gradient-to-r from-violet-500 to-purple-500" />
+              hover:border-accent/40 hover:shadow-card-hover transition-all duration-400 overflow-hidden">
+              <div className="h-1.5 bg-accent" />
               <div className="p-8">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-bold mb-1">Bachelor of Information Technology (BIT)</h3>
-                    <p className="text-violet-500 font-semibold text-sm">University of Education, Lahore</p>
+                    <p className="text-accent font-semibold text-sm">University of Education, Lahore</p>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/70 px-4 py-2 rounded-full border border-border/45">
                     <Calendar className="h-3.5 w-3.5" />
@@ -241,7 +241,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
           <div className="grid md:grid-cols-2 gap-6">
             {[
               { label: "Languages",      value: "English, Urdu",                    grad: "from-primary/10 to-blue-500/10",    border: "border-primary/22",    dot: "bg-primary" },
-              { label: "Certifications", value: "Project Management Professional",  grad: "from-violet-500/10 to-purple-500/10", border: "border-violet-500/22", dot: "bg-violet-500" },
+              { label: "Certifications", value: "Project Management Professional",  grad: "from-accent/10 to-accent/10", border: "border-accent/22", dot: "bg-accent" },
             ].map(({ label, value, grad, border, dot }) => (
               <div key={label}
                 className={`p-7 rounded-2xl border ${border} bg-gradient-to-br ${grad}

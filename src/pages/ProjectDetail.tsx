@@ -319,7 +319,7 @@ const ProjectDetail = () => {
 
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="space-y-6 animate-in fade-in slide-in-from-left duration-700">
-                <Badge className="mb-4 bg-primary/90 hover:bg-primary transition-all dark:bg-primary/80 text-white shadow-lg">
+                <Badge className="mb-4 bg-primary/90 hover:bg-primary transition-all dark:bg-primary/80 text-primary-foreground shadow-lg">
                   {project.type}
                 </Badge>
                 <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight text-foreground dark:text-white drop-shadow-lg">

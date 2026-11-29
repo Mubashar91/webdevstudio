@@ -32,7 +32,7 @@ export const Hero = () => (
               <span className="block">
                 Websites &amp; <span className="whitespace-nowrap">web apps</span>
               </span>{" "}
-              <span className="block text-blue-200">built with you.</span>
+              <span className="block text-deep-accent">built with you.</span>
             </h1>
 
             <p className="mt-5 max-w-[32rem] leading-relaxed text-white/75 sm:text-lg lg:mt-6">
@@ -44,7 +44,7 @@ export const Hero = () => (
               <Button
                 asChild
                 size="lg"
-                className="rounded-lg bg-white px-4 text-sm font-bold text-slate-950 shadow-none hover:bg-blue-100 focus-visible:ring-offset-surface-deep sm:px-5"
+                className="rounded-lg bg-deep-accent px-4 text-sm font-bold text-slate-950 shadow-none hover:bg-deep-accent/90 focus-visible:ring-offset-surface-deep sm:px-5"
               >
                 <Link to="/contact">
                   Book a free 30-min call
@@ -76,7 +76,7 @@ export const Hero = () => (
             />
             <div className="flex items-center justify-between gap-4 border-t border-white/10 p-4 sm:px-5 sm:py-3.5">
               <div>
-                <span className="mb-1 block text-xs font-semibold text-blue-200">Featured client project</span>
+                <span className="mb-1 block text-xs font-semibold text-white/70">Featured client project</span>
                 <span
                   id="hero-case-study"
                   className="block text-lg font-bold leading-tight tracking-tight group-hover:underline group-hover:underline-offset-4 sm:text-xl"
@@ -85,7 +85,7 @@ export const Hero = () => (
                   <span className="sr-only"> case study</span>
                 </span>
               </div>
-              <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/20 text-blue-200 transition-colors group-hover:border-blue-200 group-hover:bg-blue-200 group-hover:text-slate-950">
+              <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/20 text-deep-accent transition-colors group-hover:border-deep-accent group-hover:bg-deep-accent group-hover:text-slate-950">
                 <ArrowUpRight className="size-5" />
               </span>
             </div>

@@ -175,7 +175,7 @@ const WebsiteMaintenance = () => {
                   }`}
                 >
                   {plan.featured && (
-                    <span className="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-primary text-white text-xs font-bold">
+                    <span className="absolute -top-3 left-6 px-3 py-1 rounded-lg bg-primary text-primary-foreground text-xs font-bold">
                       Most chosen
                     </span>
                   )}

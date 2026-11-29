@@ -19,7 +19,7 @@ const TYPE: Record<string, { label: string; bg: string; text: string; border: st
   MERN:  { label: "MERN",  bg: "bg-emerald-500/12", text: "text-emerald-600 dark:text-emerald-400", border: "border-emerald-500/25", dot: "bg-emerald-500" },
   React: { label: "React", bg: "bg-sky-500/12",     text: "text-sky-600 dark:text-sky-400",         border: "border-sky-500/25",     dot: "bg-sky-500" },
   Node:  { label: "Node",  bg: "bg-green-500/12",   text: "text-green-700 dark:text-green-400",     border: "border-green-500/25",   dot: "bg-green-500" },
-  Other: { label: "Other", bg: "bg-violet-500/12",  text: "text-violet-600 dark:text-violet-400",   border: "border-violet-500/25",  dot: "bg-violet-500" },
+  Other: { label: "Other", bg: "bg-accent/12",      text: "text-accent",                                 border: "border-accent/25",      dot: "bg-accent" },
 };
 
 const FILTERS: { value: ProjectType | "all"; label: string }[] = [
@@ -80,7 +80,6 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
       <div className="absolute inset-0 bg-surface-alt pointer-events-none" />
       <div className="absolute inset-0 dot-grid opacity-[0.15] pointer-events-none" />
       <div className="absolute -top-64 left-1/3 w-[800px] h-[800px] bg-primary/8 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute -bottom-64 right-1/4 w-[700px] h-[700px] bg-violet-500/8 rounded-full blur-[160px] pointer-events-none" />
 
       <div ref={ref} className="container mx-auto px-6 relative z-10">
         {compactHeader && (
@@ -98,7 +97,7 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 md:mb-6 tracking-tight">
               Featured{" "}
-              <span className="gradient-text">Projects</span>
+              <span className="text-primary">Projects</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
               A curated selection of web applications showcasing expertise in modern technologies and real-world problem solving.
@@ -119,7 +118,7 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
                 onClick={() => setFilter(value)}
                 className={`inline-flex items-center min-h-11 px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${
                   filter === value
-                    ? "bg-primary text-white shadow-sm shadow-primary/40 scale-[1.03]"
+                    ? "bg-primary text-primary-foreground shadow-sm shadow-primary/40 scale-[1.03]"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/70"
                 }`}
               >
@@ -189,7 +188,7 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.08]"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/8 to-violet-500/8">
+                      <div className="w-full h-full flex items-center justify-center bg-primary/8">
                         <Layers className="h-14 w-14 text-primary/20" />
                       </div>
                     )}
@@ -204,7 +203,7 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
                     </div>
 
                     <div className="absolute inset-0 z-10 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-400 pointer-events-none">
-                      <span className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-xs font-bold shadow-xl">
+                      <span className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xl">
                         <ExternalLink className="h-3.5 w-3.5" /> View case study
                       </span>
                     </div>

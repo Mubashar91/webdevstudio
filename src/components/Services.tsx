@@ -171,7 +171,6 @@ export const Services = ({
     <section id="services" className="py-32 relative overflow-hidden">
       <div className="absolute inset-0 dot-grid opacity-[0.15] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-primary/6 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-violet-500/6 rounded-full blur-[140px] pointer-events-none" />
 
       <div ref={ref} className="container mx-auto px-6 relative z-10">
 
@@ -191,7 +190,7 @@ export const Services = ({
             </div>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">
               Services{" "}
-              <span className="gradient-text">I Provide</span>
+              <span className="text-primary">I Provide</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mx-auto">
               Professional web development services tailored to your needs. Let's build something amazing together.
@@ -278,13 +277,7 @@ export const Services = ({
 
         {/* CTA Banner */}
         <div className={`relative overflow-hidden rounded-3xl transition-all duration-700 delay-400 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-blue-600 to-violet-600" />
-          <div className="absolute inset-0 dot-grid opacity-8" />
-          <div className="absolute -top-24 -left-24 w-80 h-80 bg-white/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-white/10 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[200px] bg-white/5 rounded-full blur-3xl" />
-
-          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 p-10 md:p-14">
+          <div className="flex flex-col items-center justify-between gap-8 bg-surface-deep p-10 md:flex-row md:p-14">
             <div>
               <p className="text-white/60 text-sm font-semibold uppercase tracking-[0.12em] mb-2">Custom Work</p>
               <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-3">
@@ -294,15 +287,16 @@ export const Services = ({
                 Have a unique project in mind? Let's discuss your requirements and create something exceptional together.
               </p>
             </div>
-            <Link to="/contact" className="flex-shrink-0">
-              <Button size="lg"
-                className="bg-white text-primary hover:bg-white/95 shadow-2xl shadow-black/25
-                  px-8 h-13 font-bold group gap-2.5 whitespace-nowrap rounded-2xl
-                  hover:scale-105 transition-all duration-200">
+            <Button
+              asChild
+              size="lg"
+              className="group h-13 flex-shrink-0 rounded-lg bg-deep-accent px-8 font-bold text-slate-950 shadow-none hover:bg-deep-accent/90 focus-visible:ring-offset-surface-deep"
+            >
+              <Link to="/contact">
                 Start a Project
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1.5 transition-transform duration-200" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ const steps = [
     description: "We discuss your project goals, requirements, and technical needs. I'll provide a detailed proposal with timeline and deliverables.",
     duration: "1–3 days",
     iconBg: "bg-primary/10 text-primary",
-    numBg: "bg-primary",
+    numBg: "bg-primary text-primary-foreground",
   },
   {
     number: "02",
@@ -20,7 +20,7 @@ const steps = [
     description: "Creating wireframes, defining database schemas, and planning the technical architecture for optimal performance and scalability.",
     duration: "3–5 days",
     iconBg: "bg-accent/10 text-accent",
-    numBg: "bg-accent",
+    numBg: "bg-accent text-accent-foreground",
   },
   {
     number: "03",
@@ -29,7 +29,7 @@ const steps = [
     description: "Agile development with regular updates. Writing clean, tested code following best practices. You'll see progress in real-time.",
     duration: "2–6 weeks",
     iconBg: "bg-primary/10 text-primary",
-    numBg: "bg-primary",
+    numBg: "bg-primary text-primary-foreground",
   },
   {
     number: "04",
@@ -38,7 +38,7 @@ const steps = [
     description: "Launching your application with proper CI/CD setup. Post-launch support included to ensure smooth operations and quick fixes.",
     duration: "1–2 days + ongoing",
     iconBg: "bg-accent/10 text-accent",
-    numBg: "bg-accent",
+    numBg: "bg-accent text-accent-foreground",
   },
 ];
 
@@ -62,7 +62,7 @@ export const Process = () => {
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
             How I{" "}
-            <span className="bg-gradient-to-r from-primary via-blue-400 to-violet-500 bg-clip-text text-transparent">
+            <span className="text-primary">
               Work
             </span>
           </h2>
@@ -85,7 +85,7 @@ export const Process = () => {
               >
                 {/* Number circle */}
                 <div className="flex justify-center mb-6 relative z-10">
-                  <div className={`w-14 h-14 rounded-2xl ${step.numBg} flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                  <div className={`w-14 h-14 rounded-2xl ${step.numBg} flex items-center justify-center font-bold text-lg shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                     {step.number}
                   </div>
                   {/* Arrow between steps (desktop) */}

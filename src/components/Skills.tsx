@@ -133,7 +133,7 @@ export const Skills = () => {
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
             Technical{" "}
-            <span className="gradient-text">Expertise</span>
+            <span className="text-primary">Expertise</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
             Proficient in modern web technologies with hands-on experience building production-grade applications

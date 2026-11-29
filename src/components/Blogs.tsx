@@ -24,7 +24,6 @@ export const Blogs = ({ compactHeader = false, aboveFold = false }: BlogsProps) 
     <section id="blog" className={`relative overflow-hidden ${compactHeader ? "py-20" : "py-28"}`}>
       <div className="absolute inset-0 bg-surface-alt pointer-events-none" />
       <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
-      <div className="absolute -top-48 right-1/4 w-[700px] h-[700px] bg-violet-500/8 rounded-full blur-[140px] pointer-events-none" />
 
       <div ref={ref} className="container mx-auto px-6 relative z-10">
         {compactHeader && (
@@ -46,7 +45,7 @@ export const Blogs = ({ compactHeader = false, aboveFold = false }: BlogsProps) 
             </div>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">
               Latest{" "}
-              <span className="gradient-text">Blog Posts</span>
+              <span className="text-primary">Blog Posts</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
               Practical guides on website costs, hiring a developer, and getting more from your business website.
@@ -73,7 +72,7 @@ export const Blogs = ({ compactHeader = false, aboveFold = false }: BlogsProps) 
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-primary/90 text-white">
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold bg-primary/90 text-primary-foreground">
                   {post.category}
                 </span>
               </Link>

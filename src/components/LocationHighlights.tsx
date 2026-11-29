@@ -67,7 +67,7 @@ export const LocationHighlights = ({
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold mb-4 tracking-tight">
               Why {countryName} Businesses{" "}
-              <span className="gradient-text">Work With Me</span>
+              <span className="text-primary">Work With Me</span>
             </h2>
             <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
               A remote React &amp; MERN stack developer, working entirely online with

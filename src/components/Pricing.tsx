@@ -73,7 +73,7 @@ export const Pricing = ({
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
               Clear pricing,{" "}
-              <span className="gradient-text">no surprises</span>
+              <span className="text-primary">no surprises</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
               Every project starts with a free call and a fixed written quote.
@@ -128,7 +128,7 @@ export const Pricing = ({
             >
               {pkg.featured && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full
-                  bg-gradient-to-r from-primary to-violet-600 text-white text-xs md:text-xs font-bold
+                  bg-primary text-primary-foreground text-xs md:text-xs font-bold
                   uppercase tracking-wider shadow-glow-sm whitespace-nowrap">
                   Most popular
                 </span>

@@ -37,7 +37,7 @@ const NotFound = () => {
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary/6 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="relative z-10 text-center max-w-lg">
-          <p className="text-8xl md:text-9xl font-extrabold gradient-text leading-none mb-4">404</p>
+          <p className="text-8xl md:text-9xl font-extrabold text-primary leading-none mb-4">404</p>
           <h1 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight">Page not found</h1>
           <p className="text-muted-foreground mb-8 leading-relaxed">
             <span className="font-mono text-sm bg-muted px-2 py-0.5 rounded-md">{location.pathname}</span>

@@ -196,8 +196,8 @@ const BlogDetail = () => {
           <div className="flex items-center gap-3 pb-8 mb-10 border-b border-border/40">
             <div
               aria-hidden="true"
-              className="w-11 h-11 rounded-full bg-gradient-to-br from-primary to-violet-600
-                flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
+              className="w-11 h-11 rounded-full bg-primary
+                flex items-center justify-center text-primary-foreground text-sm font-bold flex-shrink-0"
             >
               MS
             </div>

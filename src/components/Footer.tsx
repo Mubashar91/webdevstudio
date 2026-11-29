@@ -15,7 +15,7 @@ const navLinks = [
 const socials = [
   { href: "https://github.com/mubasharshahzad",      icon: Github,   label: "GitHub",   ext: true,  color: "hover:bg-gray-800 hover:border-gray-700 hover:text-white" },
   { href: "https://linkedin.com/in/mubasharshahzad", icon: Linkedin, label: "LinkedIn", ext: true,  color: "hover:bg-blue-600 hover:border-blue-500 hover:text-white" },
-  { href: `mailto:${CONTACT_EMAIL}`,                 icon: Mail,     label: "Email",    ext: false, color: "hover:bg-primary hover:border-primary hover:text-white" },
+  { href: `mailto:${CONTACT_EMAIL}`,                 icon: Mail,     label: "Email",    ext: false, color: "hover:bg-primary hover:border-primary hover:text-primary-foreground" },
 ];
 
 export const Footer = () => {
@@ -36,10 +36,9 @@ export const Footer = () => {
           {/* Brand — wider */}
           <div className={`md:col-span-5 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <Link to="/" className="inline-flex items-center gap-3 mb-6 group">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-primary to-violet-600
-                flex items-center justify-center shadow-glow-sm
-                group-hover:shadow-glow group-hover:scale-105 transition-all duration-300">
-                <Code2 className="h-5 w-5 text-white" />
+              <div className="w-10 h-10 rounded-lg bg-primary
+                flex items-center justify-center transition-opacity group-hover:opacity-90">
+                <Code2 className="h-5 w-5 text-primary-foreground" />
               </div>
               <div>
                 <span className="text-lg font-extrabold block leading-tight">

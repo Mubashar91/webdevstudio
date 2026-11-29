@@ -11,7 +11,7 @@ import { CONTACT_EMAIL, TELEPHONE } from "@/lib/site.config.mjs";
 
 const contactInfo = [
   { icon: Mail,   label: "Email",    value: CONTACT_EMAIL,     href: `mailto:${CONTACT_EMAIL}`, iconBg: "bg-blue-500/12",    iconColor: "text-blue-500",    hoverBorder: "hover:border-blue-500/40" },
-  { icon: Phone,  label: "Phone",    value: "+92 309 6403160", href: `tel:${TELEPHONE}`,        iconBg: "bg-violet-500/12",  iconColor: "text-violet-500",  hoverBorder: "hover:border-violet-500/40" },
+  { icon: Phone,  label: "Phone",    value: "+92 309 6403160", href: `tel:${TELEPHONE}`,        iconBg: "bg-accent/12",  iconColor: "text-accent",  hoverBorder: "hover:border-accent/40" },
   { icon: MapPin, label: "Location", value: "Mian Channu, Pakistan",        href: null,                                 iconBg: "bg-emerald-500/12", iconColor: "text-emerald-500", hoverBorder: "hover:border-emerald-500/40" },
   { icon: Clock,  label: "Response", value: "Within 24 hours",              href: null,                                 iconBg: "bg-amber-500/12",   iconColor: "text-amber-500",   hoverBorder: "hover:border-amber-500/40" },
 ];
@@ -105,7 +105,6 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
       <div className="absolute inset-0 bg-surface-alt pointer-events-none" />
       <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/4 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-violet-500/4 rounded-full blur-[120px] pointer-events-none" />
 
       <div ref={ref} className="container mx-auto px-6 relative z-10">
 
@@ -125,7 +124,7 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
             </div>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight">
               Let's{" "}
-              <span className="gradient-text">Work Together</span>
+              <span className="text-primary">Work Together</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
               Have a project in mind? I'd love to hear about it. Send me a message and let's make it happen.
@@ -269,11 +268,7 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
 
             {/* Availability */}
             <div className="relative overflow-hidden rounded-2xl p-7 mt-1
-              bg-gradient-to-br from-primary via-blue-600 to-violet-600
-              shadow-[0_8px_40px_hsl(224_78%_52%/0.35)]">
-              <div className="absolute inset-0 dot-grid opacity-8" />
-              <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl" />
-              <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-white/8 rounded-full blur-2xl" />
+              bg-surface-deep">
               <div className="relative z-10">
                 <div className="flex items-center gap-2.5 mb-4">
                   <span className="relative flex h-3 w-3">

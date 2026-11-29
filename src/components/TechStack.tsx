@@ -30,7 +30,7 @@ export const TechStack = () => {
           </p>
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
             Technologies I{" "}
-            <span className="gradient-text">Work With</span>
+            <span className="text-primary">Work With</span>
           </h2>
         </div>
 

@@ -37,29 +37,13 @@ export const CTA = () => {
   const [ref, isVisible] = useIntersectionObserver({ threshold: 0.15 });
 
   return (
-    <section className="py-32 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[hsl(224,78%,38%)] via-[hsl(238,72%,44%)] to-[hsl(262,76%,50%)]" />
-      <div className="absolute inset-0 dot-grid opacity-10" />
-      <div className="absolute inset-0 noise opacity-40" />
-
-      {/* Orbs */}
-      <div className="absolute top-0 left-0 w-[700px] h-[700px] bg-white/9 rounded-full blur-[140px] -translate-x-1/3 -translate-y-1/3" />
-      <div className="absolute bottom-0 right-0 w-[700px] h-[700px] bg-white/9 rounded-full blur-[140px] translate-x-1/3 translate-y-1/3" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[600px] bg-white/5 rounded-full blur-[120px]" />
-
+    <section className="relative overflow-hidden bg-surface-deep py-32">
       <div ref={ref} className="container mx-auto px-6 relative z-10">
         <div className={`max-w-6xl mx-auto transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
           <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
 
             {/* Left */}
             <div className="flex-1 text-center lg:text-left">
-              <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full
-                bg-white/18 border border-white/28 text-white text-sm font-bold mb-10 backdrop-blur-sm">
-                <Sparkles className="h-5 w-5" />
-                Let's Work Together
-              </div>
-
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 text-white leading-[1.06] tracking-tight">
                 Ready to Build <span className="text-white/85">Something Great?</span>
               </h2>
@@ -80,25 +64,28 @@ export const CTA = () => {
 
               {/* Buttons */}
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                <Link to="/contact">
-                  <Button size="lg"
-                    className="bg-white text-primary hover:bg-white/96 h-14 px-10 font-bold
-                      shadow-2xl shadow-black/35 group gap-2.5 rounded-2xl
-                      hover:scale-105 transition-all duration-300">
-                    <Calendar className="h-5 w-5" />
+                <Button
+                  asChild
+                  size="lg"
+                  className="h-14 gap-2.5 rounded-lg bg-deep-accent px-8 font-bold text-slate-950 shadow-none hover:bg-deep-accent/90 focus-visible:ring-offset-surface-deep"
+                >
+                  <Link to="/contact">
+                    <Calendar aria-hidden="true" className="size-5" />
                     Schedule a Call
-                  </Button>
-                </Link>
-                <Link to="/contact">
-                  <Button size="lg" variant="outline"
-                    className="border-2 border-white/40 text-white bg-transparent
-                      hover:bg-white/15 hover:border-white/70 h-14 px-10 font-bold
-                      group gap-2.5 rounded-2xl hover:scale-105 transition-all duration-300">
-                    <MessageSquare className="h-5 w-5" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-14 gap-2.5 rounded-lg border-white/30 bg-transparent px-8 font-bold text-white hover:border-white/60 hover:bg-white/10 focus-visible:ring-offset-surface-deep"
+                >
+                  <Link to="/contact">
+                    <MessageSquare aria-hidden="true" className="size-5" />
                     Send a Message
-                    <ArrowRight className="h-5 w-5 group-hover:translate-x-2 transition-transform duration-300" />
-                  </Button>
-                </Link>
+                    <ArrowRight aria-hidden="true" className="size-5" />
+                  </Link>
+                </Button>
               </div>
             </div>
 

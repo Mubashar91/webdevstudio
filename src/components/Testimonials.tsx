@@ -37,7 +37,6 @@ export const Testimonials = () => {
       <div className="absolute inset-0 bg-surface-alt pointer-events-none" />
       <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
       <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-primary/4 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/3 w-[400px] h-[400px] bg-violet-500/4 rounded-full blur-[100px] pointer-events-none" />
 
       <div ref={ref} className="container mx-auto px-6 relative z-10">
         {/* Header */}
@@ -48,7 +47,7 @@ export const Testimonials = () => {
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
             What Clients{" "}
-            <span className="gradient-text">Say</span>
+            <span className="text-primary">Say</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
             Don't just take my word for it — hear from clients who've experienced the difference
@@ -88,8 +87,8 @@ export const Testimonials = () => {
                   ) : (
                     <div
                       aria-hidden="true"
-                      className="w-11 h-11 rounded-full bg-gradient-to-br from-primary to-violet-600
-                        flex items-center justify-center text-white text-sm font-bold
+                      className="w-11 h-11 rounded-full bg-primary
+                        flex items-center justify-center text-primary-foreground text-sm font-bold
                         ring-2 ring-border/60 group-hover:ring-primary/40 transition-all duration-300"
                     >
                       {initialsOf(t.name)}
@@ -124,7 +123,7 @@ export const Testimonials = () => {
                 </div>
               </div>
 
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/3 to-violet-500/3
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/3 to-accent/3
                 opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none" />
             </div>
           ))}

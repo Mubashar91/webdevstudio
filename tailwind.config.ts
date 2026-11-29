@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -79,6 +80,7 @@ export default {
            so it compiled to nothing and those sections rendered transparent. */
         "surface-alt": "hsl(var(--surface-alt))",
         "surface-deep": "hsl(var(--surface-deep))",
+        "deep-accent": "hsl(var(--deep-accent))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -190,5 +192,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 } satisfies Config;
