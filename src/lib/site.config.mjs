@@ -792,6 +792,26 @@ export const ROUTES = [
   },
 ];
 
+/* ── Locale ────────────────────────────────────────────────────────────── */
+
+/**
+ * og:locale for a path. New Zealand pages (the NZ hub, Auckland, and blog
+ * posts whose slug names NZ) declare en_NZ; everything else, Cyprus included,
+ * stays en_GB — Cyprus business English follows UK conventions, and en_CY is
+ * not a locale Open Graph consumers recognise.
+ *
+ * Used by both the prerendered head (scripts/prerender.mjs) and the runtime
+ * hook (src/hooks/use-seo.ts) so the two never disagree after hydration.
+ */
+const NZ_PATHS = new Set(["/web-development-new-zealand", "/web-developer-auckland"]);
+
+export function ogLocaleFor(path = "/") {
+  const p = path.replace(/\/$/, "") || "/";
+  if (NZ_PATHS.has(p)) return "en_NZ";
+  if (/^\/blogs\/[^/]*(new-zealand|-nz(-|$))/.test(p)) return "en_NZ";
+  return "en_GB";
+}
+
 /* ── URL helpers ───────────────────────────────────────────────────────── */
 
 export function normalizeSiteUrl(url) {

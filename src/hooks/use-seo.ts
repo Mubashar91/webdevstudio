@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
-import { absoluteImage, ogImageSize } from "@/lib/site.config.mjs";
+import { absoluteImage, ogImageSize, ogLocaleFor } from "@/lib/site.config.mjs";
 
 interface SEOProps {
   title: string;
@@ -73,7 +73,7 @@ export const useSEO = ({
       else document.querySelector(`meta[property="${prop}"]`)?.remove();
     }
     setMeta("og:site_name", SITE_NAME, "property");
-    setMeta("og:locale", "en_GB", "property");
+    setMeta("og:locale", ogLocaleFor(window.location.pathname), "property");
     if (canonical) setMeta("og:url", canonical, "property");
     else document.querySelector('meta[property="og:url"]')?.remove();
 

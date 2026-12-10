@@ -31,6 +31,7 @@ import {
   absoluteUrl,
   normalizeSiteUrl,
   ogImageSize,
+  ogLocaleFor,
   ogImageUrl,
   routeGraph,
 } from "../src/lib/site.config.mjs";
@@ -103,6 +104,7 @@ function renderHead(templateHtml, route, extraSchema = []) {
     [/(<meta\s+property="og:description"\s+content=")[^"]*(")/, route.description],
     [/(<meta\s+property="og:url"\s+content=")[^"]*(")/, url],
     [/(<meta\s+property="og:image"\s+content=")[^"]*(")/, pageImage],
+    [/(<meta\s+property="og:locale"\s+content=")[^"]*(")/, ogLocaleFor(route.path)],
     [/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/, route.title],
     [/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, route.description],
     [/(<meta\s+name="twitter:image"\s+content=")[^"]*(")/, pageImage],
