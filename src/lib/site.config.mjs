@@ -372,9 +372,14 @@ export const CYPRUS_FAQS = [
   // Mirrors the NZ entry above; cities must match cyGeo.cities in
   // src/data/geoPageData.ts.
   {
-    question: "Do you work with businesses outside Limassol?",
+    question: "Do you work with businesses across Cyprus?",
     answer:
-      "Yes — I work with businesses across Cyprus, including Nicosia, Larnaca, Paphos and Famagusta. The work is fully remote, so your location doesn't change the price or the timeline. We agree a fixed scope and a written quote before anything starts.",
+      "Yes — I work with businesses across Cyprus, including Limassol, Nicosia, Larnaca, Paphos and Famagusta. The work is fully remote, so your location doesn't change the price or the timeline. We agree a fixed scope and a written quote before anything starts.",
+  },
+  {
+    question: "Are you a web development company or a single web developer?",
+    answer:
+      "A single web developer. WebDevStudio is my own practice, so instead of a web development company with account managers, you work directly with the person writing the code. That is most of why the price is lower than a Cyprus studio's. If your project needs a team working in parallel, a larger company is the better fit, and I'll tell you so.",
   },
 ];
 
@@ -731,16 +736,19 @@ export const ROUTES = [
     path: "/web-development-cyprus",
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-11-15",
-    // Leads with "web design": keyword research (2026-11) showed Cyprus buyers
-    // search "web design cyprus", while "web developer cyprus" returns job
-    // boards. Priced in EUR because a Cyprus buyer compares against EUR quotes
-    // and /blogs/website-cost-cyprus-2026, which this page links to, talks
-    // entirely in euros. The USD invoice figure is stated in the page body
-    // rather than the meta. See CYPRUS_EUR_FROM above.
+    lastmod: "2026-12-12",
+    // Leads with "web development" / "web developer". Search Console (3 months
+    // to 2026-12-10) shows this page's impressions come from "web development
+    // cyprus" (370), "web developers cyprus" (329), "web development in
+    // cyprus" (194), "web developer cyprus" (182), "web development company
+    // cyprus" (133) and "cyprus web development" (106) — none of which the page
+    // used. "Web design" is targeted by the Nicosia and Limassol pages instead.
+    // Priced in EUR because a Cyprus buyer compares against EUR quotes and
+    // /blogs/website-cost-cyprus-2026 talks entirely in euros. See
+    // CYPRUS_EUR_FROM above.
     crumbLabel: "Cyprus",
-    title: `Web Design & Development Cyprus — Fixed Prices from €${CYPRUS_EUR_FROM}`,
-    description: `Web design & development for businesses in Limassol, Nicosia and Larnaca. Fixed price from €${CYPRUS_EUR_FROM}, live in 2–3 weeks. Book a free 30-min call.`,
+    title: `Web Development Cyprus — Web Developer from €${CYPRUS_EUR_FROM}`,
+    description: `Web development in Cyprus for businesses in Limassol, Nicosia and Larnaca. Work directly with your web developer — fixed price from €${CYPRUS_EUR_FROM}, live in 2–3 weeks.`,
     faqs: CYPRUS_FAQS,
   },
   {

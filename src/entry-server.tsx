@@ -202,7 +202,7 @@ export function pageSchema(siteUrl: string): Record<string, object[]> {
     {
       path: "/web-development-cyprus",
       geo: cyGeo,
-      name: "Web Design & Development Services for Cyprus Businesses",
+      name: "Web Development Services in Cyprus",
     },
   ];
   for (const { path, geo, name } of locations) {

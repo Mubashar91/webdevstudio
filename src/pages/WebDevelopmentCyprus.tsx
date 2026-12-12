@@ -70,7 +70,7 @@ const WebDevelopmentCyprus = () => {
       {
         "@type": "Service",
         "@id": `${canonicalPath("/web-development-cyprus")}#service`,
-        name: "Web Design & Development Services for Cyprus Businesses",
+        name: "Web Development Services in Cyprus",
         description:
           "Remote React.js, MERN stack, and full-stack web development for businesses in Cyprus, delivered by WebDevStudio.",
         url: canonicalPath("/web-development-cyprus"),
@@ -101,9 +101,9 @@ const WebDevelopmentCyprus = () => {
       <Navigation />
       <main id="main-content" className="pt-20">
         <PageHeader
-          title="Web Design & Development for"
-          highlight="Cyprus Businesses"
-          description="Fixed-price web design and custom web applications for Cyprus businesses, with EUR or USD invoicing, real-time working overlap, and a live Cyprus project you can verify."
+          title="Web Development in"
+          highlight="Cyprus"
+          description="A web developer for Cyprus businesses: fixed-price websites and custom web applications, EUR or USD invoicing, real-time working overlap, and a live Cyprus project you can verify."
           breadcrumbs={[{ label: "Cyprus" }]}
           cta={{
             label: "Request a fixed-price quote",
@@ -117,7 +117,7 @@ const WebDevelopmentCyprus = () => {
             <div>
               <p className="text-sm font-semibold text-primary mb-3">A website for your Cyprus business</p>
               <h2 id="cyprus-offer" className="text-2xl md:text-3xl font-bold mb-4">
-                What your starting price includes
+                Web development in Cyprus: what the starting price includes
               </h2>
               <p className="text-foreground font-semibold mb-2">
                 Marketing websites from approximately €{CYPRUS_EUR_FROM}{" "}
