@@ -18,7 +18,7 @@
  *
  * Also emits sitemap.xml from the same route config so the two cannot drift.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -293,6 +293,59 @@ ${caseStudyLines}
  * on this to make a 200-status page non-indexable, so a missed match would ship
  * an indexable blank page without any signal that it had.
  */
+/**
+ * The client build's Vite manifest (build.manifest in vite.config.ts), or null
+ * when this script is re-run on its own after an earlier run deleted it — the
+ * pages are still correct then, just without the preload hints.
+ */
+async function readManifest() {
+  try {
+    return JSON.parse(await readFile(join(distDir, ".vite", "manifest.json"), "utf8"));
+  } catch {
+    console.warn("  ! no dist/.vite/manifest.json — skipping modulepreload hints (run the full build)");
+    return null;
+  }
+}
+
+/**
+ * Adds <link rel="modulepreload"> for a page's own chunk and the chunks it
+ * imports.
+ *
+ * Pages are code-split, and the client loads the current page's chunk before
+ * hydrating (src/main.tsx). Without these hints that request would wait until
+ * the main bundle had downloaded and run — a second round trip on every first
+ * visit. Chunks the entry already loads (index.html modulepreloads them) are
+ * skipped, as is the entry itself.
+ */
+function injectPagePreloads(html, manifest, pageFile) {
+  if (!manifest || !pageFile) return html;
+  if (!manifest[pageFile]) {
+    throw new Error(
+      `prerender: ${pageFile} is not in the Vite manifest — a page in ` +
+        "src/lib/page-routes.tsx no longer matches a built chunk."
+    );
+  }
+
+  const seen = new Set(["index.html", ...(manifest["index.html"]?.imports ?? [])]);
+  const scripts = [];
+  const styles = [];
+  const visit = (key) => {
+    if (seen.has(key) || !manifest[key]) return;
+    seen.add(key);
+    const chunk = manifest[key];
+    scripts.push(chunk.file);
+    styles.push(...(chunk.css ?? []));
+    (chunk.imports ?? []).forEach(visit);
+  };
+  visit(pageFile);
+
+  const tags = [
+    ...styles.map((file) => `<link rel="stylesheet" crossorigin href="/${file}">`),
+    ...scripts.map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`),
+  ].join("\n    ");
+  return html.replace("</head>", () => `    ${tags}\n  </head>`);
+}
+
 function setRobots(html, value) {
   const pattern = /(<meta\s+name="robots"\s+content=")[^"]*(")/;
   if (!pattern.test(html)) {
@@ -460,7 +513,9 @@ async function main() {
     DERIVED_LASTMOD,
     pageSchema,
     LEGACY_PROJECT_REDIRECTS,
-    PENDING_CASE_STUDY_INPUTS;
+    PENDING_CASE_STUDY_INPUTS,
+    preloadAllPages,
+    pageFileFor;
   try {
     ({
       render,
@@ -469,6 +524,8 @@ async function main() {
       pageSchema,
       LEGACY_PROJECT_REDIRECTS,
       PENDING_CASE_STUDY_INPUTS,
+      preloadAllPages,
+      pageFileFor,
     } = await import(pathToFileURL(ssrEntry).href));
   } catch (err) {
     console.error(
@@ -477,6 +534,11 @@ async function main() {
     );
     process.exit(1);
   }
+
+  // Pages are code-split and render only once their module has loaded — see
+  // src/lib/page-routes.tsx. Rendering one before this resolves throws.
+  await preloadAllPages();
+  const manifest = await readManifest();
 
   // Blog posts and project case studies are prerendered too. Without them the
   // SPA rewrite served index.html — the prerendered homepage — for every
@@ -505,6 +567,7 @@ async function main() {
 
   for (const route of allRoutes) {
     let html = renderHead(template, route, schemaByPath[route.path] ?? []);
+    html = injectPagePreloads(html, manifest, pageFileFor(route.path));
 
     // Server-render the route's markup into the root div. A failure here is
     // fatal rather than silently falling back to an empty body — shipping a
@@ -546,6 +609,10 @@ async function main() {
   console.log(
     `  ✓ internal links (${[...linksByRoute.values()].flat().length} checked, 0 broken)`
   );
+
+  // Read above for the preload hints; nothing on the live site uses it, and it
+  // lists every source path in the project.
+  await rm(join(distDir, ".vite"), { recursive: true, force: true });
 
   await writeFile(join(distDir, "404.html"), render404(template), "utf8");
   console.log("  ✓ 404.html");

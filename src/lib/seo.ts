@@ -5,7 +5,9 @@
  * prerender) can import the exact same data the React app uses. This module
  * resolves the runtime site URL and re-exports everything with types.
  */
-import { latestBlogDate } from "../data/blogs";
+// The index, not blogs.ts: this module is imported by every page, and blogs.ts
+// carries every article body. See src/data/blog-index.ts.
+import { latestBlogDate } from "../data/blog-index";
 import {
   DEFAULT_SITE_URL,
   ROUTES,

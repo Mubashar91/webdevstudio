@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
-import { POSTS_BY_NEWEST, readTimeOf } from "@/data/blogs";
+import { POSTS_BY_NEWEST } from "@/data/blog-index";
 import { CARD_IMAGE, optimizedImage } from "@/lib/images";
 
 interface BlogsProps {
@@ -90,7 +90,7 @@ export const Blogs = ({ compactHeader = false, aboveFold = false }: BlogsProps) 
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3.5 w-3.5" />
-                    {readTimeOf(post)}
+                    {post.readTime}
                   </span>
                 </div>
 
@@ -118,16 +118,20 @@ export const Blogs = ({ compactHeader = false, aboveFold = false }: BlogsProps) 
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <Link to="/blogs">
-              <Button
-                variant="outline"
-                size="lg"
-                className="px-10 h-12 border-border/55 hover:border-primary/45 hover:bg-primary/5 font-bold gap-2.5 rounded-2xl"
-              >
-                View All Articles
+            {/* Names the full count, so the three cards above read as a
+                sample of the archive the stats tile counts. asChild, because
+                a <button> inside an <a> is invalid interactive nesting. */}
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="px-10 h-12 border-border/55 hover:border-primary/45 hover:bg-primary/5 font-bold gap-2.5 rounded-2xl"
+            >
+              <Link to="/blogs">
+                View all {POSTS_BY_NEWEST.length} guides
                 <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         )}
       </div>

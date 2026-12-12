@@ -5,7 +5,7 @@ import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 import { useSEO } from "@/hooks/use-seo";
 import { breadcrumbNodeFor, canonicalPath, pageGraph, routeMeta } from "@/lib/seo";
-import { POSTS_BY_NEWEST } from "@/data/blogs";
+import { POSTS_BY_NEWEST } from "@/data/blog-index";
 
 const meta = routeMeta("/blogs")!;
 

@@ -320,6 +320,14 @@ export function pageSchema(siteUrl: string): Record<string, object[]> {
  *
  * The client still hydrates normally; this markup is what a non-JS fetch gets.
  */
+/**
+ * Pages are code-split (src/lib/page-routes.tsx) and render only once loaded,
+ * so scripts/prerender.mjs awaits preloadAllPages() before its first render().
+ * pageFileFor() maps a URL to its page module, which the prerenderer looks up
+ * in the Vite manifest to modulepreload that page's chunks.
+ */
+export { pageFileFor, preloadAllPages } from "./lib/page-routes";
+
 export function render(url: string): string {
   return renderToString(
     <AppProviders>

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { findBlogPost, readTimeOf } from "@/data/blogs";
+import { findBlogMeta } from "@/data/blog-index";
 
 interface GeoGuidesProps {
   heading: string;
@@ -21,12 +21,12 @@ interface GeoGuidesProps {
  * reader who has just decided they want pricing detail being shown only one
  * of the four articles that answer them.
  *
- * Titles and read times are read from BLOG_POSTS rather than duplicated
+ * Titles and read times are read from the blog index rather than duplicated
  * here, so editing a post title updates every geo page automatically.
  */
 export const GeoGuides = ({ heading, intro, slugs }: GeoGuidesProps) => {
   const posts = slugs
-    .map((slug) => findBlogPost(slug))
+    .map((slug) => findBlogMeta(slug))
     .filter((post): post is NonNullable<typeof post> => Boolean(post));
 
   if (posts.length === 0) return null;
@@ -55,7 +55,7 @@ export const GeoGuides = ({ heading, intro, slugs }: GeoGuidesProps) => {
                   {post.title}
                 </span>
                 <span className="block text-xs text-muted-foreground mt-1">
-                  {readTimeOf(post)}
+                  {post.readTime}
                 </span>
               </Link>
             </li>

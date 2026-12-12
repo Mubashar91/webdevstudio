@@ -1,6 +1,7 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, transformWithEsbuild, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { readFile } from "node:fs/promises";
 import { componentTagger } from "lovable-tagger";
 import {
   ROUTES,
@@ -72,6 +73,59 @@ function seoHead(siteUrl: string): Plugin {
   };
 }
 
+/**
+ * Serves `virtual:blog-index`: every post in src/data/blogs.ts without its
+ * body, plus the word count and read time derived from that body.
+ *
+ * blogs.ts holds the full text of every article (~630 KB of source). Anything
+ * that imported it for a title or a count — the homepage stats and latest-posts
+ * widget, the geo hubs, and seo.ts, which every page imports — shipped all of
+ * that text to every visitor: about 60% of what was a ~1 MB main bundle, and a
+ * large part of why mobile took ~7 s to become interactive.
+ *
+ * The index is computed here, at build and dev time, from the same file and
+ * the same wordCountOf()/readTimeOf() the article page uses, so nothing is
+ * hand-copied and nothing can drift. Only the article page imports blogs.ts
+ * itself, and it is code-split (see src/lib/page-routes.tsx), so the full text
+ * now loads only where it is read.
+ */
+function blogIndex(): Plugin {
+  const id = "virtual:blog-index";
+  const resolvedId = `\0${id}`;
+  const source = path.resolve(__dirname, "src/data/blogs.ts");
+
+  return {
+    name: "blog-index",
+    resolveId: (request) => (request === id ? resolvedId : undefined),
+    async load(loadId) {
+      if (loadId !== resolvedId) return;
+      this.addWatchFile(source);
+      // blogs.ts imports nothing, so a plain TS→JS transform is enough to
+      // evaluate it in Node — no bundling, no temp file.
+      const { code } = await transformWithEsbuild(await readFile(source, "utf8"), source, {
+        format: "esm",
+      });
+      const blogs: typeof import("./src/data/blogs") = await import(
+        `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`
+      );
+      const index = blogs.BLOG_POSTS.map((post) => {
+        const { content: _body, readTime: _override, ...meta } = post;
+        return { ...meta, wordCount: blogs.wordCountOf(post), readTime: blogs.readTimeOf(post) };
+      });
+      return `export default ${JSON.stringify(index)};`;
+    },
+    // Dev server: editing a post re-derives the index instead of serving the
+    // titles and read times from when the server started.
+    handleHotUpdate({ file, server, modules }) {
+      if (path.resolve(file) !== source) return;
+      const mod = server.moduleGraph.getModuleById(resolvedId);
+      if (!mod) return;
+      server.moduleGraph.invalidateModule(mod);
+      return [...modules, mod];
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, command, isSsrBuild }) => {
   const siteUrl = normalizeSiteUrl(process.env.VITE_SITE_URL);
@@ -84,6 +138,7 @@ export default defineConfig(({ mode, command, isSsrBuild }) => {
     plugins: [
       react(),
       seoHead(siteUrl),
+      blogIndex(),
       mode === "development" && componentTagger(),
     ].filter(Boolean),
     resolve: {
@@ -92,16 +147,30 @@ export default defineConfig(({ mode, command, isSsrBuild }) => {
       },
     },
     build: {
+      // Client build only. scripts/prerender.mjs reads it to add
+      // <link rel="modulepreload"> for each page's own chunks, so a page's code
+      // downloads alongside the main bundle instead of after it. The
+      // prerenderer deletes it from dist/ once read — it isn't for the public.
+      manifest: !isSsrBuild,
       rollupOptions: {
         output: {
           // Client only. In the SSR build React is an external, and Rollup
           // errors if an external is named in manualChunks.
           manualChunks: isSsrBuild
             ? undefined
-            : {
+            : (id) => {
                 // Splits the vendor bundle so a content change doesn't
-                // invalidate React for returning visitors.
-                react: ["react", "react-dom", "react-router-dom"],
+                // invalidate React for returning visitors. (The same packages
+                // the earlier object form pulled in with their dependencies.)
+                if (/[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run[\\/]router)[\\/]/.test(id)) {
+                  return "react";
+                }
+                // Pages are code-split (src/lib/page-routes.tsx), so every icon
+                // shared by a different set of pages became its own ~400-byte
+                // chunk — 15 of the homepage's 29 requests. One chunk instead.
+                if (/[\\/]node_modules[\\/]lucide-react[\\/]/.test(id)) {
+                  return "icons";
+                }
               },
         },
       },

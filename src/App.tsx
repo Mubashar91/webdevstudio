@@ -7,31 +7,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "./components/ScrollToTop";
 
-// ── Public routes: imported eagerly ──
-// These are the routes scripts/prerender.mjs renders to static HTML with
-// renderToString, which cannot resolve React.lazy boundaries — a lazy public
-// route would prerender its Suspense fallback instead of its content, which is
-// exactly the blank-body problem prerendering exists to solve.
-import Index from "./pages/Index";
-import Projects from "./pages/Projects";
-import ProjectDetail from "./pages/ProjectDetail";
-import Blogs from "./pages/Blogs";
-import BlogDetail from "./pages/BlogDetail";
-import About from "./pages/About";
-import Services from "./pages/Services";
-import WebsiteMaintenance from "./pages/WebsiteMaintenance";
-import BusinessMarketingWebsites from "./pages/BusinessMarketingWebsites";
-import CustomWebApplications from "./pages/CustomWebApplications";
-import DashboardsInternalTools from "./pages/DashboardsInternalTools";
-import PerformanceCoreWebVitals from "./pages/PerformanceCoreWebVitals";
-import Contact from "./pages/Contact";
-import WebDevelopmentNewZealand from "./pages/WebDevelopmentNewZealand";
-import WebDevelopmentCyprus from "./pages/WebDevelopmentCyprus";
-import WebDeveloperAuckland from "./pages/WebDeveloperAuckland";
-import WebDeveloperNicosia from "./pages/WebDeveloperNicosia";
-import WebDesignLimassol from "./pages/WebDesignLimassol";
-import NotFound from "./pages/NotFound";
-    
+// ── Public routes: code-split, but prerender-safe ──
+// Each page is its own chunk that renders synchronously once loaded — not
+// React.lazy, which renderToString cannot resolve. How the prerenderer and the
+// first client render make sure a page is loaded before it renders is
+// explained in src/lib/page-routes.tsx.
+import { PAGE_ROUTES } from "./lib/page-routes";
+
 // ── Admin routes: code-split ──
 // Never prerendered, never indexed, and only ever loaded by one person. Keeping
 // them out of the main chunk removes their forms, tables and query/validation
@@ -58,39 +40,11 @@ const AdminFallback = () => (
  */
 export const AppRoutes = () => (
   <Routes>
-    <Route path="/" element={<Index />} />
-    <Route path="/projects" element={<Projects />} />
-    <Route path="/projects/:id" element={<ProjectDetail />} />
-    <Route path="/blogs" element={<Blogs />} />
-    <Route path="/blogs/:slug" element={<BlogDetail />} />
-    <Route path="/about" element={<About />} />
-    <Route path="/services" element={<Services />} />
-    <Route
-      path="/services/business-marketing-websites"
-      element={<BusinessMarketingWebsites />}
-    />
-    <Route
-      path="/services/custom-web-applications"
-      element={<CustomWebApplications />}
-    />
-    <Route
-      path="/services/dashboards-internal-tools"
-      element={<DashboardsInternalTools />}
-    />
-    <Route
-      path="/services/performance-core-web-vitals"
-      element={<PerformanceCoreWebVitals />}
-    />
-    <Route
-      path="/services/website-maintenance"
-      element={<WebsiteMaintenance />}
-    />
-    <Route path="/contact" element={<Contact />} />
-    <Route path="/web-development-new-zealand" element={<WebDevelopmentNewZealand />} />
-    <Route path="/web-development-cyprus" element={<WebDevelopmentCyprus />} />
-    <Route path="/web-developer-auckland" element={<WebDeveloperAuckland />} />
-    <Route path="/web-developer-nicosia" element={<WebDeveloperNicosia />} />
-    <Route path="/web-design-limassol" element={<WebDesignLimassol />} />
+    {/* Public pages, including the "*" catch-all — add new pages to
+        PAGE_ROUTES in src/lib/page-routes.tsx, not here. */}
+    {PAGE_ROUTES.map(({ path, page: Page }) => (
+      <Route key={path} path={path} element={<Page />} />
+    ))}
 
     {/* Admin auth (no layout) */}
     <Route
@@ -114,9 +68,6 @@ export const AppRoutes = () => (
       <Route path="requirements" element={<AdminRequirements />} />
       <Route path="requirements/:id" element={<AdminRequirementDetail />} />
     </Route>
-
-    {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-    <Route path="*" element={<NotFound />} />
   </Routes>
 );
 

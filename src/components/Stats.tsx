@@ -1,7 +1,8 @@
-import { Award, BookOpen, CalendarClock, GitBranch } from "lucide-react";
+import { ArrowRight, Award, BookOpen, CalendarClock, GitBranch } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import { useState, useEffect } from "react";
-import { BLOG_POSTS } from "@/data/blogs";
+import { BLOG_INDEX } from "@/data/blog-index";
 import { STATIC_PROJECTS } from "@/data/projects";
 
 /**
@@ -44,16 +45,33 @@ import { STATIC_PROJECTS } from "@/data/projects";
  *
  * To put client or project totals back, they need evidence on the site first —
  * named testimonials, or case studies covering the count being claimed.
+ *
+ * The two counts are also links, to the pages that hold them. Unlinked, "50
+ * Guides" sat a scroll away from a widget showing three posts, and an audit
+ * read it as an unbacked claim; the one-click check this comment promises has
+ * to actually be one click.
  */
-const items = [
-  { icon: GitBranch,     value: String(STATIC_PROJECTS.length), suffix: "",  label: "Case Studies",  sub: "Written up in full" },
+type StatItem = {
+  icon: typeof Award;
+  value: string;
+  suffix: string;
+  label: string;
+  sub: string;
+  /** Where the number can be checked, and the link's accessible name. */
+  link?: { to: string; label: string };
+};
+
+const items: StatItem[] = [
+  { icon: GitBranch,     value: String(STATIC_PROJECTS.length), suffix: "",  label: "Case Studies",  sub: "Written up in full",
+    link: { to: "/projects", label: `See all ${STATIC_PROJECTS.length} case studies` } },
   { icon: Award,         value: "5",                            suffix: "+", label: "Years Building", sub: "Since 2020" },
   { icon: CalendarClock, value: "24",                           suffix: "h", label: "Response Time",  sub: "Every enquiry" },
   // "React, TS & MERN" is left over from the blog's old identity. It was
   // repositioned to business guides — the /blogs title, description and
   // subhead all say so — and this label was the last place still describing
   // it as a developer blog to the buyers it's now written for.
-  { icon: BookOpen,      value: String(BLOG_POSTS.length),      suffix: "",  label: "Guides",         sub: "Costs, hiring & web" },
+  { icon: BookOpen,      value: String(BLOG_INDEX.length),      suffix: "",  label: "Guides",         sub: "Costs, hiring & web",
+    link: { to: "/blogs", label: `Browse all ${BLOG_INDEX.length} guides` } },
 ];
 
 // Two-tone accent system — alternates the site's primary and accent colors
@@ -127,7 +145,24 @@ export const Stats = () => {
 
                 <div className="relative z-10">
                   <Counter target={item.value} suffix={item.suffix} />
-                  <p className="font-bold text-sm mt-3 mb-0.5">{item.label}</p>
+                  <p className="font-bold text-sm mt-3 mb-0.5">
+                    {item.link ? (
+                      // Stretched link: the ::after overlay makes the number
+                      // and both labels one click target.
+                      <Link
+                        to={item.link.to}
+                        aria-label={item.link.label}
+                        className="inline-flex items-center gap-1 hover:text-primary transition-colors
+                          after:absolute after:inset-0 after:content-['']
+                          focus-visible:outline-none focus-visible:underline underline-offset-4"
+                      >
+                        {item.label}
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      item.label
+                    )}
+                  </p>
                   <p className="text-xs text-muted-foreground">{item.sub}</p>
                 </div>
 
