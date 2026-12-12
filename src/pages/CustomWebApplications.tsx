@@ -223,6 +223,16 @@ const CustomWebApplications = () => {
             <p className="text-sm text-muted-foreground italic">
               Not included: copywriting · brand design · ongoing feature development · paid third-party fees (billed to you at cost).
             </p>
+            <p className="mt-6 text-muted-foreground leading-relaxed">
+              The full price breakdown by size and feature is in{" "}
+              <Link
+                to="/blogs/custom-web-application-cost"
+                className="text-primary hover:underline font-medium"
+              >
+                how much a custom web application costs
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

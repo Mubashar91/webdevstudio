@@ -7101,8 +7101,10 @@ compare quotes side by side.`,
   },
   {
     slug: "is-my-web-developer-overcharging-me",
-    // 45 chars — withBrand() lands on 60.
-    title: "How Do I Know If a Developer Is Overcharging?",
+    // Search Console 2026-12: position 4.9, 23 impressions, 0 clicks. "6
+    // signs" matches the post's own list.
+    title: "Is Your Web Developer Overcharging? 6 Signs to Check",
+    updatedAt: "2026-12-12",
     excerpt:
       "You have a quote and it feels high. The six signs you're being overcharged, the six that say the price is fair, and how to ask for an itemised breakdown.",
     coverImage:
@@ -7630,8 +7632,10 @@ in writing so I can line the quotes up side by side.`,
   },
   {
     slug: "what-to-give-a-web-developer-before-starting",
-    // 45 chars — withBrand() lands on 60.
-    title: "What to Give a Web Developer Before Starting",
+    // Search Console 2026-12: position 5.8, 39 impressions, 0 clicks. Names
+    // the five-item list the post opens with.
+    title: "What to Give a Web Developer: 5-Item Pre-Project Checklist",
+    updatedAt: "2026-12-12",
     excerpt:
       "Content, brand assets, access, references and one decision-maker — the pre-kickoff checklist that decides whether your project runs on time.",
     coverImage:
@@ -8147,9 +8151,10 @@ PEOPLE
   },
   {
     slug: "cyprus-multilingual-website",
-    updatedAt: "2026-11-29",
-    // 40 chars — withBrand() lands on 55.
-    title: "Do Cyprus Businesses Need Two Languages?",
+    updatedAt: "2026-12-12",
+    // Search Console 2026-12: position 7.3, 17 impressions, 0 clicks. Names
+    // the two languages a searcher is actually weighing.
+    title: "Does Your Cyprus Website Need Greek and English?",
     excerpt:
       "Greek and English, or English alone? How to decide from who your customers are, and the ongoing cost of a second language that nobody quotes.",
     coverImage:
@@ -8446,7 +8451,10 @@ PEOPLE
   // /services stays the single source of truth for what I charge.
   {
     slug: "who-updates-my-website",
-    title: "Who Updates My Website After It's Built?",
+    // Search Console 2026-12: position 8, 77 impressions, 0 clicks under the
+    // old question-only title. The number and "costs" promise the answer.
+    title: "Who Updates Your Website After Launch? 3 Options + Costs",
+    updatedAt: "2026-12-12",
     excerpt:
       "You, your developer, or nobody — the three options after launch, what each costs, and the question to ask before you sign anything.",
     coverImage:
@@ -8462,7 +8470,7 @@ PEOPLE
     content: [
       {
         type: "p",
-        text: "Nobody tells you this at quote stage, and it's the thing that quietly decides whether your website stays useful or slowly goes stale.",
+        text: "**One of three people updates a website after launch: you, through a CMS (free, if it's genuinely usable); your developer, billed hourly or on a monthly plan; or — most often — nobody.** Nobody tells you this at quote stage, and it's the thing that quietly decides whether your website stays useful or slowly goes stale.",
       },
       { type: "h2", text: "The short answer" },
       {

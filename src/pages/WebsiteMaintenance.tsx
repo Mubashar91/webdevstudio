@@ -254,6 +254,13 @@ const WebsiteMaintenance = () => {
               >
                 that question has its own answer
               </Link>
+              . And if you&apos;re looking after the site yourself, start with{" "}
+              <Link
+                to="/blogs/how-often-website-backup"
+                className="text-primary hover:underline font-medium"
+              >
+                how often a website should be backed up
+              </Link>
               .
             </p>
           </div>

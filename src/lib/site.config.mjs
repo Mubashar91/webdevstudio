@@ -411,7 +411,7 @@ export const AUCKLAND_FAQS = [
   {
     question: "Will you be available in my Auckland timezone?",
     answer:
-      "I won't pretend the gap isn't there — Auckland is about seven hours ahead of me, so you won't get a same-minute reply at 2pm your time. What you get instead is a set call time in your morning for demos and planning, everything else documented in writing so progress never depends on us being online together, and work handed back overnight ready for your next NZ morning. For most projects that async rhythm is faster than it sounds; if constant live back-and-forth is essential to you, a local developer fits better.",
+      "I won't pretend the gap isn't there — Auckland is seven to eight hours ahead of me (eight during NZ daylight saving), so you won't get a same-minute reply at 2pm your time. What you get instead is a set call time in your morning for demos and planning, everything else documented in writing so progress never depends on us being online together, and work handed back overnight ready for your next NZ morning. For most projects that async rhythm is faster than it sounds; if constant live back-and-forth is essential to you, a local developer fits better.",
   },
   {
     question: "Who owns the website when it's done?",
@@ -613,7 +613,7 @@ export const ROUTES = [
     path: "/",
     priority: "1.0",
     changefreq: "weekly",
-    lastmod: "2026-11-15",
+    lastmod: "2026-12-12",
     title: "Web Developer for Small Businesses | WebDevStudio",
     description:
       "Fast, conversion-focused websites and web apps. Fixed scope, fixed price — from $900. Remote developer serving NZ, Cyprus and worldwide.",
@@ -622,7 +622,7 @@ export const ROUTES = [
     path: "/services",
     priority: "0.9",
     changefreq: "monthly",
-    lastmod: "2026-11-15",
+    lastmod: "2026-12-12",
     title: "Web Development Services & Pricing | WebDevStudio",
     description:
       "Compare fixed-price websites from USD $900, web apps from USD $2,500 and retainers from USD $1,200/mo. See scope and timelines, then request a quote.",
@@ -691,12 +691,14 @@ export const ROUTES = [
     path: "/about",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-07-30",
+    lastmod: "2026-12-12",
     // Keep the static BreadcrumbList aligned with the visible/runtime trail.
     crumbLabel: "About",
-    title: "About WebDevStudio | Led by Muhammad Mubashar Shahzad",
+    // Search Console 2026-12: position 7.5, 46 impressions, 0 clicks — most
+    // likely name searches, so the name leads and the title says what he does.
+    title: "Muhammad Mubashar Shahzad — Web Developer for NZ & Cyprus",
     description:
-      "WebDevStudio is the practice of Muhammad Mubashar Shahzad — 5+ years building React, TypeScript and MERN stack apps for clients worldwide.",
+      "Muhammad Mubashar Shahzad runs WebDevStudio: 5+ years building websites and web apps for small businesses in New Zealand and Cyprus. Fixed prices, remote, direct contact.",
   },
   {
     path: "/blogs",
@@ -762,7 +764,7 @@ export const ROUTES = [
     path: "/web-developer-auckland",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-11-15",
+    lastmod: "2026-12-12",
     crumbLabel: "Auckland",
     title: "Web Developer & Website Design Auckland — Fixed Prices",
     description:
@@ -778,7 +780,7 @@ export const ROUTES = [
     path: "/web-developer-nicosia",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-11-15",
+    lastmod: "2026-12-12",
     crumbLabel: "Nicosia",
     title: "Web Design Nicosia — Fixed-Price Websites | WebDevStudio",
     description: `Fast, mobile-first websites for Nicosia businesses at a fixed price from €${CYPRUS_EUR_FROM}. Remote, English-speaking, live in 2–3 weeks. Free 30-min call.`,
@@ -792,7 +794,7 @@ export const ROUTES = [
     path: "/web-design-limassol",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-11-15",
+    lastmod: "2026-12-12",
     crumbLabel: "Limassol",
     title: "Web Design Limassol — Fixed-Price Websites | WebDevStudio",
     description: `Websites for Limassol businesses at a fixed price from €${CYPRUS_EUR_FROM}. Mobile-first, fast, live in 2–3 weeks. Book a free 30-min call.`,

@@ -3,6 +3,8 @@ import { Clock, Coins, MessagesSquare } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { FAQ } from "@/components/FAQ";
+// Renders nothing until a verified testimonial exists in src/data/testimonials.ts.
+import { Testimonials } from "@/components/Testimonials";
 import { Footer } from "@/components/Footer";
 import { cityArea } from "@/data/geoPageData";
 import { useSEO } from "@/hooks/use-seo";
@@ -101,7 +103,8 @@ const WebDeveloperNicosia = () => {
             { label: "Nicosia" },
           ]}
           cta={{
-            label: "Get a free quote",
+            // Matches the "free 30-min call" in the meta description.
+            label: "Book a free 30-min call",
             to: "/contact",
             note: "Fixed price agreed before any work starts",
           }}
@@ -246,6 +249,8 @@ const WebDeveloperNicosia = () => {
             </Link>
           </div>
         </section>
+
+        <Testimonials />
 
         <FAQ items={faqs} title="Web design in Nicosia — common questions" />
 

@@ -3,6 +3,8 @@ import { Coins, MessagesSquare, ShieldCheck, Code2 } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { FAQ } from "@/components/FAQ";
+// Renders nothing until a verified testimonial exists in src/data/testimonials.ts.
+import { Testimonials } from "@/components/Testimonials";
 import { Footer } from "@/components/Footer";
 import { cityArea } from "@/data/geoPageData";
 import { useSEO } from "@/hooks/use-seo";
@@ -16,9 +18,38 @@ import {
 // FAQs live in site.config.mjs so the prerenderer emits FAQPage schema into the
 // static HTML; importing them here keeps the visible accordion identical to the
 // markup, which Google requires.
-import { AUCKLAND_FAQS as faqs } from "@/lib/site.config.mjs";
+import { AUCKLAND_FAQS as faqs, SERVICE_PACKAGES } from "@/lib/site.config.mjs";
 
 const meta = routeMeta("/web-developer-auckland")!;
+// Read from the package data so this page can't quote a different price from
+// /services or the NZ hub.
+const marketingPackage = SERVICE_PACKAGES.find((service) => service.id === "landing")!;
+
+/**
+ * What a New Zealand build has to handle that a generic one doesn't. An audit
+ * found the page had no NZ-specific substance: no price in NZ terms, nothing
+ * on the Privacy Act, GST display or the integrations NZ businesses run on.
+ * Kept to facts about NZ requirements and how the work is scoped — no claimed
+ * NZ clients, which the site doesn't have yet.
+ */
+const nzSpecifics = [
+  {
+    title: "Prices in New Zealand terms",
+    body: `Websites start at USD $${marketingPackage.priceFrom.toLocaleString("en-US")} for up to six pages, fixed before work starts and invoiced in USD or NZD — by bank transfer, Wise or PayPal, whichever suits you.`,
+  },
+  {
+    title: "Privacy Act 2020",
+    body: "Any New Zealand business collecting names or emails through a website is covered by the Privacy Act 2020. Forms collect only what you actually need, and the site can carry a privacy statement saying what is collected and why.",
+  },
+  {
+    title: "GST-inclusive prices for shoppers",
+    body: "If you sell to consumers, the prices on your site should include GST. An online shop is set up to show GST-inclusive prices from the start, not patched later.",
+  },
+  {
+    title: "Xero, Stripe or Windcave",
+    body: "If you invoice through Xero or take payments through Stripe or Windcave, put it in the brief. Connecting a form or checkout to them is scoped and priced in the fixed quote, not discovered halfway through the build.",
+  },
+];
 
 // The three claims the honest-remote pitch actually rests on. Deliberately not
 // "local" anything — the page never asserts Auckland presence, because a lead
@@ -89,7 +120,9 @@ const WebDeveloperAuckland = () => {
           description="Website design and custom web apps for Auckland small businesses — built fast, priced up front, and delivered remotely without agency overhead."
           breadcrumbs={[{ label: "Auckland" }]}
           cta={{
-            label: "Get a free quote",
+            // Same wording as the meta description, so the promise in the
+            // search result is the button on the page.
+            label: "Book a free 30-min call",
             to: "/contact",
             note: "Fixed price agreed before any work starts",
           }}
@@ -125,7 +158,8 @@ const WebDeveloperAuckland = () => {
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
               The trade-off I won&apos;t hide: I&apos;m not down the road for a
-              coffee, and Auckland is about seven hours ahead of me. Here&apos;s
+              coffee, and Auckland is seven to eight hours ahead of me (eight
+              during NZ daylight saving). Here&apos;s
               how that actually works — a set call time in your morning for demos
               and planning, everything else documented in writing so progress
               never depends on catching me live, and work handed back overnight
@@ -238,7 +272,7 @@ const WebDeveloperAuckland = () => {
               <div>
                 <h3 className="text-lg font-bold mb-3">What makes remote work for Auckland teams</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4">
-                  The timezone gap (Auckland is about seven hours ahead of me) sounds like a problem — but it's actually an advantage. You get:
+                  The timezone gap (Auckland is seven to eight hours ahead of me) sounds like a problem — but it's actually an advantage. You get:
                 </p>
                 <ul className="space-y-2 text-muted-foreground text-sm">
                   <li className="flex gap-3">
@@ -309,6 +343,27 @@ const WebDeveloperAuckland = () => {
             </p>
           </div>
         </section>
+
+        <section className="py-16 border-t border-border/40">
+          <div className="container mx-auto px-6 max-w-3xl">
+            <h2 className="text-2xl md:text-3xl font-bold mb-8">
+              Building a website for a New Zealand business
+            </h2>
+            <div className="grid sm:grid-cols-2 gap-6">
+              {nzSpecifics.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-border/50 bg-card p-6 shadow-card"
+                >
+                  <h3 className="font-bold mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Testimonials />
 
         <section className="py-16 bg-surface-alt border-y border-border/40">
           <div className="container mx-auto px-6 max-w-3xl">

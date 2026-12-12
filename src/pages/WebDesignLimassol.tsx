@@ -3,6 +3,8 @@ import { Coins, Smartphone, Zap } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { FAQ } from "@/components/FAQ";
+// Renders nothing until a verified testimonial exists in src/data/testimonials.ts.
+import { Testimonials } from "@/components/Testimonials";
 import { Footer } from "@/components/Footer";
 import { cityArea } from "@/data/geoPageData";
 import { useSEO } from "@/hooks/use-seo";
@@ -251,6 +253,8 @@ const WebDesignLimassol = () => {
             </Link>
           </div>
         </section>
+
+        <Testimonials />
 
         <FAQ items={faqs} title="Web design in Limassol — common questions" />
 

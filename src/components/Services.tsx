@@ -126,7 +126,11 @@ const services: ServiceCard[] = [
       "Secure APIs and backend workflows that keep applications, payments and third-party services working together reliably.",
     stack: ["Node.js", "REST APIs", "Authentication", "MongoDB"],
     proof: proofOf("restful-api-service"),
-    servicePath: "/services/custom-web-applications",
+    // No servicePath, deliberately — on this card and the next. There is no
+    // dedicated page for either, and pointing their titles at another
+    // service's page made two cards with different names lead to the same
+    // URLs as their neighbours, which an audit flagged as duplicate links.
+    // The case-study link below is still the card's proof.
     iconBg: "bg-accent/10", iconColor: "text-accent", accentBar: "bg-accent",
   },
   {
@@ -136,7 +140,6 @@ const services: ServiceCard[] = [
       "Structured content platforms that make publishing, editing and growing a useful website straightforward for the people running it.",
     stack: ["React", "TypeScript", "Content modelling", "SEO & schema markup"],
     proof: proofOf("portfolio-blog-platform"),
-    servicePath: "/services/business-marketing-websites",
     iconBg: "bg-primary/10", iconColor: "text-primary", accentBar: "bg-primary",
   },
 ];

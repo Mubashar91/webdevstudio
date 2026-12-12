@@ -3,6 +3,7 @@ import { Navigation } from "@/components/Navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { About as AboutSection } from "@/components/About";
 import { Stats } from "@/components/Stats";
+import { RemoteWorking } from "@/components/RemoteWorking";
 import { Skills } from "@/components/Skills";
 import { TechStack } from "@/components/TechStack";
 import { CTA } from "@/components/CTA";
@@ -45,6 +46,7 @@ const About = () => {
         </div>
 
         <AboutSection aboveFold />
+        <RemoteWorking />
         <Stats />
         <Skills />
         <TechStack />
