@@ -363,7 +363,7 @@ const WebDeveloperAuckland = () => {
           </div>
         </section>
 
-        <Testimonials />
+        <Testimonials prioritiseLocation="New Zealand" />
 
         <section className="py-16 bg-surface-alt border-y border-border/40">
           <div className="container mx-auto px-6 max-w-3xl">

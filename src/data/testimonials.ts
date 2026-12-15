@@ -33,8 +33,16 @@ export interface Testimonial {
   /** Optional headshot URL. Use a real photo the client provided, or omit
    *  it — initials render instead. Never substitute a stock portrait. */
   image?: string;
-  /** Optional link to the project this testimonial refers to. */
+  /** Optional link to the project this testimonial refers to, e.g.
+   *  "/projects/mk-nails-beauty". Renders as "Read the case study". */
   projectUrl?: string;
+  /** Optional "City, Country", e.g. "Auckland, New Zealand". Local proof is
+   *  what city-page visitors look for; pages can list matching clients first. */
+  location?: string;
+  /** Optional: where the quote was originally given, when it was not sent to
+   *  you directly — e.g. { label: "Upwork review", url: "https://…" }. A link
+   *  to the original makes it checkable. */
+  source?: { label: string; url?: string };
   /** Only `true` entries are rendered. Keeps drafts out of production. */
   verified: boolean;
 }
@@ -49,6 +57,8 @@ export const TESTIMONIALS: Testimonial[] = [
   //   content:
   //     "Mubashar rebuilt our booking flow in React and cut page load from 6s to under 1.5s. Support tickets about the checkout dropped by roughly half in the first month.",
   //   projectUrl: "/projects/acme-booking",
+  //   location: "Auckland, New Zealand",
+  //   // source: { label: "Upwork review", url: "https://www.upwork.com/…" },
   //   verified: true,
   // },
 ];

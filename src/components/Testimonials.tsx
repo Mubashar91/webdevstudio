@@ -1,6 +1,7 @@
-import { Star, Quote, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ExternalLink, MapPin, Quote } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
-import { initialsOf, publishedTestimonials } from "@/data/testimonials";
+import { initialsOf, publishedTestimonials, type Testimonial } from "@/data/testimonials";
 
 /**
  * Renders client testimonials from src/data/testimonials.ts.
@@ -9,6 +10,17 @@ import { initialsOf, publishedTestimonials } from "@/data/testimonials";
  * not appear rather than showing placeholders. See that file for how to add
  * real ones.
  *
+ * LAYOUT ADAPTS TO THE COUNT. A fixed three-column grid holding one or two
+ * quotes reads as "only one client", so:
+ *   1   → a single featured quote, large and centred;
+ *   2   → two equal cards side by side;
+ *   3+  → the first as a featured quote, the rest in a grid below.
+ * Put the strongest, most specific quote first.
+ *
+ * `prioritiseLocation` lists clients whose `location` contains that text
+ * first — the Auckland page passes "New Zealand", so an NZ client's quote is
+ * the featured one there.
+ *
  * NOTE ON SCHEMA — deliberately no Review/AggregateRating markup here.
  * Google's structured data policy treats reviews a business collects and
  * publishes about itself as "self-serving", and they are ineligible for rich
@@ -16,11 +28,165 @@ import { initialsOf, publishedTestimonials } from "@/data/testimonials";
  * manual action rather than stars in the SERP. Testimonials still earn their
  * place as on-page social proof — they just should not be marked up. Verified
  * third-party ratings (Google Business Profile, Clutch, Trustpilot) are the
- * supported route to review stars.
+ * supported route to review stars. For the same reason there are no star
+ * icons here: stars imply a rating nobody gave.
  */
-export const Testimonials = () => {
+
+interface TestimonialsProps {
+  prioritiseLocation?: string;
+}
+
+function orderFor(list: Testimonial[], location?: string): Testimonial[] {
+  if (!location) return list;
+  const needle = location.toLowerCase();
+  const local = list.filter((t) => t.location?.toLowerCase().includes(needle));
+  return [...local, ...list.filter((t) => !local.includes(t))];
+}
+
+const Avatar = ({ t, large }: { t: Testimonial; large?: boolean }) => {
+  const size = large ? "h-14 w-14 text-base" : "h-11 w-11 text-sm";
+  return t.image ? (
+    <img
+      src={t.image}
+      alt=""
+      width={large ? 56 : 44}
+      height={large ? 56 : 44}
+      loading="lazy"
+      decoding="async"
+      className={`${size} shrink-0 rounded-full object-cover ring-2 ring-background shadow-sm`}
+    />
+  ) : (
+    <div
+      aria-hidden="true"
+      className={`${size} shrink-0 rounded-full bg-gradient-to-br from-primary to-accent
+        flex items-center justify-center font-bold text-primary-foreground ring-2 ring-background shadow-sm`}
+    >
+      {initialsOf(t.name)}
+    </div>
+  );
+};
+
+/** Name, role, company, place and source: everything that makes it checkable. */
+const Attribution = ({ t, large }: { t: Testimonial; large?: boolean }) => (
+  <figcaption className="flex items-center gap-4">
+    <Avatar t={t} large={large} />
+    <div className="min-w-0">
+      <p className={`font-bold leading-tight ${large ? "text-base" : "text-sm"}`}>{t.name}</p>
+      <p className="mt-0.5 text-sm text-muted-foreground">
+        {t.role}
+        {t.company && (
+          <>
+            {t.role && ", "}
+            {t.companyUrl ? (
+              <a
+                href={t.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="font-medium text-foreground/80 underline decoration-border underline-offset-4
+                  hover:text-primary hover:decoration-primary transition-colors"
+              >
+                {t.company}
+              </a>
+            ) : (
+              <span className="font-medium text-foreground/80">{t.company}</span>
+            )}
+          </>
+        )}
+      </p>
+      {(t.location || t.source) && (
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          {t.location && (
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3 w-3" aria-hidden="true" />
+              {t.location}
+            </span>
+          )}
+          {t.source &&
+            (t.source.url ? (
+              <a
+                href={t.source.url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="inline-flex items-center gap-1 hover:text-primary transition-colors"
+              >
+                {t.source.label}
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            ) : (
+              <span>{t.source.label}</span>
+            ))}
+        </p>
+      )}
+    </div>
+  </figcaption>
+);
+
+const CaseStudyLink = ({ t }: { t: Testimonial }) =>
+  t.projectUrl ? (
+    <Link
+      to={t.projectUrl}
+      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary
+        hover:gap-2.5 transition-all underline-offset-4 hover:underline"
+    >
+      Read the case study
+      <span className="sr-only"> for {t.company || t.name}</span>
+      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+    </Link>
+  ) : null;
+
+const Featured = ({ t }: { t: Testimonial }) => (
+  <figure
+    className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-border/60 bg-card
+      p-8 shadow-card sm:p-12"
+  >
+    {/* Accent bar and oversized mark: the one piece of decoration, kept quiet. */}
+    <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary-glow to-accent" />
+    <Quote
+      className="absolute right-6 top-6 h-20 w-20 rotate-180 text-primary/[0.08] sm:right-10 sm:top-8 sm:h-24 sm:w-24"
+      aria-hidden="true"
+    />
+
+    <blockquote className="relative pr-10 sm:pr-24">
+      <p className="text-xl font-medium leading-relaxed tracking-tight text-foreground sm:text-2xl sm:leading-relaxed">
+        &ldquo;{t.content}&rdquo;
+      </p>
+    </blockquote>
+
+    <div className="relative mt-8 flex flex-col gap-5 border-t border-border/50 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <Attribution t={t} large />
+      <CaseStudyLink t={t} />
+    </div>
+  </figure>
+);
+
+const Card = ({ t }: { t: Testimonial }) => (
+  <figure
+    className="group relative flex h-full flex-col rounded-2xl border border-border/60 bg-card p-7 shadow-card
+      transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-card-hover"
+  >
+    <Quote className="mb-4 h-7 w-7 rotate-180 text-primary/30" aria-hidden="true" />
+    {/* flex-1 wrapper: the attribution sits on the same baseline across a
+        row whether or not a card has a case-study link. */}
+    <div className="flex-1">
+      <blockquote>
+        <p className="text-[0.975rem] leading-relaxed text-foreground/90">&ldquo;{t.content}&rdquo;</p>
+      </blockquote>
+      {t.projectUrl && (
+        <div className="mt-5">
+          <CaseStudyLink t={t} />
+        </div>
+      )}
+    </div>
+    <div className="mt-6 border-t border-border/50 pt-5">
+      <Attribution t={t} />
+    </div>
+  </figure>
+);
+
+export const Testimonials = ({ prioritiseLocation }: TestimonialsProps = {}) => {
   const [ref, isVisible] = useIntersectionObserver({ threshold: 0.05 });
-  const testimonials = publishedTestimonials();
+  const testimonials = orderFor(publishedTestimonials(), prioritiseLocation);
 
   if (testimonials.length === 0) {
     if (import.meta.env.DEV) {
@@ -32,102 +198,61 @@ export const Testimonials = () => {
     return null;
   }
 
+  const sideBySide = testimonials.length === 2;
+  const [featured, ...rest] = testimonials;
+  const restCols =
+    rest.length >= 3 ? "md:grid-cols-2 lg:grid-cols-3" : rest.length === 2 ? "md:grid-cols-2" : "";
+  const reveal = (delay: number) => ({
+    className: `transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`,
+    style: { transitionDelay: `${delay}ms` },
+  });
+
   return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-surface-alt pointer-events-none" />
-      <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
-      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-primary/4 rounded-full blur-[120px] pointer-events-none" />
+    <section aria-labelledby="testimonials-heading" className="relative overflow-hidden py-24">
+      <div className="pointer-events-none absolute inset-0 bg-surface-alt" />
+      <div className="pointer-events-none absolute inset-0 dot-grid opacity-[0.12]" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
-        {/* Header */}
-        <div className={`text-center mb-14 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <div className="section-label bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400 mb-5">
-            <Star className="h-4 w-4 fill-current" />
-            Client Reviews
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-            What Clients{" "}
-            <span className="text-primary">Say</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-            Don't just take my word for it — hear from clients who've experienced the difference
-          </p>
-        </div>
-
-        {/* Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          {testimonials.map((t, i) => (
-            <div
-              key={`${t.name}-${t.company}`}
-              className={`tilt-card group relative flex flex-col rounded-2xl border border-border/50 bg-card p-6
-                hover:border-primary/30 hover:shadow-[0_12px_48px_hsl(var(--primary)/0.12)]
-                ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-              style={{ transitionDelay: `${i * 70}ms` }}
-            >
-              <Quote className="absolute top-4 right-4 h-12 w-12 text-primary/6 group-hover:text-primary/12 transition-colors" />
-
-              <blockquote className="text-muted-foreground text-sm leading-relaxed flex-1 mb-6 relative z-10">
-                "{t.content}"
-              </blockquote>
-
-              {/* Author */}
-              <div className="flex items-center gap-3 pt-5 border-t border-border/40">
-                <div className="relative flex-shrink-0">
-                  {t.image ? (
-                    <img
-                      src={t.image}
-                      alt=""
-                      width={44}
-                      height={44}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-11 h-11 rounded-full object-cover ring-2 ring-border/60
-                        group-hover:ring-primary/40 transition-all duration-300"
-                    />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      className="w-11 h-11 rounded-full bg-primary
-                        flex items-center justify-center text-primary-foreground text-sm font-bold
-                        ring-2 ring-border/60 group-hover:ring-primary/40 transition-all duration-300"
-                    >
-                      {initialsOf(t.name)}
-                    </div>
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <p className="font-bold text-sm group-hover:text-primary transition-colors">
-                    {t.name}
-                  </p>
-                  <p className="text-xs text-muted-foreground truncate">
-                    {t.role}
-                    {t.company && (
-                      <>
-                        {", "}
-                        {t.companyUrl ? (
-                          <a
-                            href={t.companyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer nofollow"
-                            className="hover:text-primary transition-colors inline-flex items-center gap-0.5"
-                          >
-                            {t.company}
-                            <ExternalLink className="h-2.5 w-2.5" />
-                          </a>
-                        ) : (
-                          t.company
-                        )}
-                      </>
-                    )}
-                  </p>
-                </div>
-              </div>
-
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/3 to-accent/3
-                opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none" />
+      <div ref={ref} className="container relative z-10 mx-auto px-6">
+        <div {...reveal(0)}>
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <div className="section-label mb-5">
+              <Quote className="h-4 w-4" aria-hidden="true" />
+              Client feedback
             </div>
-          ))}
+            <h2 id="testimonials-heading" className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+              In my clients&rsquo; <span className="text-primary">own words</span>
+            </h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Every quote is published with the client&rsquo;s permission, under their real name and
+              business.
+            </p>
+          </div>
         </div>
+
+        {sideBySide ? (
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+            {testimonials.map((t, i) => (
+              <div key={`${t.name}-${t.company}`} {...reveal(100 + i * 80)}>
+                <Card t={t} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div {...reveal(100)}>
+              <Featured t={featured} />
+            </div>
+            {rest.length > 0 && (
+              <div className={`mx-auto mt-6 grid gap-6 ${restCols} ${rest.length >= 3 ? "max-w-6xl" : "max-w-4xl"}`}>
+                {rest.map((t, i) => (
+                  <div key={`${t.name}-${t.company}`} {...reveal(180 + i * 80)}>
+                    <Card t={t} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        )}
       </div>
     </section>
   );
