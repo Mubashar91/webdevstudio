@@ -29,8 +29,15 @@ export const Hero = () => (
               id="hero-heading"
               className="text-[clamp(2.5rem,6.8vw,4.4rem)] font-extrabold leading-[1.08] tracking-[-0.055em] lg:text-[clamp(2.75rem,4.4vw,4.4rem)]"
             >
+              {/* Below sm, "web apps" always gets its own line. At ~412px the
+                  line sits within 2% of the column width: the metric-matched
+                  fallback font fit it on one line and Plus Jakarta Sans did
+                  not, so the font swap added a line and pushed the case-study
+                  card down — the homepage's whole mobile CLS (0.17). A fixed
+                  break makes both fonts wrap the same way. */}
               <span className="block">
-                Websites &amp; <span className="whitespace-nowrap">web apps</span>
+                Websites &amp;{" "}
+                <span className="block whitespace-nowrap sm:inline">web apps</span>
               </span>{" "}
               <span className="block text-deep-accent">built with you.</span>
             </h1>
@@ -72,6 +79,11 @@ export const Hero = () => (
               alt="Salon website preview with separate booking buttons for Larnaca and Nicosia"
               width={1200}
               height={665}
+              // The homepage's LCP element on mobile: fetch it ahead of
+              // everything else rather than at default priority.
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="block h-auto w-full bg-black"
             />
             <div className="flex items-center justify-between gap-4 border-t border-white/10 p-4 sm:px-5 sm:py-3.5">

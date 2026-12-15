@@ -154,7 +154,10 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
               // discovery until layout resolved — a measured ~317ms of pure
               // delay added to that page's own LCP. Cards further down keep
               // lazy loading, which is what the attribute is actually for.
-              const isAboveFold = i < 2;
+              // Only when the grid itself is above the fold: on the homepage it
+              // sits far below the hero, and eager/high-priority covers there
+              // competed with the hero image (the mobile LCP) for bandwidth.
+              const isAboveFold = aboveFold && i < 2;
 
               return (
                 <article
