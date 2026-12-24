@@ -99,7 +99,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "p",
-        text: "For load performance rather than interaction performance, run Lighthouse in an incognito window. Extensions distort the numbers badly — a profile with a few extensions installed can add a second of scripting time that has nothing to do with your app.",
+        text: "For load performance rather than interaction performance, run Lighthouse in an incognito window. Extensions distort the numbers badly: a profile with a few extensions installed can add a second of scripting time that has nothing to do with your app.",
       },
       { type: "h2", text: "2. Code-split at the route level" },
       {
@@ -128,7 +128,7 @@ export function App() {
       },
       {
         type: "p",
-        text: "One caveat worth knowing: if you prerender or server-render your pages, renderToString cannot resolve lazy boundaries. A lazy route will render its fallback into the static HTML instead of its content — which is exactly the opposite of what you wanted. Keep prerendered routes eagerly imported and split the rest.",
+        text: "One caveat worth knowing: if you prerender or server-render your pages, renderToString cannot resolve lazy boundaries. A lazy route will render its fallback into the static HTML instead of its content, which is exactly the opposite of what you wanted. Keep prerendered routes eagerly imported and split the rest.",
       },
       { type: "h2", text: "3. Virtualise long lists" },
       {
@@ -199,7 +199,7 @@ function Rows({ items }) {
       { type: "h2", text: "6. Memoise deliberately, not defensively" },
       {
         type: "p",
-        text: "memo, useMemo and useCallback all cost something: a comparison on every render plus the memory to hold the previous value. They pay off when the wrapped work is genuinely expensive or when a stable reference prevents a large subtree from re-rendering. They do nothing useful around a cheap component that re-renders rarely.",
+        text: "memo, useMemo and useCallback all cost something: a comparison on every render plus the memory to hold the previous value. They pay off when the wrapped work is expensive or when a stable reference prevents a large subtree from re-rendering. They do nothing useful around a cheap component that re-renders rarely.",
       },
       {
         type: "p",
@@ -223,7 +223,7 @@ const options = useMemo(() => ({ smooth: true }), []);
       { type: "h2", text: "8. Debounce the expensive work, not the input" },
       {
         type: "p",
-        text: "Keep the input itself controlled and instant — users notice input lag immediately. Debounce the thing that is actually costly: the network request, the filter over 10,000 rows, the re-layout.",
+        text: "Keep the input itself controlled and instant: users notice input lag immediately. Debounce the thing that is actually costly: the network request, the filter over 10,000 rows, the re-layout.",
       },
       {
         type: "code",
@@ -245,7 +245,7 @@ const results = useMemo(
       { type: "h2", text: "10. Animate only transform and opacity" },
       {
         type: "p",
-        text: "Those two properties are handled by the compositor and never trigger layout or paint. Animating width, height, top or box-shadow forces the browser to recalculate layout on every frame, and on a mid-range phone that is the difference between smooth and visibly janky. Also respect prefers-reduced-motion — it is one media query and it matters to real people.",
+        text: "Those two properties are handled by the compositor and never trigger layout or paint. Animating width, height, top or box-shadow forces the browser to recalculate layout on every frame, and on a mid-range phone that is the difference between smooth and visibly janky. Also respect prefers-reduced-motion. It is one media query and it matters to real people.",
       },
       {
         type: "code",
@@ -260,11 +260,11 @@ const results = useMemo(
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "If you only do three of these: profile first so you know what is actually slow, split your routes, and fix your images. On the projects I take over, those three account for most of the improvement — and the memo work everyone reaches for first usually accounts for almost none of it.",
+        text: "If you only do three of these: profile first so you know what is actually slow, split your routes, and fix your images. On the projects I take over, those three account for most of the improvement, and the memo work everyone reaches for first usually accounts for almost none of it.",
       },
       {
         type: "p",
-        text: "Two things sit either side of this list. When the slowness is in the data layer rather than the browser, it's an architecture problem — [how I structure a MERN app](/blogs/mern-stack-architecture-guide) covers where that work belongs. And if you're touching the component layer anyway, [the TypeScript patterns I use in React](/blogs/typescript-patterns-for-react) rule out a whole class of re-render bug before it's written. If you're not a developer and landed here trying to work out why a site feels slow, [the plain-English version](/blogs/why-is-my-website-slow) is the better starting point.",
+        text: "Two things sit either side of this list. When the slowness is in the data layer rather than the browser, it's an architecture problem: [how I structure a MERN app](/blogs/mern-stack-architecture-guide) covers where that work belongs. And if you're touching the component layer anyway, [the TypeScript patterns I use in React](/blogs/typescript-patterns-for-react) rule out a whole class of re-render bug before it's written. If you're not a developer and landed here trying to work out why a site feels slow, [the plain-English version](/blogs/why-is-my-website-slow) is the better starting point.",
       },
     ],
   },
@@ -282,12 +282,12 @@ const results = useMemo(
     content: [
       {
         type: "p",
-        text: "MERN projects rarely fail because of the stack. They fail because everything ends up in the route handler — validation, business logic, database queries and response shaping — and six months later nobody can change anything without breaking something else. These are the patterns I use to keep that from happening.",
+        text: "MERN projects rarely fail because of the stack. They fail because everything ends up in the route handler (validation, business logic, database queries and response shaping) and six months later nobody can change anything without breaking something else. These are the patterns I use to keep that from happening.",
       },
       { type: "h2", text: "Separate routes, controllers and services" },
       {
         type: "p",
-        text: "Three layers, each with one job. The route declares the URL and its middleware. The controller translates between HTTP and your domain. The service holds the actual logic and knows nothing about requests or responses — which is what makes it testable without spinning up a server.",
+        text: "Three layers, each with one job. The route declares the URL and its middleware. The controller translates between HTTP and your domain. The service holds the actual logic and knows nothing about requests or responses, which is what makes it testable without spinning up a server.",
       },
       {
         type: "code",
@@ -326,7 +326,7 @@ export async function create(userId, input) {
         items: [
           "Embed when the child is always read with the parent and the array stays bounded",
           "Reference when the child is queried on its own, shared between parents, or unbounded",
-          "Index every field you filter, sort or join on — a compound index must match your query's field order",
+          "Index every field you filter, sort or join on: a compound index must match your query's field order",
           "Never let an embedded array grow without a limit; documents cap at 16MB",
         ],
       },
@@ -425,7 +425,7 @@ const { data: orders, isPending, error } = useOrders("pending");`,
       { type: "h2", text: "Deploy the two halves independently" },
       {
         type: "p",
-        text: "A frontend on a CDN and an API on its own host can be released and rolled back separately. Coupling them means a CSS fix requires redeploying your database connections. Keep configuration in environment variables on both sides, and never commit a secret — a client-side variable is inlined into the bundle and is public by definition.",
+        text: "A frontend on a CDN and an API on its own host can be released and rolled back separately. Coupling them means a CSS fix requires redeploying your database connections. Keep configuration in environment variables on both sides, and never commit a secret: a client-side variable is inlined into the bundle and is public by definition.",
       },
       {
         type: "p",
@@ -456,7 +456,7 @@ const { data: orders, isPending, error } = useOrders("pending");`,
       { type: "h2", text: "Model UI state as a discriminated union" },
       {
         type: "p",
-        text: "Separate booleans for loading, error and data allow states that make no sense — loading and error true at once, or data present while still loading. A union makes those unrepresentable, and the compiler forces you to handle every case.",
+        text: "Separate booleans for loading, error and data allow states that make no sense: loading and error true at once, or data present while still loading. A union makes those unrepresentable, and the compiler forces you to handle every case.",
       },
       {
         type: "code",
@@ -491,7 +491,7 @@ type RequestState<T> =
       { type: "h2", text: "Infer API types from a schema, do not hand-write them" },
       {
         type: "p",
-        text: "A hand-written interface for an API response is a guess that goes stale the moment the backend changes. Parse the response with a schema instead and infer the type from it — then the type is guaranteed to match what you actually validated.",
+        text: "A hand-written interface for an API response is a guess that goes stale the moment the backend changes. Parse the response with a schema instead and infer the type from it. Then the type is guaranteed to match what you actually validated.",
       },
       {
         type: "code",
@@ -537,7 +537,7 @@ export async function fetchUser(id: string): Promise<User> {
       { type: "h2", text: "Type your hooks at the boundary, not everywhere" },
       {
         type: "p",
-        text: "Annotate what a hook returns and let inference handle the rest. Over-annotating internals adds noise without adding safety — TypeScript already knows the types of your local variables.",
+        text: "Annotate what a hook returns and let inference handle the rest. Over-annotating internals adds noise without adding safety: TypeScript already knows the types of your local variables.",
       },
       {
         type: "code",
@@ -582,11 +582,11 @@ function onChange(e: React.ChangeEvent<HTMLInputElement>) {
       },
       {
         type: "p",
-        text: "The pattern behind all of these is the same: push type information to the edges of the system — the API boundary, the form, the component contract — and let inference do the work in between. That is where the bugs are, and it is where the annotations earn their keep.",
+        text: "The pattern behind all of these is the same: push type information to the edges of the system (the API boundary, the form, the component contract) and let inference do the work in between. That is where the bugs are, and it is where the annotations earn their keep.",
       },
       {
         type: "p",
-        text: "Where these land in a real project is [the MERN architecture guide](/blogs/mern-stack-architecture-guide) — the API boundary in particular is the same seam viewed from the server side. Once the types are holding, [the React performance list](/blogs/react-performance-tips-2025) is the next place worth spending time.",
+        text: "Where these land in a real project is [the MERN architecture guide](/blogs/mern-stack-architecture-guide): the API boundary in particular is the same seam viewed from the server side. Once the types are holding, [the React performance list](/blogs/react-performance-tips-2025) is the next place worth spending time.",
       },
     ],
   },
@@ -602,13 +602,13 @@ function onChange(e: React.ChangeEvent<HTMLInputElement>) {
       "What a custom web app really costs, what drives the number up, and four levers that cut the price without cutting quality — from a fixed-price developer.",
     coverImage:
       "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&h=450&fit=crop",
-    category: "Business",
+    category: "Pricing",
     publishedAt: "2026-08-06",
     tags: ["Web App Cost", "Hiring", "React", "MERN"],
     content: [
       {
         type: "p",
-        text: "Nobody wants to be the client who asks “how much does a custom web app cost” and gets back “it depends.” It does depend — but the things it depends on are knowable, and you're entitled to see them before you sign anything. This is how I price work, what pushes a quote from $900 to $10,000, and where you can genuinely save money without ending up with something you'll pay someone else to rebuild in eighteen months.",
+        text: "Nobody wants to be the client who asks “how much does a custom web app cost” and gets back “it depends.” It does depend, but the things it depends on are knowable, and you're entitled to see them before you sign anything. This is how I price work, what pushes a quote from $900 to $10,000, and where you can save money without ending up with something you'll pay someone else to rebuild in eighteen months.",
       },
       { type: "h2", text: "How much does a custom web app cost? The three price bands" },
       {
@@ -647,7 +647,7 @@ function onChange(e: React.ChangeEvent<HTMLInputElement>) {
       },
       {
         type: "p",
-        text: "The word doing the work in that table is from. A web application with two user roles, one payment provider and a straightforward data model sits near the bottom of its band. The same app with four roles, a booking engine, an approvals workflow and two third-party integrations is a different project with a different number — usually two to four times the starting figure.",
+        text: "The word doing the work in that table is from. A web application with two user roles, one payment provider and a straightforward data model sits near the bottom of its band. The same app with four roles, a booking engine, an approvals workflow and two third-party integrations is a different project with a different number, usually two to four times the starting figure.",
       },
       {
         type: "p",
@@ -665,7 +665,7 @@ function onChange(e: React.ChangeEvent<HTMLInputElement>) {
       },
       {
         type: "p",
-        text: "The cost isn't the login form — that's a few hours. It's that every endpoint and every route now needs to know who's asking:",
+        text: "The cost isn't the login form. That's a few hours. It's that every endpoint and every route now needs to know who's asking:",
       },
       {
         type: "code",
@@ -719,7 +719,7 @@ const Job = new Schema({
       { type: "h2", text: "3. Integrations" },
       {
         type: "p",
-        text: "Every external system you connect to is a small project of its own: authentication, sandbox testing, error handling, and a plan for what your app does when that system is down. Payments, accounting software, email platforms, calendars, CRMs, SMS providers — each one is real scoped work, not a checkbox.",
+        text: "Every external system you connect to is a small project of its own: authentication, sandbox testing, error handling, and a plan for what your app does when that system is down. Payments, accounting software, email platforms, calendars, CRMs, SMS providers. Each one is real scoped work, not a checkbox.",
       },
       {
         type: "p",
@@ -728,7 +728,7 @@ const Job = new Schema({
       { type: "h2", text: "4. Whether a design already exists" },
       {
         type: "p",
-        text: "If you arrive with a Figma file, I build it. If you don't, someone has to make hundreds of decisions about type scale, spacing, colour, states and responsive behaviour — and that's design work, priced separately from development in most honest quotes.",
+        text: "If you arrive with a Figma file, I build it. If you don't, someone has to make hundreds of decisions about type scale, spacing, colour, states and responsive behaviour, and that's design work, priced separately from development in most honest quotes.",
       },
       {
         type: "p",
@@ -754,7 +754,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Version two is the same screen your users actually asked for — server-side pagination, filters that survive a refresh, sorting, role-aware actions, an empty state, an error state and a loading skeleton:",
+        text: "Version two is the same screen your users actually asked for: server-side pagination, filters that survive a refresh, sorting, role-aware actions, an empty state, an error state and a loading skeleton:",
       },
       {
         type: "code",
@@ -782,7 +782,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Same page on your sitemap. Roughly ten times the work — and version two is the one that doesn't generate support emails. When you compare two quotes, this is usually where the difference lives. Ask both developers what their version of a list screen includes.",
+        text: "Same page on your sitemap. Roughly ten times the work, and version two is the one that doesn't generate support emails. When you compare two quotes, this is usually where the difference lives. Ask both developers what their version of a list screen includes.",
       },
       { type: "h2", text: "Fixed price or hourly?" },
       {
@@ -791,11 +791,11 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Fixed price puts the estimation risk on me. You know the number before work starts, which makes it easy to get approved internally. The trade-off is that scope has to be pinned down first, and genuinely new requirements become a change order rather than a conversation.",
+        text: "Fixed price puts the estimation risk on me. You know the number before work starts, which makes it easy to get approved internally. The trade-off is that scope has to be pinned down first, and new requirements become a change order rather than a conversation.",
       },
       {
         type: "p",
-        text: "Hourly or retainer puts the risk on you but keeps you fast. It's the right shape when the destination is still moving — early product work, ongoing iteration, or a backlog that reprioritises every fortnight.",
+        text: "Hourly or retainer puts the risk on you but keeps you fast. It's the right shape when the destination is still moving: early product work, ongoing iteration, or a backlog that reprioritises every fortnight.",
       },
       {
         type: "p",
@@ -804,16 +804,16 @@ const Job = new Schema({
       { type: "h2", text: "What a fair quote includes" },
       {
         type: "p",
-        text: "Whoever you hire, the deliverable should include all of this. If any line is missing, ask why — the answer tells you a lot:",
+        text: "Whoever you hire, the deliverable should include all of this. If any line is missing, ask why: the answer tells you a lot:",
       },
       {
         type: "list",
         items: [
-          "Your repository, in your account, from day one — not handed over at the end",
+          "Your repository, in your account, from day one, not handed over at the end",
           "A deployment pipeline so the app can be updated after the developer leaves",
-          "Environment separation — at minimum a staging URL you can click through before anything reaches production",
+          "Environment separation, at minimum a staging URL you can click through before anything reaches production",
           "A README that lets another developer run the project locally without a phone call",
-          "Performance and accessibility baselines — green Core Web Vitals and keyboard-navigable interfaces, not as an upsell",
+          "Performance and accessibility baselines: green Core Web Vitals and keyboard-navigable interfaces, not as an upsell",
           "A defined support window after launch. Mine is 30 days on application projects.",
         ],
       },
@@ -825,10 +825,10 @@ const Job = new Schema({
       {
         type: "list",
         items: [
-          "Phase it — ship the one workflow that earns or saves money, then fund phase two from what it returns. Most of the features in an initial spec turn out not to be phase-one features once someone is paying per week for them.",
-          "Don't build auth from scratch — rolling your own session handling, password reset, MFA and account recovery is weeks of work in a domain where mistakes are expensive. A hosted provider is close to free at your user count.",
-          "Bring your content — waiting on copy and images is one of the most common causes of a project timeline slipping, and slipped timelines cost money on every pricing model.",
-          "Consolidate roles and states — every extra role, status and edge case is permanently more code to build, test and maintain. Cutting one role early is usually the cheapest scope reduction available.",
+          "Phase it: ship the one workflow that earns or saves money, then fund phase two from what it returns. Most of the features in an initial spec turn out not to be phase-one features once someone is paying per week for them.",
+          "Don't build auth from scratch: rolling your own session handling, password reset, MFA and account recovery is weeks of work in a domain where mistakes are expensive. A hosted provider is close to free at your user count.",
+          "Bring your content: waiting on copy and images is one of the most common causes of a project timeline slipping, and slipped timelines cost money on every pricing model.",
+          "Consolidate roles and states. Every extra role, status and edge case is permanently more code to build, test and maintain. Cutting one role early is usually the cheapest scope reduction available.",
         ],
       },
       { type: "h2", text: "Frequently asked questions" },
@@ -836,7 +836,7 @@ const Job = new Schema({
       { type: "h3", text: "Is a freelance developer cheaper than an agency?" },
       {
         type: "p",
-        text: "Usually, because you're paying for one person's time rather than an account manager, a project manager and a margin on both. The trade-off is capacity: a solo developer has a queue and no bench. For projects at the scale above, that's a fair trade — for a twelve-person, multi-year build, it isn't.",
+        text: "Usually, because you're paying for one person's time rather than an account manager, a project manager and a margin on both. The trade-off is capacity: a solo developer has a queue and no bench. For projects at the scale above, that's a fair trade, for a twelve-person, multi-year build, it isn't.",
       },
       { type: "h3", text: "Why do quotes for the same brief vary so much?" },
       {
@@ -846,7 +846,7 @@ const Job = new Schema({
       { type: "h3", text: "What does ongoing maintenance cost?" },
       {
         type: "p",
-        text: "Budget for it as a real line item — dependency updates, security patches and small fixes don't stop after launch. My retainers start at $1,200 a month; ad hoc work is also fine if your needs are occasional.",
+        text: "Budget for it as a real line item: dependency updates, security patches and small fixes don't stop after launch. My retainers start at $1,200 a month; ad hoc work is also fine if your needs are occasional.",
       },
       { type: "h3", text: "Do you work across time zones?" },
       {
@@ -860,11 +860,11 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "If you're not yet certain a custom app is the right shape at all, [app or website](/blogs/do-i-need-an-app-or-a-website) settles that first — a much cheaper question to answer than this one. Once you know what you're building, [how to hire a web developer](/blogs/how-to-hire-a-web-developer) covers judging the quotes that come back. For local figures rather than these general bands: [New Zealand](/blogs/website-cost-new-zealand-2026) and [Cyprus](/blogs/website-cost-cyprus-2026).",
+        text: "If you're not yet certain a custom app is the right shape at all, [app or website](/blogs/do-i-need-an-app-or-a-website) settles that first: a much cheaper question to answer than this one. Once you know what you're building, [how to hire a web developer](/blogs/how-to-hire-a-web-developer) covers judging the quotes that come back. For local figures rather than these general bands: [New Zealand](/blogs/website-cost-new-zealand-2026) and [Cyprus](/blogs/website-cost-cyprus-2026).",
       },
       {
         type: "p",
-        text: "Book a free 30-minute call and you'll get a fixed written quote — scope and price agreed before any work begins.",
+        text: "Book a free 30-minute call and you'll get a fixed written quote: scope and price agreed before any work begins.",
       },
     ],
   },
@@ -881,7 +881,7 @@ const Job = new Schema({
     content: [
       {
         type: "p",
-        text: "When someone tells me they need an app, they're usually describing one of three quite different things. Sorting out which one is the most valuable half-hour in the whole project, because the three options differ in cost by roughly an order of magnitude — and picking the expensive one when the cheap one would have worked is the most costly mistake available to you.",
+        text: "When someone tells me they need an app, they're usually describing one of three quite different things. Sorting out which one is the most valuable half-hour in the whole project, because the three options differ in cost by roughly an order of magnitude, and picking the expensive one when the cheap one would have worked is the most costly mistake available to you.",
       },
       { type: "h2", text: "The short answer" },
       {
@@ -890,11 +890,11 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "You need a web app — a site people log into to do something — if your goal is for customers or staff to book, order, track, submit or manage something.",
+        text: "You need a web app, a site people log into to do something, if your goal is for customers or staff to book, order, track, submit or manage something.",
       },
       {
         type: "p",
-        text: "You need a mobile app — the kind installed from the App Store — only if you need something a browser genuinely can't do: push notifications people must not miss, working offline, camera or GPS as a core function, or customers who will open it several times a week for years.",
+        text: "You need a mobile app, the kind installed from the App Store, only if you need something a browser can't do: push notifications people must not miss, working offline, camera or GPS as a core function, or customers who will open it several times a week for years.",
       },
       {
         type: "p",
@@ -903,7 +903,7 @@ const Job = new Schema({
       { type: "h2", text: "The three things people mean by “app”" },
       {
         type: "p",
-        text: "A website is pages you read. Home, services, about, contact. Nobody logs in. Its job is to be found in search, explain what you do, and make it easy to contact you. That's not a small job — for most small businesses it's the one that actually generates revenue.",
+        text: "A website is pages you read. Home, services, about, contact. Nobody logs in. Its job is to be found in search, explain what you do, and make it easy to contact you. That's not a small job, for most small businesses it's the one that actually generates revenue.",
       },
       {
         type: "p",
@@ -911,17 +911,17 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "A mobile app is downloaded from the App Store or Play Store and lives on the home screen. It can do things a browser can't, but it's two builds — iOS and Android — it needs Apple's and Google's approval to publish, every update goes through review, and users have to be persuaded to install it, which is a much higher bar than clicking a link.",
+        text: "A mobile app is downloaded from the App Store or Play Store and lives on the home screen. It can do things a browser can't, but it's two builds, iOS and Android, it needs Apple's and Google's approval to publish, every update goes through review, and users have to be persuaded to install it, which is a much higher bar than clicking a link.",
       },
       { type: "h2", text: "Five questions that decide whether you need an app or a website" },
       {
         type: "list",
         items: [
-          "Does someone need to log in? No — website. Yes — at least a web app.",
-          "Will people use it more than once a week, for a long time? Occasional use — booking a table, checking an order — belongs in a browser. Nobody installs an app they'll open three times a year. Daily use by committed users is the main thing that justifies installation.",
-          "Does it need to work with no internet? This is one of the clearest cases for a native mobile app. Field staff in areas with no signal, delivery drivers, site inspections — if the thing must work offline and sync later, a browser is the wrong tool.",
+          "Does someone need to log in? No: website. Yes, at least a web app.",
+          "Will people use it more than once a week, for a long time? Occasional use (booking a table, checking an order) belongs in a browser. Nobody installs an app they'll open three times a year. Daily use by committed users is the main thing that justifies installation.",
+          "Does it need to work with no internet? This is one of the clearest cases for a native mobile app. Field staff in areas with no signal, delivery drivers, site inspections, if the thing must work offline and sync later, a browser is the wrong tool.",
           "Do you need notifications people will definitely see? A phone notification that arrives on a locked screen is meaningfully different from an email. If your business depends on someone responding within minutes, that's a real argument for a mobile app.",
-          "Is the camera, GPS or a device sensor central to what it does? Not “nice to have” — central. Scanning, photographing evidence on site, live location tracking. Browsers can do simplified versions of some of this; a native app does all of it properly.",
+          "Is the camera, GPS or a device sensor central to what it does? Not “nice to have”: central. Scanning, photographing evidence on site, live location tracking. Browsers can do simplified versions of some of this; a native app does all of it properly.",
         ],
       },
       {
@@ -936,12 +936,12 @@ const Job = new Schema({
       {
         type: "list",
         items: [
-          "Starting price — website from $900, web app from $2,500, mobile app significantly more since it's two platforms",
-          "Typical timeline — website 2–3 weeks, web app 6–10 weeks, mobile app longer, plus store review",
-          "Works on — website and web app run on everything with a browser; a mobile app only runs on the platforms you build for",
-          "Updates — website and web app updates are instant; a mobile app update waits for store review each time",
-          "Users must install — no, for a website or web app; yes for a mobile app, which is a real barrier",
-          "Ongoing costs — domain and hosting for a website; domain, hosting and a database for a web app; the same plus developer account fees each year for a mobile app",
+          "Starting price: website from $900, web app from $2,500, mobile app significantly more since it's two platforms",
+          "Typical timeline: website 2–3 weeks, web app 6–10 weeks, mobile app longer, plus store review",
+          "Works on: website and web app run on everything with a browser; a mobile app only runs on the platforms you build for",
+          "Updates: website and web app updates are instant; a mobile app update waits for store review each time",
+          "Users must install: no, for a website or web app; yes for a mobile app, which is a real barrier",
+          "Ongoing costs: domain and hosting for a website; domain, hosting and a database for a web app; the same plus developer account fees each year for a mobile app",
         ],
       },
       {
@@ -950,16 +950,16 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "The other row that surprises people is updates. A web app change is live the moment I deploy it. A mobile app fix waits for review before it reaches your users — which stops being an abstract inconvenience the first time you have a bug in production.",
+        text: "The other row that surprises people is updates. A web app change is live the moment I deploy it. A mobile app fix waits for review before it reaches your users, which stops being an abstract inconvenience the first time you have a bug in production.",
       },
       { type: "h2", text: "The strongest argument for starting with a web app" },
       {
         type: "p",
-        text: "Even if you eventually need a mobile app, building the web version first is usually the right sequence — and it's rarely wasted work.",
+        text: "Even if you eventually need a mobile app, building the web version first is usually the right sequence, and it's rarely wasted work.",
       },
       {
         type: "p",
-        text: "A mobile app needs a backend: the database, the accounts, the business rules, the admin screens. That backend is the majority of the engineering, and it's exactly what a web app is. Build the web app, get real users on it, learn what they actually do rather than what you assumed, and then — if the case for installation is still there — the mobile app plugs into a backend that already works and has already been corrected by real usage.",
+        text: "A mobile app needs a backend: the database, the accounts, the business rules, the admin screens. That backend is the majority of the engineering, and it's exactly what a web app is. Build the web app, get real users on it, learn what they actually do rather than what you assumed, and then, if the case for installation is still there, the mobile app plugs into a backend that already works and has already been corrected by real usage.",
       },
       {
         type: "p",
@@ -987,7 +987,7 @@ const Job = new Schema({
       { type: "h2", text: "The mistake that costs the most" },
       {
         type: "p",
-        text: "The expensive version of this decision isn't picking the wrong option — it's picking the most expensive option first, before anyone has used anything.",
+        text: "The expensive version of this decision isn't picking the wrong option. It's picking the most expensive option first, before anyone has used anything.",
       },
       {
         type: "p",
@@ -1002,12 +1002,12 @@ const Job = new Schema({
       { type: "h3", text: "Can a web app work on a phone?" },
       {
         type: "p",
-        text: "Yes — a well-built one is designed for phones first and looks and behaves like an app on a small screen. It can also be saved to the home screen with its own icon, opening full-screen without a browser bar. For most business use cases that's close enough to an app that users don't notice the difference.",
+        text: "Yes: a well-built one is designed for phones first and looks and behaves like an app on a small screen. It can also be saved to the home screen with its own icon, opening full-screen without a browser bar. For most business use cases that's close enough to an app that users don't notice the difference.",
       },
       { type: "h3", text: "Can I turn my website into an app later?" },
       {
         type: "p",
-        text: "Partly. The backend — accounts, data, business rules — carries over almost entirely, which is the bulk of the work. The interface has to be rebuilt for each mobile platform. That's why building the web version first is rarely wasted money.",
+        text: "Partly. The backend (accounts, data, business rules) carries over almost entirely, which is the bulk of the work. The interface has to be rebuilt for each mobile platform. That's why building the web version first is rarely wasted money.",
       },
       { type: "h3", text: "Which is cheaper to maintain?" },
       {
@@ -1017,7 +1017,7 @@ const Job = new Schema({
       { type: "h3", text: "How do I decide if I'm still unsure?" },
       {
         type: "p",
-        text: "Describe what you want to happen, not what you want built. If you can say “a customer should be able to X, and my staff should see Y,” any competent developer can tell you which option fits — and a good one will tell you if the cheaper option is enough.",
+        text: "Describe what you want to happen, not what you want built. If you can say “a customer should be able to X, and my staff should see Y,” any competent developer can tell you which option fits, and a good one will tell you if the cheaper option is enough.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -1030,7 +1030,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "If you'd like a straight answer on which one your situation calls for, book a free 30-minute call. I'll tell you if a website is enough, and I'll tell you if you don't need to build anything at all — that answer has saved more than one person a five-figure mistake.",
+        text: "If you'd like a straight answer on which one your situation calls for, book a free 30-minute call. I'll tell you if a website is enough, and I'll tell you if you don't need to build anything at all. That answer has saved more than one person a five-figure mistake.",
       },
     ],
   },
@@ -1044,14 +1044,14 @@ const Job = new Schema({
       "Real 2026 NZ website prices: $1,500–$8,000 + GST for most small business sites. What each band buys, and how to compare quotes properly.",
     coverImage:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=450&fit=crop",
-    category: "Business",
+    category: "Pricing",
     publishedAt: "2026-08-07",
     updatedAt: "2026-11-29",
     tags: ["Website Cost", "New Zealand", "Small Business"],
     content: [
       {
         type: "p",
-        text: "Most NZ small business websites land between **$1,500 and $8,000 + GST**, and the number is driven by scope and who writes the words — not by page count. Under $1,000 usually means a template with no copywriting and no tracking. Above $15,000 means an agency team, which is worth it for complex functionality and overkill for a six-page service site. Hosting and maintenance run $39–$99/month on top and almost never appear in the headline quote.",
+        text: "Most NZ small business websites land between **$1,500 and $8,000 + GST**, and the number is driven by scope and who writes the words, not by page count. Under $1,000 usually means a template with no copywriting and no tracking. Above $15,000 means an agency team, which is worth it for complex functionality and overkill for a six-page service site. Hosting and maintenance run $39–$99/month on top and almost never appear in the headline quote.",
       },
       { type: "h2", text: "How much does a website cost in New Zealand?" },
       {
@@ -1082,7 +1082,7 @@ const Job = new Schema({
       { type: "h2", text: "Why is NZ web design more expensive than what I see online?" },
       {
         type: "p",
-        text: "Because NZ pricing reflects NZ wages and a small market. An offshore quote and an Auckland quote of $5,000 are usually not the same product — and the difference is rarely the design.",
+        text: "Because NZ pricing reflects NZ wages and a small market. An offshore quote and an Auckland quote of $5,000 are usually not the same product, and the difference is rarely the design.",
       },
       {
         type: "p",
@@ -1129,7 +1129,7 @@ const Job = new Schema({
       { type: "h3", text: "5. Design custom-ness" },
       {
         type: "p",
-        text: "A genuinely bespoke design costs more than a well-executed system. Both can look good; only one requires every screen to be drawn from scratch.",
+        text: "A bespoke design costs more than a well-executed system. Both can look good; only one requires every screen to be drawn from scratch.",
       },
       { type: "h2", text: "What are the ongoing costs nobody quotes?" },
       {
@@ -1141,7 +1141,7 @@ const Job = new Schema({
         items: [
           "**Domain:** roughly $30–$60/year.",
           "**Maintenance or care plan:** varies enormously; some studios bundle it, others bill hourly at $50–$150/hour for small changes.",
-          "**DIY platforms** (Wix, Squarespace, Shopify) run $20–$60/month — and some bill NZ merchants in US dollars, so there's an exchange-rate cost on top.",
+          "**DIY platforms** (Wix, Squarespace, Shopify) run $20–$60/month, and some bill NZ merchants in US dollars, so there's an exchange-rate cost on top.",
         ],
       },
       {
@@ -1151,7 +1151,7 @@ const Job = new Schema({
       { type: "h2", text: "Should I get the cheapest quote?" },
       {
         type: "p",
-        text: "Usually not — but not because cheap is always bad. Because cheap and expensive quotes are often for genuinely different jobs, and comparing the bottom-line numbers compares nothing.",
+        text: "Usually not, but not because cheap is always bad. Because cheap and expensive quotes are often for different jobs, and comparing the bottom-line numbers compares nothing.",
       },
       {
         type: "p",
@@ -1177,7 +1177,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "The most common cause of overrun isn't development. It's content — the photos, the service descriptions, the team bios. If you want the timeline to hold, have the words ready before the build starts.",
+        text: "The most common cause of overrun isn't development. It's content: the photos, the service descriptions, the team bios. If you want the timeline to hold, have the words ready before the build starts.",
       },
       { type: "h2", text: "How to compare build-only and full-service quotes" },
       {
@@ -1202,12 +1202,12 @@ const Job = new Schema({
       { type: "h3", text: "Do I have to pay GST on a website?" },
       {
         type: "p",
-        text: "NZ-based providers charge 15% GST on top of quoted prices, and most guides quote ex-GST. Overseas providers generally don't charge NZ GST. Always confirm whether a quote includes it — it's a 15% difference on the same number.",
+        text: "NZ-based providers charge 15% GST on top of quoted prices, and most guides quote ex-GST. Overseas providers generally don't charge NZ GST. Always confirm whether a quote includes it. It's a 15% difference on the same number.",
       },
       { type: "h3", text: "Who owns the website when it's finished?" },
       {
         type: "p",
-        text: "You should own the domain, the hosting account and the site itself. Ask this before you pay a deposit. If the answer is that you're licensing a platform, that's a valid arrangement — just make sure you know that's what you bought.",
+        text: "You should own the domain, the hosting account and the site itself. Ask this before you pay a deposit. If the answer is that you're licensing a platform, that's a valid arrangement, just make sure you know that's what you bought.",
       },
       { type: "h3", text: "How much does it cost to maintain a website in NZ?" },
       {
@@ -1221,7 +1221,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "If what you're pricing is closer to a web application than a website, the numbers work differently — [what a custom web app costs](/blogs/custom-web-app-cost-2026) breaks that down. And if you're trying to work out how much of a quote is local market rate rather than scope, the same exercise for [Cyprus](/blogs/website-cost-cyprus-2026) makes a useful comparison: near-identical briefs, very different numbers.",
+        text: "If what you're pricing is closer to a web application than a website, the numbers work differently: [what a custom web app costs](/blogs/custom-web-app-cost-2026) breaks that down. And if you're trying to work out how much of a quote is local market rate rather than scope, the same exercise for [Cyprus](/blogs/website-cost-cyprus-2026) makes a useful comparison: near-identical briefs, very different numbers.",
       },
       {
         type: "p",
@@ -1237,13 +1237,13 @@ const Job = new Schema({
       "Real 2026 Cyprus web design prices: €800–€3,500 for most business sites. What each band buys in Limassol and Nicosia, plus the multilingual cost nobody quotes.",
     coverImage:
       "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=450&fit=crop",
-    category: "Business",
+    category: "Pricing",
     publishedAt: "2026-08-07",
     tags: ["Website Cost", "Cyprus", "Small Business"],
     content: [
       {
         type: "p",
-        text: "Most Cyprus business websites cost **€800–€3,500**, with basic brochure sites commonly €1,500–€3,000 and template packages starting around €350–€800. eCommerce and custom platforms run €3,500–€6,000+. The Cyprus-specific multiplier is **multilingual** — EN / GR / RU versions are three sites' worth of content, not one. Hosting and domain run roughly €80–€180/year, and maintenance is billed separately.",
+        text: "Most Cyprus business websites cost **€800–€3,500**, with basic brochure sites commonly €1,500–€3,000 and template packages starting around €350–€800. eCommerce and custom platforms run €3,500–€6,000+. The Cyprus-specific multiplier is **multilingual**: EN / GR / RU versions are three sites' worth of content, not one. Hosting and domain run roughly €80–€180/year, and maintenance is billed separately.",
       },
       { type: "h2", text: "How much does a website cost in Cyprus?" },
       {
@@ -1252,7 +1252,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "You will also see offers starting from €199. Those are real, and they're template-based. The difference between €199 and €2,500 is rarely the visual design — it's structure, content, and whether anyone thought about how customers find you.",
+        text: "You will also see offers starting from €199. Those are real, and they're template-based. The difference between €199 and €2,500 is rarely the visual design. It's structure, content, and whether anyone thought about how customers find you.",
       },
       { type: "h2", text: "What the price bands buy in Limassol and Nicosia" },
       {
@@ -1268,7 +1268,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "The market in Limassol, Nicosia and Paphos has become noticeably more competitive, which is good news as a buyer — but it also means the same brief gets quoted at wildly different numbers by providers doing genuinely different work.",
+        text: "The market in Limassol, Nicosia and Paphos has become noticeably more competitive, which is good news as a buyer, but it also means the same brief gets quoted at wildly different numbers by providers doing different work.",
       },
       { type: "h2", text: "What makes Cyprus pricing different from the rest of the EU?" },
       {
@@ -1278,7 +1278,7 @@ const Job = new Schema({
       { type: "h3", text: "Language" },
       {
         type: "p",
-        text: "Many Cyprus businesses need English, Greek and often Russian. Each language needs its own properly structured content — not a translation widget. This is the single most underestimated line item on a Cyprus quote, and it can double a project.",
+        text: "Many Cyprus businesses need English, Greek and often Russian. Each language needs its own properly structured content, not a translation widget. This is the single most underestimated line item on a Cyprus quote, and it can double a project.",
       },
       { type: "h3", text: "International audiences" },
       {
@@ -1288,12 +1288,12 @@ const Job = new Schema({
       { type: "h3", text: "GDPR" },
       {
         type: "p",
-        text: "As an EU member state, Cyprus sites need data-protection thinking built in from the start — minimal data collection, secure auth, clear separation of personal data. Retrofitting this is more expensive than doing it at the beginning.",
+        text: "As an EU member state, Cyprus sites need data-protection thinking built in from the start: minimal data collection, secure auth, clear separation of personal data. Retrofitting this is more expensive than doing it at the beginning.",
       },
       { type: "h2", text: "Why is multilingual so much more expensive?" },
       {
         type: "p",
-        text: "Because a second language isn't a translation of the first — it's a second version of every page that has to be structured for search independently.",
+        text: "Because a second language isn't a translation of the first, it's a second version of every page that has to be structured for search independently.",
       },
       {
         type: "p",
@@ -1302,10 +1302,10 @@ const Job = new Schema({
       {
         type: "list",
         items: [
-          "Translated and **localised** copy — a literal translation of English marketing copy reads badly in Greek",
+          "Translated and **localised** copy: a literal translation of English marketing copy reads badly in Greek",
           "Its own URL structure and `hreflang` tags so search engines serve the right version",
           "Its own meta titles and descriptions",
-          "Ongoing maintenance — every content change now happens two or three times",
+          "Ongoing maintenance. Every content change now happens two or three times",
         ],
       },
       {
@@ -1341,12 +1341,12 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "If a price seems dramatically low, the usual explanation is a cheap template — which will look fine on launch day and become a constraint within a year.",
+        text: "If a price seems dramatically low, the usual explanation is a cheap template, which will look fine on launch day and become a constraint within a year.",
       },
       { type: "h2", text: "How long does a website take?" },
       {
         type: "p",
-        text: "A simple Cyprus site takes about **three weeks**. An online store or an integration-heavy build should be given at least two months. Add time for each additional language — realistically a week or more per language once content is being written rather than translated.",
+        text: "A simple Cyprus site takes about **three weeks**. An online store or an integration-heavy build should be given at least two months. Add time for each additional language: realistically a week or more per language once content is being written rather than translated.",
       },
       { type: "h2", text: "What a build-only quote covers" },
       {
@@ -1362,12 +1362,12 @@ const Job = new Schema({
       { type: "h3", text: "Is website maintenance included in the price?" },
       {
         type: "p",
-        text: "Usually not. Maintenance in Cyprus is generally billed separately at €50–€500 per month covering updates, backups, security checks and support. Confirm what's included before you sign — \"support\" means very different things to different providers.",
+        text: "Usually not. Maintenance in Cyprus is generally billed separately at €50–€500 per month covering updates, backups, security checks and support. Confirm what's included before you sign: \"support\" means very different things to different providers.",
       },
       { type: "h3", text: "Do I need my website in Greek and Russian?" },
       {
         type: "p",
-        text: "It depends entirely on who your customers are. Many Limassol businesses serve international and Russian-speaking markets and genuinely need all three; a Nicosia service business selling locally may only need Greek and English. Adding a language later is straightforward if the site is built with it in mind, so start with the one your enquiries come in.",
+        text: "It depends entirely on who your customers are. Many Limassol businesses serve international and Russian-speaking markets and need all three; a Nicosia service business selling locally may only need Greek and English. Adding a language later is straightforward if the site is built with it in mind, so start with the one your enquiries come in.",
       },
       { type: "h3", text: "Can I build the website myself with Wix or WordPress?" },
       {
@@ -1386,7 +1386,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "If you're pricing a web application rather than a website, [that's a different cost model](/blogs/custom-web-app-cost-2026) with different drivers. And for a sense of how much of any quote is local market rate rather than scope, the same breakdown for [New Zealand](/blogs/website-cost-new-zealand-2026) is worth a look — comparable briefs, noticeably different numbers.",
+        text: "If you're pricing a web application rather than a website, [that's a different cost model](/blogs/custom-web-app-cost-2026) with different drivers. And for a sense of how much of any quote is local market rate rather than scope, the same breakdown for [New Zealand](/blogs/website-cost-new-zealand-2026) is worth a look: comparable briefs, noticeably different numbers.",
       },
       {
         type: "p",
@@ -1407,12 +1407,12 @@ const Job = new Schema({
     content: [
       {
         type: "p",
-        text: "I'm a remote developer, so read this knowing which side I'm on. **Hire locally** if you need copywriting, brand work, ongoing marketing, or you're in a regulated industry. **Hire remotely** if you know what you want built, you can supply the content, and the budget is the constraint. The price gap is real and mostly reflects wages and overheads, not quality. The genuine risks of remote are time zones, content and accountability — all manageable, none imaginary.",
+        text: "I'm a remote developer, so read this knowing which side I'm on. **Hire locally** if you need copywriting, brand work, ongoing marketing, or you're in a regulated industry. **Hire remotely** if you know what you want built, you can supply the content, and the budget is the constraint. The price gap is real and mostly reflects wages and overheads, not quality. The genuine risks of remote are time zones, content and accountability: all manageable, none imaginary.",
       },
       { type: "h2", text: "Should I hire a remote developer or a local agency?" },
       {
         type: "p",
-        text: "Hire a local agency when you need someone to figure out **what** to build — strategy, copywriting, brand and ongoing marketing. Hire a remote developer when you already know what you want built and need it built well for less.",
+        text: "Hire a local agency when you need someone to figure out **what** to build: strategy, copywriting, brand and ongoing marketing. Hire a remote developer when you already know what you want built and need it built well for less.",
       },
       {
         type: "p",
@@ -1421,7 +1421,7 @@ const Job = new Schema({
       { type: "h2", text: "Why is the price gap so large?" },
       {
         type: "p",
-        text: "A New Zealand agency quoting NZ$5,000 and a remote developer quoting US$900 are usually not doing the same job — but the gap is also not primarily about skill.",
+        text: "A New Zealand agency quoting NZ$5,000 and a remote developer quoting US$900 are usually not doing the same job, but the gap is also not primarily about skill.",
       },
       {
         type: "p",
@@ -1442,12 +1442,12 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "**One caution on the very bottom of the market.** In markets where the going rate for a professional site is NZ$2,500–$8,000, quotes of a couple of hundred dollars sit in a band local buyers have been repeatedly warned about: usually a template, usually no copywriting, usually no tracking. Some of that warning is agency positioning; a good part of it is earned by genuinely bad operators. My own fixed price starts at US$900 — roughly NZ$1,500 — which is deliberately not in that band, because the four things below cost real time and I'd rather charge for them than skip them.",
+        text: "**One caution on the very bottom of the market.** In markets where the going rate for a professional site is NZ$2,500–$8,000, quotes of a couple of hundred dollars sit in a band local buyers have been repeatedly warned about: usually a template, usually no copywriting, usually no tracking. Some of that warning is agency positioning; a good part of it is earned by bad operators. My own fixed price starts at US$900 (roughly NZ$1,500) which is deliberately not in that band, because the four things below cost real time and I'd rather charge for them than skip them.",
       },
       { type: "h2", text: "What a local agency is genuinely better at" },
       {
         type: "p",
-        text: "Not marketing — actual advantages:",
+        text: "Not marketing: actual advantages:",
       },
       { type: "h3", text: "Figuring out what to build" },
       {
@@ -1472,13 +1472,13 @@ const Job = new Schema({
       { type: "h3", text: "Regulated work" },
       {
         type: "p",
-        text: "Health, legal and financial services with compliance requirements — the local knowledge is worth paying for.",
+        text: "Health, legal and financial services with compliance requirements: the local knowledge is worth paying for.",
       },
       { type: "h2", text: "What remote is genuinely better at" },
       {
         type: "list",
         items: [
-          "**Price** — but that's the least interesting advantage.",
+          "**Price**: but that's the least interesting advantage.",
           "**Time zone as an asset.** With NZ specifically, a 7–8 hour gap means work handed off at end of day is often progressed by the next morning. It only works if there's a defined overlap window for calls, so agree one.",
           "**No layers.** You talk to the person writing the code. Nothing is relayed through an account manager, so less gets lost and decisions are faster.",
           "**Availability.** A solo developer can usually start next week. Agencies book out.",
@@ -1488,7 +1488,7 @@ const Job = new Schema({
       { type: "h2", text: "Which should I choose?" },
       {
         type: "p",
-        text: "Use this. Be honest on the first two rows — they decide it.",
+        text: "Use this. Be honest on the first two rows. They decide it.",
       },
       {
         type: "table",
@@ -1507,7 +1507,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Rows one and two carry most of the weight. **If nobody has agreed to write your service pages, hiring cheaply doesn't save money — it stalls the project.**",
+        text: "Rows one and two carry most of the weight. **If nobody has agreed to write your service pages, hiring cheaply doesn't save money. It stalls the project.**",
       },
       { type: "h2", text: "What are the real risks of hiring remotely?" },
       {
@@ -1520,7 +1520,7 @@ const Job = new Schema({
           "**Time zones.** Async can work well or badly. Badly is a question sent Monday answered Wednesday. Agree a fixed weekly call and a response-time expectation before starting.",
           "**Content, again.** A remote developer almost certainly won't write your copy. If you can't or won't, this is the wrong choice regardless of price.",
           "**Accountability.** Cross-border legal recourse is limited in practice. Manage this with milestone payments rather than contracts you'd never enforce.",
-          "**Communication quality.** Not language — precision. Judge it from the first conversation: did they ask clarifying questions, or agree to everything immediately?",
+          "**Communication quality.** Not language: precision. Judge it from the first conversation: did they ask clarifying questions, or agree to everything immediately?",
           "**Continuity.** One person can get ill or take other work. Ask what happens then, and insist the code lives in a repository you own.",
         ],
       },
@@ -1535,7 +1535,7 @@ const Job = new Schema({
           "**Start with a small paid job.** One landing page, or a fix to your existing site. You learn how someone communicates for a fraction of the budget. This single step catches most bad fits.",
           "**Pay in milestones.** A deposit, then payments tied to delivered work. Never the full amount up front.",
           "**Own everything from day one.** Domain in your name, hosting in your account, code in a repository you can access. Ask for repo access at the start, not the end.",
-          "**Get one contactable reference.** Not a testimonial on a website — someone you can email.",
+          "**Get one contactable reference.** Not a testimonial on a website: someone you can email.",
         ],
       },
       {
@@ -1545,11 +1545,11 @@ const Job = new Schema({
       { type: "h2", text: "So what would I actually tell you?" },
       {
         type: "p",
-        text: "If you're a clinic, a trades business or a consultancy in Auckland or Limassol who can't yet describe your services as a page list, and you have the budget — **hire locally.** You'll get a better outcome and you'll spend less of your own time getting there. Losing that enquiry costs me nothing compared to taking on a project that was never going to work.",
+        text: "If you're a clinic, a trades business or a consultancy in Auckland or Limassol who can't yet describe your services as a page list, and you have the budget: **hire locally.** You'll get a better outcome and you'll spend less of your own time getting there. Losing that enquiry costs me nothing compared to taking on a project that was never going to work.",
       },
       {
         type: "p",
-        text: "If you know what you need, you have the words ready, and the budget is what's stopping you — remote is a legitimate way to get a genuinely good site built for a fraction of the local price. Just do the four things above rather than trusting anyone's charm, including mine.",
+        text: "If you know what you need, you have the words ready, and the budget is what's stopping you: remote is a legitimate way to get a good site built for a fraction of the local price. Just do the four things above rather than trusting anyone's charm, including mine.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Is it safe to hire a web developer from another country?" },
@@ -1565,7 +1565,7 @@ const Job = new Schema({
       { type: "h3", text: "What's the biggest risk of hiring remotely?" },
       {
         type: "p",
-        text: "Content. Most remote developers build what you give them and won't write your service pages. If nobody has agreed to write the words, the project stalls after the design is done — and that's a scheduling failure, not a technical one.",
+        text: "Content. Most remote developers build what you give them and won't write your service pages. If nobody has agreed to write the words, the project stalls after the design is done, and that's a scheduling failure, not a technical one.",
       },
       { type: "h3", text: "How do time zones actually work with a remote developer?" },
       {
@@ -1575,12 +1575,12 @@ const Job = new Schema({
       { type: "h3", text: "Should I use a freelancer marketplace or hire directly?" },
       {
         type: "p",
-        text: "Marketplaces add escrow and dispute resolution, which is real protection, in exchange for fees and a bidding dynamic that rewards the lowest price. Hiring directly gives you a better working relationship and no fees, but you carry the risk yourself — which is why milestone payments and a small trial job matter more.",
+        text: "Marketplaces add escrow and dispute resolution, which is real protection, in exchange for fees and a bidding dynamic that rewards the lowest price. Hiring directly gives you a better working relationship and no fees, but you carry the risk yourself, which is why milestone payments and a small trial job matter more.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Answer the first two rows of that table honestly. If both point local, hire local — you'll save money by not starting the wrong project.",
+        text: "Answer the first two rows of that table honestly. If both point local, hire local. You'll save money by not starting the wrong project.",
       },
       {
         type: "p",
@@ -1599,13 +1599,13 @@ const Job = new Schema({
       "Your site is slow for one of seven reasons — and images are usually the first. How to find the cause yourself in ten minutes, free, without technical knowledge.",
     coverImage:
       "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=450&fit=crop",
-    category: "React",
+    category: "Business",
     publishedAt: "2026-08-07",
     tags: ["Performance", "Core Web Vitals", "Small Business"],
     content: [
       {
         type: "p",
-        text: "**Images are the cause about half the time** — usually a photo uploaded straight from a phone. Too many plugins, third-party scripts and cheap shared hosting cover most of the rest. You can diagnose it yourself in ten minutes with PageSpeed Insights, free, no account. Test on **mobile**, not desktop. Most slow sites are fixable in hours, not weeks — don't let anyone sell you a rebuild before they've shown you the diagnosis.",
+        text: "**Images are the cause about half the time**: usually a photo uploaded straight from a phone. Too many plugins, third-party scripts and cheap shared hosting cover most of the rest. You can diagnose it yourself in ten minutes with PageSpeed Insights, free, no account. Test on **mobile**, not desktop. Most slow sites are fixable in hours, not weeks: don't let anyone sell you a rebuild before they've shown you the diagnosis.",
       },
       { type: "h2", text: "Why is my website so slow?" },
       {
@@ -1637,7 +1637,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Underneath the scores, PageSpeed lists specific opportunities in plain-ish English. You don't need to action them yourself — but you now have a list, and anyone quoting you can be asked to address it directly.",
+        text: "Underneath the scores, PageSpeed lists specific opportunities in plain-ish English. You don't need to action them yourself, but you now have a list, and anyone quoting you can be asked to address it directly.",
       },
       { type: "h2", text: "The seven causes, in the order they're usually to blame" },
       { type: "h3", text: "1. Images uploaded at full size" },
@@ -1652,7 +1652,7 @@ const Job = new Schema({
       { type: "h3", text: "2. Too many plugins" },
       {
         type: "p",
-        text: "Every plugin adds code that loads on every page — often on pages where it does nothing. A contact form plugin loading its scripts on your blog is pure waste. Sites accumulate these: a plugin gets installed to try something, the idea gets abandoned, the plugin stays.",
+        text: "Every plugin adds code that loads on every page, often on pages where it does nothing. A contact form plugin loading its scripts on your blog is pure waste. Sites accumulate these: a plugin gets installed to try something, the idea gets abandoned, the plugin stays.",
       },
       { type: "h3", text: "3. Third-party scripts" },
       {
@@ -1672,7 +1672,7 @@ const Job = new Schema({
       { type: "h3", text: "6. A bloated theme or page builder" },
       {
         type: "p",
-        text: "Multipurpose themes ship with features for every possible use case and load code for all of them whether you use them or not. Drag-and-drop page builders often generate deeply nested markup that browsers work hard to render. This one is genuinely expensive to fix, because the fix is usually a rebuild — be sure it's actually the cause before accepting that diagnosis.",
+        text: "Multipurpose themes ship with features for every possible use case and load code for all of them whether you use them or not. Drag-and-drop page builders often generate deeply nested markup that browsers work hard to render. This one is expensive to fix, because the fix is usually a rebuild: be sure it's actually the cause before accepting that diagnosis.",
       },
       { type: "h3", text: "7. Unoptimised code" },
       {
@@ -1686,7 +1686,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "**People leave.** Slow pages lose visitors before they ever see what you sell — and a visitor who leaves at three seconds costs you the same as one who never arrived.",
+        text: "**People leave.** Slow pages lose visitors before they ever see what you sell, and a visitor who leaves at three seconds costs you the same as one who never arrived.",
       },
       {
         type: "p",
@@ -1699,7 +1699,7 @@ const Job = new Schema({
       { type: "h2", text: "Test on mobile, not desktop" },
       {
         type: "p",
-        text: "Your site probably feels fine to you — you're on a laptop, on wifi, with the site already cached in your browser. Your customer is on a phone, on mobile data, visiting for the first time. That's the experience that counts. PageSpeed Insights shows you both; read the mobile tab.",
+        text: "Your site probably feels fine to you. You're on a laptop, on wifi, with the site already cached in your browser. Your customer is on a phone, on mobile data, visiting for the first time. That's the experience that counts. PageSpeed Insights shows you both; read the mobile tab.",
       },
       { type: "h2", text: "What should I do about it?" },
       {
@@ -1709,7 +1709,7 @@ const Job = new Schema({
           "**Fix the images first.** Resize and compress them. This is often the entire problem.",
           "**Remove what you don't use.** Plugins, chat widgets, tracking scripts you no longer read.",
           "**Check your hosting** if the site is slow at busy times and fine at quiet ones.",
-          "**Get a quote for the rest** — and make sure the quote references your actual PageSpeed results.",
+          "**Get a quote for the rest**: and make sure the quote references your actual PageSpeed results.",
         ],
       },
       {
@@ -1720,7 +1720,7 @@ const Job = new Schema({
       { type: "h3", text: "How fast should my website load?" },
       {
         type: "p",
-        text: "Aim for a Largest Contentful Paint under 2.5 seconds on mobile — that's Google's threshold for \"good\". In practice, anything under three seconds feels fine to a visitor and anything over five loses a meaningful share of them before the page appears.",
+        text: "Aim for a Largest Contentful Paint under 2.5 seconds on mobile. That's Google's threshold for \"good\". In practice, anything under three seconds feels fine to a visitor and anything over five loses a meaningful share of them before the page appears.",
       },
       { type: "h3", text: "Will making my website faster improve my Google ranking?" },
       {
@@ -1735,12 +1735,12 @@ const Job = new Schema({
       { type: "h3", text: "Do I need to rebuild my website to make it faster?" },
       {
         type: "p",
-        text: "Usually not. Most slow sites are fixed by resizing images, removing unused plugins and scripts, and enabling caching — hours of work, not a rebuild. A rebuild is genuinely warranted when a bloated theme or page builder is the root cause, but that should be demonstrated with a diagnosis first.",
+        text: "Usually not. Most slow sites are fixed by resizing images, removing unused plugins and scripts, and enabling caching: hours of work, not a rebuild. A rebuild is warranted when a bloated theme or page builder is the root cause, but that should be demonstrated with a diagnosis first.",
       },
       { type: "h3", text: "How much does it cost to speed up a website?" },
       {
         type: "p",
-        text: "Image and plugin cleanup is typically a few hours' work. Hosting upgrades are an ongoing monthly cost. A full performance rebuild is a project-sized number. Get the diagnosis before the quote — it's the only way to know which of those three you're actually looking at.",
+        text: "Image and plugin cleanup is typically a few hours' work. Hosting upgrades are an ongoing monthly cost. A full performance rebuild is a project-sized number. Get the diagnosis before the quote. It's the only way to know which of those three you're actually looking at.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -1749,7 +1749,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Speed is one symptom of a site quietly underperforming, and [nine others worth checking](/blogs/signs-your-website-is-losing-customers) are usually cheaper to fix than this one. If the real complaint is that nobody is finding the site at all, that's a different diagnosis — [start here instead](/blogs/why-website-not-showing-on-google). And if you're weighing up whether any of it needs paying for, [that line is drawn here](/blogs/does-my-website-need-a-developer).",
+        text: "Speed is one symptom of a site quietly underperforming, and [nine others worth checking](/blogs/signs-your-website-is-losing-customers) are usually cheaper to fix than this one. If the real complaint is that nobody is finding the site at all, that's a different diagnosis: [start here instead](/blogs/why-website-not-showing-on-google). And if you're weighing up whether any of it needs paying for, [that line is drawn here](/blogs/does-my-website-need-a-developer).",
       },
       {
         type: "p",
@@ -1757,7 +1757,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "If you'd like someone to read the results with you, book a free 30-minute call — and if the fix is an afternoon of image work, I'll tell you that rather than quote you a rebuild.",
+        text: "If you'd like someone to read the results with you, book a free 30-minute call, and if the fix is an afternoon of image work, I'll tell you that rather than quote you a rebuild.",
       },
     ],
   },
@@ -1795,7 +1795,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "That paragraph tells a developer far more than “I need a booking app” does — and it lets them tell you if there's a cheaper way to solve it. Which brings us to the first thing you should be judging.",
+        text: "That paragraph tells a developer far more than “I need a booking app” does, and it lets them tell you if there's a cheaper way to solve it. Which brings us to the first thing you should be judging.",
       },
       { type: "h2", text: "Judge these five things instead of code" },
       {
@@ -1814,7 +1814,7 @@ const Job = new Schema({
       { type: "h2", text: "2. Can they explain something technical without jargon?" },
       {
         type: "p",
-        text: "Ask them to explain a decision in plain English — why they'd build it one way rather than another. Someone who genuinely understands a thing can explain it to you. Someone hiding behind vocabulary usually can't.",
+        text: "Ask them to explain a decision in plain English: why they'd build it one way rather than another. Someone who understands a thing can explain it to you. Someone hiding behind vocabulary usually can't.",
       },
       {
         type: "p",
@@ -1823,7 +1823,7 @@ const Job = new Schema({
       { type: "h2", text: "3. Have they solved a problem shaped like yours?" },
       {
         type: "p",
-        text: "Not “have they used the same technology” — that's the developer's problem, not yours. Look for a similar shape: a booking flow, a customer database, a payment step, an admin screen where staff manage things.",
+        text: "Not “have they used the same technology”. That's the developer's problem, not yours. Look for a similar shape: a booking flow, a customer database, a payment step, an admin screen where staff manage things.",
       },
       {
         type: "p",
@@ -1836,7 +1836,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "This is where the worst outcomes happen. If everything sits in the developer's accounts, you can't leave — and once you can't leave, the relationship changes. Ask directly: whose name are the accounts in, and can another developer take this over without you? A confident yes is what you want. Hesitation is your answer.",
+        text: "This is where the worst outcomes happen. If everything sits in the developer's accounts, you can't leave, and once you can't leave, the relationship changes. Ask directly: whose name are the accounts in, and can another developer take this over without you? A confident yes is what you want. Hesitation is your answer.",
       },
       { type: "h2", text: "5. Is the price fixed and in writing before work starts?" },
       {
@@ -1858,7 +1858,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Two quotes that look $1,000 apart routinely land within $100 of each other over a year — one had hosting bundled and the other didn't. Also ask whether the price is **fixed or an estimate**. Hourly is legitimate for small ongoing changes and a bad way to buy a whole website, because nobody can tell you what it will end up costing. Country-specific numbers are in the [New Zealand](/blogs/website-cost-new-zealand-2026) and [Cyprus](/blogs/website-cost-cyprus-2026) cost guides.",
+        text: "Two quotes that look $1,000 apart routinely land within $100 of each other over a year: one had hosting bundled and the other didn't. Also ask whether the price is **fixed or an estimate**. Hourly is legitimate for small ongoing changes and a bad way to buy a whole website, because nobody can tell you what it will end up costing. Country-specific numbers are in the [New Zealand](/blogs/website-cost-new-zealand-2026) and [Cyprus](/blogs/website-cost-cyprus-2026) cost guides.",
       },
       { type: "h2", text: "What happens if this doesn't work out?" },
       {
@@ -1876,32 +1876,32 @@ const Job = new Schema({
       { type: "h2", text: "Four questions to ask on the first call" },
       {
         type: "p",
-        text: "Copy these. You don't need to understand the technical content of the answers — you're listening for confidence, specifics and honesty.",
+        text: "Copy these. You don't need to understand the technical content of the answers. You're listening for confidence, specifics and honesty.",
       },
       {
         type: "list",
         items: [
-          "“What could go wrong with this project, and what would you do about it?” — everyone who has finished real projects has a list. A developer who says “nothing, it's straightforward” has either not thought about it or isn't telling you.",
-          "“What's the cheapest version of this that would still be useful to me?” — this tests whether they're on your side. Someone who immediately sees a smaller first version is thinking about your money. Someone who only describes the full build is thinking about theirs.",
-          "“What do I need to give you, and what happens if I'm late?” — client-side delays such as copy, photos, logins and feedback are one of the most common reasons projects slip. A developer who has been burned by this will have a clear answer.",
-          "“What happens after launch if something breaks?” — you want a defined support window and a clear statement of what happens after it. Any specific answer beats a friendly “just message me.”",
+          "“What could go wrong with this project, and what would you do about it?” Everyone who has finished real projects has a list. A developer who says “nothing, it's straightforward” has either not thought about it or isn't telling you.",
+          "“What's the cheapest version of this that would still be useful to me?” This tests whether they're on your side. Someone who immediately sees a smaller first version is thinking about your money. Someone who only describes the full build is thinking about theirs.",
+          "“What do I need to give you, and what happens if I'm late?” Client-side delays such as copy, photos, logins and feedback are one of the most common reasons projects slip. A developer who has been burned by this will have a clear answer.",
+          "“What happens after launch if something breaks?” You want a defined support window and a clear statement of what happens after it. Any specific answer beats a friendly “just message me.”",
         ],
       },
       { type: "h2", text: "What a fair quote includes" },
       {
         type: "p",
-        text: "You can check every item on this list without technical knowledge. If one is missing, ask why — the answer is informative either way.",
+        text: "You can check every item on this list without technical knowledge. If one is missing, ask why: the answer is informative either way.",
       },
       {
         type: "list",
         items: [
           "A fixed number and a timeline, in writing, before work starts",
-          "A clear scope — a list of what's included, and ideally what's explicitly not",
-          "Accounts in your name — code repository, domain, hosting, database",
+          "A clear scope: a list of what's included, and ideally what's explicitly not",
+          "Accounts in your name: code repository, domain, hosting, database",
           "A link you can click before launch to see work in progress on a test version",
           "A defined support period after launch, with what's covered",
           "A number of revision rounds, so “one more change” doesn't become an argument",
-          "What it costs to keep running — hosting, domain renewal, any paid services",
+          "What it costs to keep running: hosting, domain renewal, any paid services",
         ],
       },
       {
@@ -1912,18 +1912,18 @@ const Job = new Schema({
       {
         type: "list",
         items: [
-          "A price with no questions — the most reliable warning sign there is.",
-          "A quote dramatically below every other quote — the gap is almost never efficiency. It's scope, and you'll pay for the missing pieces individually later or live without them.",
-          "No written contract for a project of any real size — this protects you more than it protects the developer.",
-          "Pressure to decide quickly — any developer worth hiring has enough work to let you think for a few days.",
-          "They can't show you anything — a personal project is a fine answer when starting out. “It's all under NDA” for an entire career is not.",
-          "They won't put you in touch with a past client — one reference conversation tells you more than an hour of portfolio browsing.",
+          "A price with no questions: the most reliable warning sign there is.",
+          "A quote dramatically below every other quote: the gap is almost never efficiency. It's scope, and you'll pay for the missing pieces individually later or live without them.",
+          "No written contract for a project of any real size. This protects you more than it protects the developer.",
+          "Pressure to decide quickly: any developer worth hiring has enough work to let you think for a few days.",
+          "They can't show you anything: a personal project is a fine answer when starting out. “It's all under NDA” for an entire career is not.",
+          "They won't put you in touch with a past client: one reference conversation tells you more than an hour of portfolio browsing.",
         ],
       },
       { type: "h2", text: "Test someone cheaply before you commit" },
       {
         type: "p",
-        text: "The best way to reduce risk isn't a longer interview — it's a smaller first job. Pay someone for a few hours of real work before you hand them a twelve-week project: a small fix, a page, or a written review of what you already have.",
+        text: "The best way to reduce risk isn't a longer interview. It's a smaller first job. Pay someone for a few hours of real work before you hand them a twelve-week project: a small fix, a page, or a written review of what you already have.",
       },
       {
         type: "p",
@@ -1937,10 +1937,10 @@ const Job = new Schema({
       {
         type: "list",
         items: [
-          "The problem — what's not working today, in your own words",
-          "Who uses it — customers, staff, admin; and what each of them does with it",
+          "The problem. What's not working today, in your own words",
+          "Who uses it: customers, staff, admin; and what each of them does with it",
           "The one thing it must do on launch day for the project to have been worth it",
-          "Your budget range and deadline — both real, not anchoring numbers",
+          "Your budget range and deadline. Both real, not anchoring numbers",
         ],
       },
       {
@@ -1952,7 +1952,7 @@ const Job = new Schema({
       { type: "h3", text: "Do I need to understand the technology they use?" },
       {
         type: "p",
-        text: "No. You need to understand what it will do, what it costs, how long it takes, and what happens if you want to change developers. The stack is the developer's concern — it only becomes yours if they choose something so unusual that nobody else can maintain it, which is a fair question to ask directly.",
+        text: "No. You need to understand what it will do, what it costs, how long it takes, and what happens if you want to change developers. The stack is the developer's concern. It only becomes yours if they choose something so unusual that nobody else can maintain it, which is a fair question to ask directly.",
       },
       { type: "h3", text: "Is a freelancer or an agency safer?" },
       {
@@ -1967,26 +1967,26 @@ const Job = new Schema({
       { type: "h3", text: "Should I pay a deposit up front?" },
       {
         type: "p",
-        text: "A deposit is normal and reasonable — commonly a third to a half. What matters is that payments are tied to milestones rather than dates, so you're paying for delivered work. Avoid paying the full amount before anything is built.",
+        text: "A deposit is normal and reasonable: commonly a third to a half. The important part is that payments are tied to milestones rather than dates, so you're paying for delivered work. Avoid paying the full amount before anything is built.",
       },
       { type: "h3", text: "What's a reasonable number of revisions to expect?" },
       {
         type: "p",
-        text: "Two to three rounds is standard for a fixed-price build. Unlimited revisions sound generous but often mean the scope is vague. What matters more is that revisions are defined — a revision is a change within the agreed design, not a redesign.",
+        text: "Two to three rounds is standard for a fixed-price build. Unlimited revisions sound generous but often mean the scope is vague. More important is that revisions are defined: a revision is a change within the agreed design, not a redesign.",
       },
       { type: "h3", text: "What if I don't know exactly what I want yet?" },
       {
         type: "p",
-        text: "That's normal and it's fine. Bring the problem and let the developer help shape the solution — that's part of what you're paying for. What you shouldn't do is sign a fixed-price contract while the scope is still vague; agree the discovery first, then price the build.",
+        text: "That's normal and it's fine. Bring the problem and let the developer help shape the solution. That's part of what you're paying for. What you shouldn't do is sign a fixed-price contract while the scope is still vague; agree the discovery first, then price the build.",
       },
       { type: "h2", text: "The short version" },
       {
         type: "p",
-        text: "You're not evaluating code. You're evaluating whether someone asks good questions, explains things clearly, gives you ownership, and puts a number in writing. Those four things are all visible to a non-technical buyer in a single conversation — and they predict outcomes better than any technical test you could run.",
+        text: "You're not evaluating code. You're evaluating whether someone asks good questions, explains things clearly, gives you ownership, and puts a number in writing. Those four things are all visible to a non-technical buyer in a single conversation, and they predict outcomes better than any technical test you could run.",
       },
       {
         type: "p",
-        text: "Two decisions sit either side of this one. Before you hire: [is it an app or a website you need](/blogs/do-i-need-an-app-or-a-website) — getting that wrong costs more than any hiring mistake. And while you're choosing: [remote developer or local agency](/blogs/remote-developer-vs-local-agency) is the trade-off most of the five criteria above come down to in practice.",
+        text: "Two decisions sit either side of this one. Before you hire: [is it an app or a website you need](/blogs/do-i-need-an-app-or-a-website), getting that wrong costs more than any hiring mistake. And while you're choosing: [remote developer or local agency](/blogs/remote-developer-vs-local-agency) is the trade-off most of the five criteria above come down to in practice.",
       },
       {
         type: "p",
@@ -2023,7 +2023,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Google measures loading with Largest Contentful Paint, and the \"good\" threshold is under 2.5 seconds. That's assessed at the 75th percentile of real visitor data — meaning three quarters of your visitors need to be under it, not you on office wifi.",
+        text: "Google measures loading with Largest Contentful Paint, and the \"good\" threshold is under 2.5 seconds. That's assessed at the 75th percentile of real visitor data: meaning three quarters of your visitors need to be under it, not you on office wifi.",
       },
       {
         type: "p",
@@ -2098,7 +2098,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Broken forms tend to break quietly — an expired plugin, a changed mail setting, a filter that started eating your own notifications. Nothing alerts you. Enquiries just stop, and the natural conclusion is that business is slow.",
+        text: "Broken forms tend to break quietly: an expired plugin, a changed mail setting, a filter that started eating your own notifications. Nothing alerts you. Enquiries just stop, and the natural conclusion is that business is slow.",
       },
       {
         type: "p",
@@ -2115,7 +2115,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "You don't need a full price list. A starting figure or a typical project range filters out the people who were never going to buy and reassures everyone else — the way the bands on my own [services page](/services) are meant to.",
+        text: "You don't need a full price list. A starting figure or a typical project range filters out the people who were never going to buy and reassures everyone else: the way the bands on my own [services page](/services) are meant to.",
       },
       { type: "h2", text: "8. The site looks abandoned" },
       {
@@ -2134,7 +2134,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Any one of these plants the thought *are these people still operating?* — and that thought is enough to send someone to a competitor.",
+        text: "Any one of these plants the thought *are these people still operating?*, and that thought is enough to send someone to a competitor.",
       },
       { type: "h2", text: "9. There's no proof anyone has hired you" },
       {
@@ -2156,7 +2156,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "Every extra step between arrival and the thing they wanted loses a share of visitors. It's also the same structural fault that keeps you out of search results — see [why your website doesn't show up on Google](/blogs/why-website-not-showing-on-google).",
+        text: "Every extra step between arrival and the thing they wanted loses a share of visitors. It's also the same structural fault that keeps you out of search results: see [why your website doesn't show up on Google](/blogs/why-website-not-showing-on-google).",
       },
       {
         type: "p",
@@ -2195,7 +2195,7 @@ const Job = new Schema({
       { type: "h3", text: "Should I put prices on my website?" },
       {
         type: "p",
-        text: "A starting figure or a range, yes. Without one, visitors assume you are expensive and don't enquire to check — a loss you never see, which is why it goes uncorrected for years. You don't need a full price list to fix it.",
+        text: "A starting figure or a range, yes. Without one, visitors assume you are expensive and don't enquire to check: a loss you never see, which is why it goes uncorrected for years. You don't need a full price list to fix it.",
       },
       { type: "h3", text: "Why does my website look fine to me but slow to customers?" },
       {
@@ -2209,7 +2209,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "If you work through the ten and can't tell which you could handle yourself, [this walks through exactly that line](/blogs/does-my-website-need-a-developer) — which symptoms are a free afternoon and which are a real project.",
+        text: "If you work through the ten and can't tell which you could handle yourself, [this walks through exactly that line](/blogs/does-my-website-need-a-developer), which symptoms are a free afternoon and which are a real project.",
       },
       {
         type: "p",
@@ -2261,7 +2261,7 @@ const Job = new Schema({
       { type: "h2", text: "Step 2: Are you accidentally blocking Google?" },
       {
         type: "p",
-        text: "If nothing came back, something is usually telling search engines to stay away — and more often than not it was switched on deliberately during the build and never switched off.",
+        text: "If nothing came back, something is usually telling search engines to stay away, and more often than not it was switched on deliberately during the build and never switched off.",
       },
       { type: "p", text: "**Check the robots file.** Visit:" },
       { type: "code", lang: "text", code: `yourbusiness.co.nz/robots.txt` },
@@ -2283,16 +2283,16 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "**On WordPress**, look in Settings → Reading for a checkbox about discouraging search engines. It gets ticked on staging sites and forgotten at launch. It is responsible for a genuinely embarrassing number of invisible business websites.",
+        text: "**On WordPress**, look in Settings → Reading for a checkbox about discouraging search engines. It gets ticked on staging sites and forgotten at launch. It is responsible for an embarrassing number of invisible business websites.",
       },
       {
         type: "p",
-        text: "**If the site is brand new**, none of the above may apply — Google may simply not have got to you yet. Set up Google Search Console, submit your sitemap, and expect days to weeks rather than hours.",
+        text: "**If the site is brand new**, none of the above may apply: Google may simply not have got to you yet. Set up Google Search Console, submit your sitemap, and expect days to weeks rather than hours.",
       },
       { type: "h2", text: "Step 3: You're indexed, but ranking too low to see" },
       {
         type: "p",
-        text: "This is where most businesses actually are, and it's a different problem entirely — not invisibility, but position.",
+        text: "This is where most businesses actually are, and it's a different problem entirely, not invisibility, but position.",
       },
       {
         type: "p",
@@ -2304,7 +2304,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "**Confirm it in Search Console** (Performance → Search results, add the \"Position\" column). You'll typically find you're on page three or beyond for the queries that matter — visible in principle, invisible in practice.",
+        text: "**Confirm it in Search Console** (Performance → Search results, add the \"Position\" column). You'll typically find you're on page three or beyond for the queries that matter: visible in principle, invisible in practice.",
       },
       { type: "h2", text: "Step 4: Nothing on your site targets what people search" },
       { type: "p", text: "Now the diagnosis gets useful." },
@@ -2331,11 +2331,11 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "If it's national directories, franchises, and businesses ten times your size, that phrase isn't available to you yet — not because your site is bad, but because ranking there requires years of accumulated authority.",
+        text: "If it's national directories, franchises, and businesses ten times your size, that phrase isn't available to you yet, not because your site is bad, but because ranking there requires years of accumulated authority.",
       },
       {
         type: "p",
-        text: "**What works instead:** go longer and more specific. \"Electrician\" is unwinnable. \"Emergency electrician Papakura\" might be sitting there with nobody competing for it properly. Fewer people search it — but the ones who do are ready to call, and you can actually rank.",
+        text: "**What works instead:** go longer and more specific. \"Electrician\" is unwinnable. \"Emergency electrician Papakura\" might be sitting there with nobody competing for it properly. Fewer people search it, but the ones who do are ready to call, and you can actually rank.",
       },
       {
         type: "p",
@@ -2352,16 +2352,16 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "A local business can be invisible in the map pack while ranking respectably in normal results, and vice versa. If your customers are local, this is often worth more than everything above — and it's free.",
+        text: "A local business can be invisible in the map pack while ranking respectably in normal results, and vice versa. If your customers are local, this is often worth more than everything above, and it's free.",
       },
       { type: "h2", text: "Step 7: Slow sites rank worse" },
       {
         type: "p",
-        text: "Once the fundamentals are right, speed becomes a genuine differentiator. Google's page experience signals measure loading, responsiveness and visual stability from real visitor data — LCP under 2.5 seconds, INP under 200 milliseconds, and CLS under 0.1.",
+        text: "Once the fundamentals are right, speed becomes a genuine differentiator. Google's page experience signals measure loading, responsiveness and visual stability from real visitor data: LCP under 2.5 seconds, INP under 200 milliseconds, and CLS under 0.1.",
       },
       {
         type: "p",
-        text: "It isn't the strongest factor — content and authority still matter more — but between two comparable pages it can decide which one wins.",
+        text: "It isn't the strongest factor, content and authority still matter more, but between two comparable pages it can decide which one wins.",
       },
       {
         type: "p",
@@ -2374,7 +2374,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "For a new site, expect roughly three months before meaningful movement and around six before it compounds. That isn't a dodge — it's how long it takes to accumulate enough signals. Judging results after four weeks is the most common reason businesses abandon an approach that was working.",
+        text: "For a new site, expect roughly three months before meaningful movement and around six before it compounds. That isn't a dodge. It's how long it takes to accumulate enough signals. Judging results after four weeks is the most common reason businesses abandon an approach that was working.",
       },
       { type: "h2", text: "Quick reference" },
       {
@@ -2396,12 +2396,12 @@ Disallow: /`,
       { type: "h3", text: "Why is my website not showing on Google?" },
       {
         type: "p",
-        text: "There are four distinct causes and they need different fixes: the site isn't indexed at all, it's actively blocked by a robots.txt rule or a noindex tag, it's indexed but ranking too low to see, or nothing on it targets the phrases people actually search. Run a `site:yourdomain.com` search first — that single test tells you which of the four you have.",
+        text: "There are four distinct causes and they need different fixes: the site isn't indexed at all, it's actively blocked by a robots.txt rule or a noindex tag, it's indexed but ranking too low to see, or nothing on it targets the phrases people actually search. Run a `site:yourdomain.com` search first, that single test tells you which of the four you have.",
       },
       { type: "h3", text: "How do I check if my website is indexed by Google?" },
       {
         type: "p",
-        text: "Search `site:yourdomain.com` in Google. If pages come back, you're indexed and your problem is ranking position rather than visibility. If nothing comes back, Google either doesn't know about the site yet or is being told to stay away — check robots.txt and your homepage source for a noindex tag.",
+        text: "Search `site:yourdomain.com` in Google. If pages come back, you're indexed and your problem is ranking position rather than visibility. If nothing comes back, Google either doesn't know about the site yet or is being told to stay away: check robots.txt and your homepage source for a noindex tag.",
       },
       { type: "h3", text: "How long does it take for a new website to appear on Google?" },
       {
@@ -2411,12 +2411,12 @@ Disallow: /`,
       { type: "h3", text: "Why does my business name rank but not my services?" },
       {
         type: "p",
-        text: "Because Google ranks pages, not businesses. Your homepage is the obvious answer for your own name, but a service that gets one sentence on a shared services page is competing against sites with a full dedicated page for that exact service — and it loses reliably. One page per service you want customers for is the fix.",
+        text: "Because Google ranks pages, not businesses. Your homepage is the obvious answer for your own name, but a service that gets one sentence on a shared services page is competing against sites with a full dedicated page for that exact service, and it loses reliably. One page per service you want customers for is the fix.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Run the `site:` search on your own domain right now. Whichever of the four problems it points to, you'll know within a minute which one you're solving — and that's the difference between fixing it and paying a retainer to find out.",
+        text: "Run the `site:` search on your own domain right now. Whichever of the four problems it points to, you'll know within a minute which one you're solving, and that's the difference between fixing it and paying a retainer to find out.",
       },
       {
         type: "p",
@@ -2479,7 +2479,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "**Your contact form is broken.** Submit it from a phone, on mobile data, using an address you control. Confirm it arrives and isn't in spam. Broken forms fail silently — nothing tells you, enquiries just stop.",
+        text: "**Your contact form is broken.** Submit it from a phone, on mobile data, using an address you control. Confirm it arrives and isn't in spam. Broken forms fail silently. Nothing tells you, enquiries just stop.",
       },
       {
         type: "p",
@@ -2491,7 +2491,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "**You're accidentally blocked from Google.** Search `site:yourdomain.com`. If nothing comes back, something is telling search engines to stay away — often a checkbox left on from the build. That's a five-minute fix, not a rebuild, and there's a full walkthrough in [why your website doesn't show up on Google](/blogs/why-website-not-showing-on-google).",
+        text: "**You're accidentally blocked from Google.** Search `site:yourdomain.com`. If nothing comes back, something is telling search engines to stay away, often a checkbox left on from the build. That's a five-minute fix, not a rebuild, and there's a full walkthrough in [why your website doesn't show up on Google](/blogs/why-website-not-showing-on-google).",
       },
       {
         type: "p",
@@ -2504,11 +2504,11 @@ Disallow: /`,
       { type: "h2", text: "Things a developer fixes without rebuilding" },
       {
         type: "p",
-        text: "The middle category, and the one most under-used — because it's easier to sell a redesign than a repair.",
+        text: "The middle category, and the one most under-used, because it's easier to sell a redesign than a repair.",
       },
       {
         type: "p",
-        text: "**Speed problems.** Oversized images, too much JavaScript, render-blocking scripts, missing image dimensions. Real engineering work, but it's surgery on an existing site rather than replacement. A site failing Google's thresholds — LCP under 2.5 seconds, INP under 200 milliseconds, CLS under 0.1 — can usually be brought inside them without touching the design.",
+        text: "**Speed problems.** Oversized images, too much JavaScript, render-blocking scripts, missing image dimensions. Real engineering work, but it's surgery on an existing site rather than replacement. A site failing Google's thresholds (LCP under 2.5 seconds, INP under 200 milliseconds, CLS under 0.1) can usually be brought inside them without touching the design.",
       },
       {
         type: "p",
@@ -2516,7 +2516,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "**Missing service pages.** If you rank for nothing because eight services share one page, the answer is more pages — not a new site.",
+        text: "**Missing service pages.** If you rank for nothing because eight services share one page, the answer is more pages, not a new site.",
       },
       {
         type: "p",
@@ -2528,7 +2528,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "**The rule of thumb:** if the site's structure is sound and specific things are wrong with it, repair. Repair is cheaper, faster, and preserves the search history the site has already built — which a rebuild can easily throw away.",
+        text: "**The rule of thumb:** if the site's structure is sound and specific things are wrong with it, repair. Repair is cheaper, faster, and preserves the search history the site has already built, which a rebuild can easily throw away.",
       },
       { type: "h2", text: "Things that genuinely need a rebuild" },
       {
@@ -2537,7 +2537,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "**You can't change anything without paying someone.** If updating a phone number needs a developer, the cost isn't the website — it's every small change for the next five years.",
+        text: "**You can't change anything without paying someone.** If updating a phone number needs a developer, the cost isn't the website. It's every small change for the next five years.",
       },
       {
         type: "p",
@@ -2599,7 +2599,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "That last one matters more than it sounds. A rebuild that changes your page addresses without redirects can erase years of accumulated search visibility overnight. It's recoverable, but only if someone plans for it — and the plan needs to exist before the build, not after the traffic drops.",
+        text: "That last one matters more than it sounds. A rebuild that changes your page addresses without redirects can erase years of accumulated search visibility overnight. It's recoverable, but only if someone plans for it, and the plan needs to exist before the build, not after the traffic drops.",
       },
       { type: "h2", text: "The short version" },
       {
@@ -2623,17 +2623,17 @@ Disallow: /`,
       { type: "h3", text: "Do I need a new website or just fixes?" },
       {
         type: "p",
-        text: "Ask whether the structure is sound with specific things wrong with it, or whether the structure itself is the problem. Specific faults — slow images, broken mobile layout, missing service pages — are repairs. A platform you can't update, can't secure, or that breaks every time it's touched is a rebuild. Get a quote for fixing everything on your list; if it's a small fraction of a new site, repair.",
+        text: "Ask whether the structure is sound with specific things wrong with it, or whether the structure itself is the problem. Specific faults (slow images, broken mobile layout, missing service pages) are repairs. A platform you can't update, can't secure, or that breaks every time it's touched is a rebuild. Get a quote for fixing everything on your list; if it's a small fraction of a new site, repair.",
       },
       { type: "h3", text: "How do I know if my website needs to be rebuilt?" },
       {
         type: "p",
-        text: "Four signals make a rebuild the honest answer: you can't change anything without paying someone, the platform is no longer maintained, there are security holes that can't be patched, or every fix breaks something else. Age alone is not one of them — \"the technology is old\" is only a reason if someone can say what it costs you.",
+        text: "Four signals make a rebuild the honest answer: you can't change anything without paying someone, the platform is no longer maintained, there are security holes that can't be patched, or every fix breaks something else. Age alone is not one of them: \"the technology is old\" is only a reason if someone can say what it costs you.",
       },
       { type: "h3", text: "Will a new website hurt my Google rankings?" },
       {
         type: "p",
-        text: "It can, badly, if page addresses change without redirects — years of accumulated visibility can go overnight. It's recoverable, but only if the redirect plan exists before the build rather than after the traffic drops. Ask any developer quoting a rebuild how they'll preserve your existing URLs; a good answer is specific, and no answer at all is a warning.",
+        text: "It can, badly, if page addresses change without redirects: years of accumulated visibility can go overnight. It's recoverable, but only if the redirect plan exists before the build rather than after the traffic drops. Ask any developer quoting a rebuild how they'll preserve your existing URLs; a good answer is specific, and no answer at all is a warning.",
       },
       { type: "h3", text: "What website problems can I fix myself for free?" },
       {
@@ -2643,15 +2643,15 @@ Disallow: /`,
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Work down the free list first. If your symptom survives all five, you have a real diagnosis to hand a developer — and a much better conversation than \"my website needs work\".",
+        text: "Work down the free list first. If your symptom survives all five, you have a real diagnosis to hand a developer, and a much better conversation than \"my website needs work\".",
       },
       {
         type: "p",
-        text: "If the symptom you arrived with was speed, [the seven usual causes](/blogs/why-is-my-website-slow) will narrow it further before you talk to anyone. And if the answer here turns out to be yes, you do need someone, [how to hire a web developer](/blogs/how-to-hire-a-web-developer) is the next step — mostly a matter of judging the conversation rather than the code.",
+        text: "If the symptom you arrived with was speed, [the seven usual causes](/blogs/why-is-my-website-slow) will narrow it further before you talk to anyone. And if the answer here turns out to be yes, you do need someone, [how to hire a web developer](/blogs/how-to-hire-a-web-developer) is the next step, mostly a matter of judging the conversation rather than the code.",
       },
       {
         type: "p",
-        text: "If you'd like that assessment for nothing, [book a free 30-minute call](/contact). If your site needs four small fixes rather than a project, I'd rather tell you that than sell you a rebuild — and you can see what I do build on the [services page](/services).",
+        text: "If you'd like that assessment for nothing, [book a free 30-minute call](/contact). If your site needs four small fixes rather than a project, I'd rather tell you that than sell you a rebuild, and you can see what I do build on the [services page](/services).",
       },
     ],
   },
@@ -2697,9 +2697,9 @@ Disallow: /`,
       {
         type: "list",
         items: [
-          "**Below about 1%** — conversion problem. Fixing the page is faster and cheaper than buying traffic.",
-          "**At 2% or better, but still too few leads** — traffic problem. The page works; not enough people reach it. That's a content and search spend, not a redesign.",
-          "**Under a couple of hundred visitors a month** — you have both, and not enough data to tell them apart. Start with reason 4 below, because until tracking is right, everything after it is guesswork.",
+          "**Below about 1%**: conversion problem. Fixing the page is faster and cheaper than buying traffic.",
+          "**At 2% or better, but still too few leads**: traffic problem. The page works; not enough people reach it. That's a content and search spend, not a redesign.",
+          "**Under a couple of hundred visitors a month**: you have both, and not enough data to tell them apart. Start with reason 4 below, because until tracking is right, everything after it is guesswork.",
         ],
       },
       {
@@ -2713,7 +2713,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "Every page needs **one primary action, repeated**. Everything else should look secondary — a text link, not another button competing for the same attention.",
+        text: "Every page needs **one primary action, repeated**. Everything else should look secondary: a text link, not another button competing for the same attention.",
       },
       {
         type: "p",
@@ -2736,7 +2736,7 @@ Disallow: /`,
         type: "list",
         items: [
           "Run the page through [PageSpeed Insights](https://pagespeed.web.dev/)",
-          "Read the **field data** section, not the lab score — that's real visitors on real phones",
+          "Read the **field data** section, not the lab score. That's real visitors on real phones",
           "If mobile LCP is above 4 seconds, fix that before you touch copy or design",
         ],
       },
@@ -2764,7 +2764,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "The explicit width and height matter as much as the srcset. Without them the browser can't reserve space, so the page jumps as each image lands — a separate Core Web Vital, and a separate reason people leave. The full list of causes is in [why your website is slow](/blogs/why-is-my-website-slow).",
+        text: "The explicit width and height matter as much as the srcset. Without them the browser can't reserve space, so the page jumps as each image lands: a separate Core Web Vital, and a separate reason people leave. The full list of causes is in [why your website is slow](/blogs/why-is-my-website-slow).",
       },
       { type: "h2", text: "3. The form asks for too much, too early" },
       {
@@ -2773,7 +2773,7 @@ Disallow: /`,
       },
       {
         type: "p",
-        text: "Ask for the minimum that lets you reply: **a name, an email or phone number, and one free-text box.** Qualify on the call — that is what the call is for.",
+        text: "Ask for the minimum that lets you reply: **a name, an email or phone number, and one free-text box.** Qualify on the call, that is what the call is for.",
       },
       {
         type: "p",
@@ -2802,7 +2802,7 @@ if (req.body.website_url) {
       { type: "h2", text: "4. Nobody is tracking submissions, so nobody knows the form works" },
       {
         type: "p",
-        text: "This one costs the most and gets noticed the least. I have opened client sites where the contact form had been failing silently for months — success message showing on screen, email never sending, nobody aware because nobody was measuring.",
+        text: "This one costs the most and gets noticed the least. I have opened client sites where the contact form had been failing silently for months: success message showing on screen, email never sending, nobody aware because nobody was measuring.",
       },
       {
         type: "p",
@@ -2860,9 +2860,9 @@ form.addEventListener("submit", async (e) => {
       {
         type: "list",
         items: [
-          "**SPF** — which servers are allowed to send mail as you",
-          "**DKIM** — cryptographically signs your outgoing mail",
-          "**DMARC** — tells providers what to do when the first two fail",
+          "**SPF**: which servers are allowed to send mail as you",
+          "**DKIM**: cryptographically signs your outgoing mail",
+          "**DMARC**: tells providers what to do when the first two fail",
         ],
       },
       {
@@ -2892,7 +2892,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       },
       {
         type: "p",
-        text: "Same business, same facts. The second one answers where, when and how much — the three things every buyer checks silently before they get in touch.",
+        text: "Same business, same facts. The second one answers where, when and how much: the three things every buyer checks silently before they get in touch.",
       },
       { type: "h2", text: "7. There's no proof, so there's no reason to believe you" },
       {
@@ -2904,27 +2904,27 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
         items: [
           "A named case study with a before-and-after number",
           "Reviews carrying the reviewer's full name and business",
-          "Logos of clients you have genuinely worked with",
+          "Logos of clients you have worked with",
           "Photographs of real work, not stock images",
           "Certifications, insurance, trade memberships",
         ],
       },
       {
         type: "p",
-        text: "Three specific named reviews beat thirty anonymous five-star ratings. And put the proof next to the call to action, not on a testimonials page nobody visits — it has to be in front of the person at the moment they decide.",
+        text: "Three specific named reviews beat thirty anonymous five-star ratings. And put the proof next to the call to action, not on a testimonials page nobody visits. It has to be in front of the person at the moment they decide.",
       },
       { type: "h2", text: "8. You're ranking for the wrong searches" },
       {
         type: "p",
-        text: "Sometimes the traffic is real and the page is fine — the visitors are simply the wrong ones. Someone searching \"how to unblock a drain yourself\" will not hire you, however good the page is.",
+        text: "Sometimes the traffic is real and the page is fine: the visitors are simply the wrong ones. Someone searching \"how to unblock a drain yourself\" will not hire you, however good the page is.",
       },
       {
         type: "p",
-        text: "Check Google Search Console: **Performance → Queries**, sorted by impressions. If your top queries are informational — \"how to\", \"what is\", \"DIY\" — you're attracting readers rather than buyers.",
+        text: "Check Google Search Console: **Performance → Queries**, sorted by impressions. If your top queries are informational (\"how to\", \"what is\", \"DIY\") you're attracting readers rather than buyers.",
       },
       {
         type: "p",
-        text: "The fix is a service page written for commercial-intent phrasing: the words people use once they've decided to pay someone. One page per service per location, each genuinely different from the others. If you're not appearing at all rather than appearing for the wrong things, that's a different problem — [why your website doesn't show up on Google](/blogs/why-website-not-showing-on-google) covers it.",
+        text: "The fix is a service page written for commercial-intent phrasing: the words people use once they've decided to pay someone. One page per service per location, each different from the others. If you're not appearing at all rather than appearing for the wrong things, that's a different problem: [why your website doesn't show up on Google](/blogs/why-website-not-showing-on-google) covers it.",
       },
       { type: "h2", text: "9. Local buyers can't tell whether you're local" },
       {
@@ -2989,11 +2989,11 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       {
         type: "list",
         items: [
-          "**Tracking and deliverability** (4, 5) — without these, everything after is guesswork",
-          "**Speed** (2) — the single biggest lever on mobile",
-          "**Form and call to action** (1, 3) — the cheapest wins on the list",
-          "**Copy and proof** (6, 7) — mostly your time",
-          "**Search intent and local signals** (8, 9) — ongoing, slowest to show",
+          "**Tracking and deliverability** (4, 5), without these, everything after is guesswork",
+          "**Speed** (2): the single biggest lever on mobile",
+          "**Form and call to action** (1, 3): the cheapest wins on the list",
+          "**Copy and proof** (6, 7), mostly your time",
+          "**Search intent and local signals** (8, 9): ongoing, slowest to show",
         ],
       },
       {
@@ -3003,7 +3003,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h2", text: "When you don't need to hire anyone" },
       {
         type: "p",
-        text: "Worth saying plainly, because a good share of this list is genuinely DIY.",
+        text: "Worth saying plainly, because a good share of this list is DIY.",
       },
       {
         type: "p",
@@ -3011,11 +3011,11 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       },
       {
         type: "p",
-        text: "**Reasons 2, 4 and 5 are where it gets technical** — event tracking that fires on real success, DNS records, and performance work that survives your next theme update. Guessing here is how a site ends up reporting successful submissions while the enquiries quietly vanish.",
+        text: "**Reasons 2, 4 and 5 are where it gets technical**: event tracking that fires on real success, DNS records, and performance work that survives your next theme update. Guessing here is how a site ends up reporting successful submissions while the enquiries quietly vanish.",
       },
       {
         type: "p",
-        text: "**A rebuild is only justified when the platform itself blocks the fixes** — usually a page builder you cannot get under four seconds, or a host whose mail you cannot configure. If someone quotes you a new site before they've run your numbers, get a second opinion. [Does your website need a developer or just a few fixes?](/blogs/does-my-website-need-a-developer) is the longer version of that judgement call, and [how to hire a web developer](/blogs/how-to-hire-a-web-developer) covers what to ask if the answer is yes.",
+        text: "**A rebuild is only justified when the platform itself blocks the fixes**: usually a page builder you cannot get under four seconds, or a host whose mail you cannot configure. If someone quotes you a new site before they've run your numbers, get a second opinion. [Does your website need a developer or just a few fixes?](/blogs/does-my-website-need-a-developer) is the longer version of that judgement call, and [how to hire a web developer](/blogs/how-to-hire-a-web-developer) covers what to ask if the answer is yes.",
       },
       {
         type: "p",
@@ -3025,7 +3025,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h3", text: "How many leads should a small business website get per month?" },
       {
         type: "p",
-        text: "It depends on traffic, not on the site alone. At a healthy 1–3% conversion rate, 500 monthly visitors should produce roughly 5–15 enquiries. Below 1%, fix the page before you buy traffic — more visitors to a page that converts nobody just costs more.",
+        text: "It depends on traffic, not on the site alone. At a healthy 1–3% conversion rate, 500 monthly visitors should produce roughly 5–15 enquiries. Below 1%, fix the page before you buy traffic: more visitors to a page that converts nobody just costs more.",
       },
       { type: "h3", text: "My website gets visitors but no enquiries — what should I check first?" },
       {
@@ -3040,7 +3040,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h3", text: "Do I need a new website to get more leads?" },
       {
         type: "p",
-        text: "Usually not. Tracking, speed, a simpler form and clearer copy fix most lead problems on an existing site for a fraction of what a rebuild costs. A rebuild is justified when the platform itself blocks those fixes — not because the site looks dated.",
+        text: "Usually not. Tracking, speed, a simpler form and clearer copy fix most lead problems on an existing site for a fraction of what a rebuild costs. A rebuild is justified when the platform itself blocks those fixes, not because the site looks dated.",
       },
       { type: "h3", text: "How long before I see more leads after fixing this?" },
       {
@@ -3050,12 +3050,12 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h3", text: "Can I fix this myself or should I hire someone?" },
       {
         type: "p",
-        text: "The copy, proof and form work is genuinely DIY on any mainstream platform. Tracking, email deliverability and performance are where self-diagnosis usually goes wrong — those three are worth a second pair of eyes.",
+        text: "The copy, proof and form work is DIY on any mainstream platform. Tracking, email deliverability and performance are where self-diagnosis usually goes wrong. Those three are worth a second pair of eyes.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Do the arithmetic at the top first. It takes five minutes and it decides whether you're fixing a page or buying traffic — and getting that one call wrong is what makes the rest expensive.",
+        text: "Do the arithmetic at the top first. It takes five minutes and it decides whether you're fixing a page or buying traffic, and getting that one call wrong is what makes the rest expensive.",
       },
       {
         type: "p",
@@ -3072,7 +3072,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       "What a redesign really costs in NZ, tier by tier and excluding GST — the seven things that move the number, and when a redesign is the wrong spend entirely.",
     coverImage:
       "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&h=450&fit=crop",
-    category: "Business",
+    category: "Pricing",
     publishedAt: "2026-08-11",
     tags: ["Website Cost", "New Zealand", "Small Business"],
     content: [
@@ -3102,11 +3102,11 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       },
       {
         type: "p",
-        text: "Read those side by side and the spread stops looking like a quality gap. The same Auckland studio is explicit about it: CBD agencies typically quote **$15,000–$30,000+** for projects lower-overhead providers deliver for **$4,000–$8,000**, and the difference is overhead rather than capability — offices, account managers, and the layers between you and whoever writes the code.",
+        text: "Read those side by side and the spread stops looking like a quality gap. The same Auckland studio is explicit about it: CBD agencies typically quote **$15,000–$30,000+** for projects lower-overhead providers deliver for **$4,000–$8,000**, and the difference is overhead rather than capability, offices, account managers, and the layers between you and whoever writes the code.",
       },
       {
         type: "p",
-        text: "One reconciliation, since this site publishes both numbers: [what a website costs in New Zealand](/blogs/website-cost-new-zealand-2026) puts most new small business builds at $1,500–$8,000. That's the same market seen from the other end — small brochure builds, where a refresh here at $2,000–$5,000 lines up exactly. The higher redesign bands describe projects that change structure, copy or platform, which is a different job from putting up five pages.",
+        text: "One reconciliation, since this site publishes both numbers: [what a website costs in New Zealand](/blogs/website-cost-new-zealand-2026) puts most new small business builds at $1,500–$8,000. That's the same market seen from the other end: small brochure builds, where a refresh here at $2,000–$5,000 lines up exactly. The higher redesign bands describe projects that change structure, copy or platform, which is a different job from putting up five pages.",
       },
       {
         type: "p",
@@ -3115,7 +3115,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h2", text: "Is a redesign cheaper than a new website?" },
       {
         type: "p",
-        text: "Usually — but by **20–40%**, not half.",
+        text: "Usually, but by **20–40%**, not half.",
       },
       {
         type: "p",
@@ -3123,18 +3123,18 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       },
       {
         type: "p",
-        text: "And the saving evaporates entirely if you **change platform at the same time**. WordPress to Webflow, or Wix to custom, means full content migration, URL mapping and a redirect plan stacked on top of the design work — new-build prices, with the added constraint of preserving rankings you already have.",
+        text: "And the saving evaporates entirely if you **change platform at the same time**. WordPress to Webflow, or Wix to custom, means full content migration, URL mapping and a redirect plan stacked on top of the design work: new-build prices, with the added constraint of preserving rankings you already have.",
       },
       { type: "h2", text: "The seven things that actually move the number" },
       { type: "h3", text: "1. Unique templates, not total pages" },
       {
         type: "p",
-        text: "Ten pages using three layouts is a small job. Six pages using six layouts is a bigger one. Ask any provider how many **unique templates** they're building — that number drives the hours far more than the page count does.",
+        text: "Ten pages using three layouts is a small job. Six pages using six layouts is a bigger one. Ask any provider how many **unique templates** they're building. That number drives the hours far more than the page count does.",
       },
       { type: "h3", text: "2. Who writes the copy" },
       {
         type: "p",
-        text: "The most underestimated line item on every quote. Supply final, signed-off copy and you save real money; provider-written copy adds roughly **$150–$400 per page**. Be honest with yourself about which you'll actually do — redesigns run late waiting on client content far more often than on developer capacity.",
+        text: "The most underestimated line item on every quote. Supply final, signed-off copy and you save real money; provider-written copy adds roughly **$150–$400 per page**. Be honest with yourself about which you'll actually do: redesigns run late waiting on client content far more often than on developer capacity.",
       },
       { type: "h3", text: "3. Template versus custom design" },
       {
@@ -3144,12 +3144,12 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h3", text: "4. Integrations" },
       {
         type: "p",
-        text: "Each system — Xero, a booking engine, a CRM, a payment gateway, an inventory feed — is discrete work with its own testing and its own failure modes. Budget **$500–$2,500 each**. \"It has an API\" is not the same sentence as \"it's a two-hour job\".",
+        text: "Each system (Xero, a booking engine, a CRM, a payment gateway, an inventory feed) is discrete work with its own testing and its own failure modes. Budget **$500–$2,500 each**. \"It has an API\" is not the same sentence as \"it's a two-hour job\".",
       },
       { type: "h3", text: "5. Content migration and redirects" },
       {
         type: "p",
-        text: "Forty blog posts with existing rankings means mapping every old URL to a new one with 301 redirects. Skip it and you lose visibility you spent years earning. Budget **$500–$2,000** of unglamorous, essential work — and check for it explicitly, because it's the line most commonly missing from a cheap quote.",
+        text: "Forty blog posts with existing rankings means mapping every old URL to a new one with 301 redirects. Skip it and you lose visibility you spent years earning. Budget **$500–$2,000** of unglamorous, essential work, and check for it explicitly, because it's the line most commonly missing from a cheap quote.",
       },
       {
         type: "p",
@@ -3174,25 +3174,25 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h3", text: "6. Accessibility and performance targets" },
       {
         type: "p",
-        text: "\"Fast and accessible\" is not free. WCAG 2.1 AA and good Core Web Vitals on real devices add testing and remediation time. Worth paying for — but ask for it explicitly rather than assuming it's included, because \"fast\" is not a target and Core Web Vitals thresholds are.",
+        text: "\"Fast and accessible\" is not free. WCAG 2.1 AA and good Core Web Vitals on real devices add testing and remediation time. Worth paying for, but ask for it explicitly rather than assuming it's included, because \"fast\" is not a target and Core Web Vitals thresholds are.",
       },
       { type: "h3", text: "7. Scope creep after design sign-off" },
       {
         type: "p",
-        text: "The most common cause of overrun on both sides. Some providers absorb changes and quietly resent them; others issue variations. Neither is wrong — ask which, before you sign, so nobody is surprised in week six.",
+        text: "The most common cause of overrun on both sides. Some providers absorb changes and resent them; others issue variations. Neither is wrong: ask which, before you sign, so nobody is surprised in week six.",
       },
       { type: "h2", text: "What you get at each price point" },
       {
         type: "p",
-        text: "**$2,000–$5,000** — a themed site carrying your branding, responsive, 5–8 pages, contact form, basic on-page SEO. Content largely yours to write. Good value when your content is strong and the site simply looks dated.",
+        text: "**$2,000–$5,000**: a themed site carrying your branding, responsive, 5–8 pages, contact form, basic on-page SEO. Content largely yours to write. Good value when your content is strong and the site simply looks dated.",
       },
       {
         type: "p",
-        text: "**$5,000–$15,000** — custom design across several templates, navigation restructured around how people actually buy from you, an editable CMS, integrations, proper redirect mapping, performance work, and copy support. This is where a redesign stops being a facelift and starts being an investment.",
+        text: "**$5,000–$15,000**: custom design across several templates, navigation restructured around how people actually buy from you, an editable CMS, integrations, proper redirect mapping, performance work, and copy support. This is where a redesign stops being a facelift and starts being an investment.",
       },
       {
         type: "p",
-        text: "**$15,000+** — all of the above plus research, new information architecture, full copywriting, custom functionality and a longer discovery phase. Justified when the site is a primary revenue channel and a single percentage point of conversion is worth thousands a month.",
+        text: "**$15,000+**: all of the above plus research, new information architecture, full copywriting, custom functionality and a longer discovery phase. Justified when the site is a primary revenue channel and a single percentage point of conversion is worth thousands a month.",
       },
       { type: "h2", text: "When a redesign is the wrong spend" },
       {
@@ -3215,12 +3215,12 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       {
         type: "list",
         items: [
-          "**Hosting** — $20–$100/month",
-          "**Domain renewal** — $25–$50/year for a .co.nz",
-          "**Maintenance and support** — $50–$300/month",
-          "**Premium plugin licences** — $200–$800/year on a typical WordPress build, rarely mentioned at the point of sale",
-          "**Stock photography** — $0 on free tiers, $50–$500+ licensed",
-          "**GST** — 15%, on top of every quoted price above",
+          "**Hosting**: $20–$100/month",
+          "**Domain renewal**: $25–$50/year for a .co.nz",
+          "**Maintenance and support**: $50–$300/month",
+          "**Premium plugin licences**: $200–$800/year on a typical WordPress build, rarely mentioned at the point of sale",
+          "**Stock photography**: $0 on free tiers, $50–$500+ licensed",
+          "**GST**: 15%, on top of every quoted price above",
         ],
       },
       {
@@ -3237,10 +3237,10 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
         items: [
           "Your current site URL, and the specific problems with it",
           "Approximate page count and how many unique layouts you expect",
-          "Who is writing the copy — you or them",
+          "Who is writing the copy. You or them",
           "Every integration required, named",
           "Your launch deadline, and what is driving it",
-          "Your budget range — withholding it doesn't get you a better price, it gets you a quote for the wrong scope",
+          "Your budget range: withholding it doesn't get you a better price, it gets you a quote for the wrong scope",
         ],
       },
       {
@@ -3261,7 +3261,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h3", text: "Do I need a redesign or just better content?" },
       {
         type: "p",
-        text: "If your site already converts at around 2% and simply gets too few visitors, the problem is traffic and content rather than design. Check your conversion rate before you commit to a redesign — the arithmetic takes five minutes and can save you five figures.",
+        text: "If your site already converts at around 2% and simply gets too few visitors, the problem is traffic and content rather than design. Check your conversion rate before you commit to a redesign: the arithmetic takes five minutes and can save you five figures.",
       },
       { type: "h3", text: "Why do NZ website quotes vary so much for the same brief?" },
       {
@@ -3271,12 +3271,12 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       { type: "h3", text: "Does a NZ website quote include GST?" },
       {
         type: "p",
-        text: "Usually not. Most New Zealand providers quote excluding GST, so add 15% when you're forecasting actual cash cost. If a quote doesn't say either way, ask — on a $12,000 project that ambiguity is $1,800.",
+        text: "Usually not. Most New Zealand providers quote excluding GST, so add 15% when you're forecasting actual cash cost. If a quote doesn't say either way, ask, on a $12,000 project that ambiguity is $1,800.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Work out which of the three checks above applies to you before you request a single quote. If it turns out you do need the work, write the brief in this post's last section and send the same one to everybody — it's the only way the numbers you get back mean anything.",
+        text: "Work out which of the three checks above applies to you before you request a single quote. If it turns out you do need the work, write the brief in this post's last section and send the same one to everybody. It's the only way the numbers you get back mean anything.",
       },
       {
         type: "p",
@@ -3297,7 +3297,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
     content: [
       {
         type: "p",
-        text: "Choose **Wix** if you need something online this month, you'll maintain it yourself, and the site isn't your main sales channel. Choose **WordPress** if you publish content regularly and want a large plugin ecosystem. Choose **custom** when the site has to do something specific — speed, an application, an integration — that platforms make you fight for.",
+        text: "Choose **Wix** if you need something online this month, you'll maintain it yourself, and the site isn't your main sales channel. Choose **WordPress** if you publish content regularly and want a large plugin ecosystem. Choose **custom** when the site has to do something specific (speed, an application, an integration) that platforms make you fight for.",
       },
       {
         type: "p",
@@ -3322,16 +3322,16 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       },
       {
         type: "p",
-        text: "Two things stand out. Wix is the cheapest and it isn't close — if budget is the binding constraint, that's your answer and the rest of this post is optional reading. And the WordPress and custom bands overlap almost entirely, which means that choice is about fit rather than money.",
+        text: "Two things stand out. Wix is the cheapest and it isn't close, if budget is the binding constraint, that's your answer and the rest of this post is optional reading. And the WordPress and custom bands overlap almost entirely, which means that choice is about fit rather than money.",
       },
       {
         type: "p",
-        text: "Where the table misleads: it prices the site, not the outcome. A $900 site producing two enquiries a month is more expensive than a $15,000 site producing twenty. Run that arithmetic for your own business before you optimise for the cheapest row — [what a website costs in New Zealand](/blogs/website-cost-new-zealand-2026) has the build-side detail.",
+        text: "Where the table misleads: it prices the site, not the outcome. A $900 site producing two enquiries a month is more expensive than a $15,000 site producing twenty. Run that arithmetic for your own business before you optimise for the cheapest row: [what a website costs in New Zealand](/blogs/website-cost-new-zealand-2026) has the build-side detail.",
       },
       { type: "h2", text: "Speed: what each platform lets you control" },
       {
         type: "p",
-        text: "**Wix** ships a substantial JavaScript runtime with every page. It has improved a great deal and a well-built Wix site can pass Core Web Vitals — but you're working inside their rendering pipeline. You can compress images and remove apps. You cannot change how the platform builds the page.",
+        text: "**Wix** ships a substantial JavaScript runtime with every page. It has improved a great deal and a well-built Wix site can pass Core Web Vitals, but you're working inside their rendering pipeline. You can compress images and remove apps. You cannot change how the platform builds the page.",
       },
       {
         type: "p",
@@ -3363,7 +3363,7 @@ export default function PricingPage() {
       },
       {
         type: "p",
-        text: "Being fair about this: **most small business sites do not need that control.** Eight pages of text and images will hit good Core Web Vitals on a tidy Wix site or a well-configured WordPress install. Performance decides the platform when you have heavy interactive features, large catalogues, or a mobile-first audience on poor connections. Measure before you assume — run your current site through [PageSpeed Insights](https://pagespeed.web.dev/) and read the field data, not the lab score.",
+        text: "Being fair about this: **most small business sites do not need that control.** Eight pages of text and images will hit good Core Web Vitals on a tidy Wix site or a well-configured WordPress install. Performance decides the platform when you have heavy interactive features, large catalogues, or a mobile-first audience on poor connections. Measure before you assume: run your current site through [PageSpeed Insights](https://pagespeed.web.dev/) and read the field data, not the lab score.",
       },
       { type: "h2", text: "SEO: smaller differences than the marketing suggests" },
       {
@@ -3384,7 +3384,7 @@ export default function PricingPage() {
       },
       {
         type: "p",
-        text: "**Custom wins** on rendering strategy, response headers, and generating schema from the same data the page renders — so the markup can't drift away from what's visible:",
+        text: "**Custom wins** on rendering strategy, response headers, and generating schema from the same data the page renders, so the markup can't drift away from what's visible:",
       },
       {
         type: "code",
@@ -3415,15 +3415,15 @@ const schema = {
       { type: "h2", text: "Ownership and lock-in, the part nobody asks about until it matters" },
       {
         type: "p",
-        text: "**Wix — you're renting.** The site cannot be exported and re-hosted in any usable form. Content can be copied out page by page; the site itself cannot come with you. Outgrow Wix and you rebuild from scratch. Check who registered your domain too: if it was created inside a Wix plan, confirm it's transferable and in your name.",
+        text: "**Wix. You're renting.** The site cannot be exported and re-hosted in any usable form. Content can be copied out page by page; the site itself cannot come with you. Outgrow Wix and you rebuild from scratch. Check who registered your domain too: if it was created inside a Wix plan, confirm it's transferable and in your name.",
       },
       {
         type: "p",
-        text: "**Self-hosted WordPress — you own the files and the database.** You can move hosts in an afternoon. This is the platform's strongest argument and it is entirely real.",
+        text: "**Self-hosted WordPress. You own the files and the database.** You can move hosts in an afternoon. This is the platform's strongest argument and it is entirely real.",
       },
       {
         type: "p",
-        text: "**Custom — you own the source and the repository.** Any competent developer can pick it up, provided it's mainstream tooling and documented. A custom site on an obscure framework with no README is its own form of lock-in, and a worse one than Wix — at least Wix will still be running next year.",
+        text: "**Custom. You own the source and the repository.** Any competent developer can pick it up, provided it's mainstream tooling and documented. A custom site on an obscure framework with no README is its own form of lock-in, and a worse one than Wix, at least Wix will still be running next year.",
       },
       {
         type: "p",
@@ -3432,11 +3432,11 @@ const schema = {
       { type: "h2", text: "Maintenance burden" },
       {
         type: "p",
-        text: "**Wix** — near zero. The platform updates itself. Genuinely excellent, and the reason it suits time-poor owners better than any amount of feature comparison suggests.",
+        text: "**Wix**: near zero. The platform updates itself. Excellent, and the reason it suits time-poor owners better than any amount of feature comparison suggests.",
       },
       {
         type: "p",
-        text: "**WordPress** — ongoing and non-optional. Outdated plugins are the most common route into a hacked WordPress site. Either you do this monthly or you pay someone to:",
+        text: "**WordPress**: ongoing and non-optional. Outdated plugins are the most common route into a hacked WordPress site. Either you do this monthly or you pay someone to:",
       },
       {
         type: "code",
@@ -3450,7 +3450,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "**Custom** — low, but not zero. Dependencies need updating and frameworks ship major versions, but there is far less installed to patch. A well-built custom site can sit a year untouched without becoming insecure. A WordPress site cannot.",
+        text: "**Custom**: low, but not zero. Dependencies need updating and frameworks ship major versions, but there is far less installed to patch. A well-built custom site can sit a year untouched without becoming insecure. A WordPress site cannot.",
       },
       {
         type: "p",
@@ -3460,9 +3460,9 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       {
         type: "list",
         items: [
-          "**Wix to WordPress or custom** — effectively a rebuild. Content copied manually, design recreated, and a complete redirect map needed to protect your rankings. Budget close to new-build cost.",
-          "**WordPress to custom** — much easier. The database is accessible, and WordPress can run headless, serving content to a custom front end via its REST API. A common, low-risk middle path.",
-          "**Custom to anything** — depends entirely on how it was built. Standard framework and a clean data model, straightforward. Bespoke everything with no documentation, expensive.",
+          "**Wix to WordPress or custom**: effectively a rebuild. Content copied manually, design recreated, and a complete redirect map needed to protect your rankings. Budget close to new-build cost.",
+          "**WordPress to custom**: much easier. The database is accessible, and WordPress can run headless, serving content to a custom front end via its REST API. A common, low-risk middle path.",
+          "**Custom to anything**: depends entirely on how it was built. Standard framework and a clean data model, straightforward. Bespoke everything with no documentation, expensive.",
         ],
       },
       {
@@ -3496,7 +3496,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "If the site is your main sales channel and it's slow, unmaintained, or you can't edit it without calling someone — that's a real problem worth real money, and the platform choice above is the first decision rather than the last.",
+        text: "If the site is your main sales channel and it's slow, unmaintained, or you can't edit it without calling someone. That's a real problem worth real money, and the platform choice above is the first decision rather than the last.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Should I use Wix or hire a developer?" },
@@ -3512,7 +3512,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       { type: "h3", text: "Do I own my website if I build it on Wix?" },
       {
         type: "p",
-        text: "You own your content and your domain, but not the site in any portable form. Wix sites can't be exported and re-hosted, so moving off means rebuilding. Self-hosted WordPress and custom builds are both fully portable — you can take the files, the database or the repository with you.",
+        text: "You own your content and your domain, but not the site in any portable form. Wix sites can't be exported and re-hosted, so moving off means rebuilding. Self-hosted WordPress and custom builds are both fully portable. You can take the files, the database or the repository with you.",
       },
       { type: "h3", text: "Is a custom website worth it for a small business?" },
       {
@@ -3531,7 +3531,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "Not sure which of the three you need? Tell me what the site has to do and who it's for, and I'll tell you straight — including when the answer is \"stay on Wix and spend it on content\". [Get in touch](/contact), or [see recent work](/projects).",
+        text: "Not sure which of the three you need? Tell me what the site has to do and who it's for, and I'll tell you straight, including when the answer is \"stay on Wix and spend it on content\". [Get in touch](/contact), or [see recent work](/projects).",
       },
     ],
   },
@@ -3553,7 +3553,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "This post is the checklist — the specific things to open, run and ask, in order. If what you want instead is how to read the conversation when you don't know how to code, [how to hire a web developer](/blogs/how-to-hire-a-web-developer) covers the judgement side and pairs with this one.",
+        text: "This post is the checklist: the specific things to open, run and ask, in order. If what you want instead is how to read the conversation when you don't know how to code, [how to hire a web developer](/blogs/how-to-hire-a-web-developer) covers the judgement side and pairs with this one.",
       },
       { type: "h2", text: "Step 1 — Write down what the site has to do, in business terms" },
       {
@@ -3584,7 +3584,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "The price gap is mostly structural rather than a quality difference. One Auckland studio publishing its own numbers is direct about it: CBD agencies typically quote [$15,000–$30,000+ for projects lower-overhead providers deliver for $4,000–$8,000](https://kingtide.nz/blog/website-design-auckland-cost), and the difference is offices and account layers rather than capability. Pay agency rates when you genuinely need agency breadth.",
+        text: "The price gap is mostly structural rather than a quality difference. One Auckland studio publishing its own numbers is direct about it: CBD agencies typically quote [$15,000–$30,000+ for projects lower-overhead providers deliver for $4,000–$8,000](https://kingtide.nz/blog/website-design-auckland-cost), and the difference is offices and account layers rather than capability. Pay agency rates when you need agency breadth.",
       },
       { type: "h2", text: "Step 3 — Audit their live work, not their portfolio images" },
       {
@@ -3604,7 +3604,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       { type: "h3", text: "3. Run each through PageSpeed Insights" },
       {
         type: "p",
-        text: "Use [PageSpeed Insights](https://pagespeed.web.dev/) and read the mobile field data. You aren't looking for perfect scores — you're checking they don't ship 4MB homepages to people on a phone.",
+        text: "Use [PageSpeed Insights](https://pagespeed.web.dev/) and read the mobile field data. You aren't looking for perfect scores. You're checking they don't ship 4MB homepages to people on a phone.",
       },
       { type: "h3", text: "4. View source and look for three things" },
       {
@@ -3626,7 +3626,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       { type: "h3", text: "5. Tab through with your keyboard" },
       {
         type: "p",
-        text: "Press Tab repeatedly from the top of the page. If you can't reach the navigation and the contact form with the keyboard alone, they don't build accessibly — whatever the proposal claims.",
+        text: "Press Tab repeatedly from the top of the page. If you can't reach the navigation and the contact form with the keyboard alone, they don't build accessibly: whatever the proposal claims.",
       },
       { type: "h3", text: "6. Ask for one client reference you can phone" },
       {
@@ -3646,9 +3646,9 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       {
         type: "list",
         items: [
-          "**What exactly is included, itemised** — design, build, content, migration, testing? A single-line total can't be compared with anything.",
+          "**What exactly is included, itemised**: design, build, content, migration, testing? A single-line total can't be compared with anything.",
           "**What is explicitly not included?** Good providers answer this fast and specifically. Vagueness here is where variation invoices are born.",
-          "**What happens when I ask for something outside scope mid-project?** Absorbed, quoted as a variation, or billed hourly — there's no wrong answer, only knowing in advance.",
+          "**What happens when I ask for something outside scope mid-project?** Absorbed, quoted as a variation, or billed hourly. There's no wrong answer, only knowing in advance.",
           "**What's the payment schedule?** Halves or thirds against milestones is normal. Payment in full up front, to someone you've never worked with, is not.",
         ],
       },
@@ -3666,7 +3666,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
         type: "list",
         items: [
           "**Who fixes it if something breaks in week three?** Is there a warranty period? Most reasonable providers include 30 days of bug fixes on their own work.",
-          "**What are the ongoing costs, all of them?** NZ ranges run roughly $20–$100/month for hosting and $50–$300/month for maintenance — the full picture is in [annual website maintenance costs in NZ](/blogs/annual-website-maintenance-costs-nz).",
+          "**What are the ongoing costs, all of them?** NZ ranges run roughly $20–$100/month for hosting and $50–$300/month for maintenance: the full picture is in [annual website maintenance costs in NZ](/blogs/annual-website-maintenance-costs-nz).",
           "**Can my team edit content without you?** Ask for a demo of the actual editing interface before you sign. \"Yes, it's easy\" is not a demo.",
         ],
       },
@@ -3686,12 +3686,12 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       {
         type: "list",
         items: [
-          "**Redirect mapping** — 301s from old URLs to new ones. Omitting this can cost years of accumulated search visibility on launch day.",
-          "**Testing** — which browsers and which devices, stated explicitly?",
-          "**Accessibility** — is WCAG 2.1 AA named, or is it assumed you won't ask?",
-          "**Performance targets** — \"fast\" is not a target. Core Web Vitals thresholds are.",
-          "**Content responsibility** — who writes it, page by page.",
-          "**Training and handover** — a recorded walkthrough of your CMS is worth more than a PDF nobody opens.",
+          "**Redirect mapping**: 301s from old URLs to new ones. Omitting this can cost years of accumulated search visibility on launch day.",
+          "**Testing**: which browsers and which devices, stated explicitly?",
+          "**Accessibility**: is WCAG 2.1 AA named, or is it assumed you won't ask?",
+          "**Performance targets**: \"fast\" is not a target. Core Web Vitals thresholds are.",
+          "**Content responsibility**: who writes it, page by page.",
+          "**Training and handover**: a recorded walkthrough of your CMS is worth more than a PDF nobody opens.",
         ],
       },
       {
@@ -3712,7 +3712,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
           "**Their own site is slow, broken, or three years stale.** It's the one piece of work they controlled completely.",
           "**Quotes five figures without asking about your business.** They're quoting a template, and you're the one who'll discover what it doesn't cover.",
           "**Can't name the platform they'd use, or why.** \"Whatever you prefer\" is an absence of opinion, not flexibility.",
-          "**Pressure tactics** — a price expiring Friday on a three-month project.",
+          "**Pressure tactics**: a price expiring Friday on a three-month project.",
           "**No contract.** Even a single page covering scope, price, timeline, ownership and payment protects you both.",
         ],
       },
@@ -3723,7 +3723,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "Someone who agrees with everything in a sales call will agree with everything during the project too — including the changes that quietly double the scope.",
+        text: "Someone who agrees with everything in a sales call will agree with everything during the project too, including the changes that quietly double the scope.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "What questions should I ask a web developer before hiring?" },
@@ -3758,7 +3758,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "If you're at the quoting stage, bring me that brief and I'll tell you honestly whether the scope makes sense — including if I think you'd be better served elsewhere. When the quotes come back, [what should be in a web development quote](/blogs/what-should-be-in-web-development-quote) is the line-by-line checklist to hold them against. [Get in touch](/contact), or [see recent work](/projects).",
+        text: "If you're at the quoting stage, bring me that brief and I'll tell you honestly whether the scope makes sense, including if I think you'd be better served elsewhere. When the quotes come back, [what should be in a web development quote](/blogs/what-should-be-in-web-development-quote) is the line-by-line checklist to hold them against. [Get in touch](/contact), or [see recent work](/projects).",
       },
     ],
   },
@@ -3770,7 +3770,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       "What a NZ website costs to keep running each year — hosting, domain, SSL, plugins, updates and support — with three annual budgets and what a plan must include.",
     coverImage:
       "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&h=450&fit=crop",
-    category: "Business",
+    category: "Pricing",
     publishedAt: "2026-08-11",
     tags: ["Maintenance", "Website Cost", "New Zealand"],
     serviceCta: {
@@ -3785,7 +3785,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "All figures NZD, excluding GST. A website is closer to a vehicle than a painting — the ongoing number is not optional, and leaving it out of the original decision is how people end up surprised. If you'd rather skip the arithmetic, [my own maintenance plans](/services/website-maintenance) are fixed monthly and priced against the ranges below.",
+        text: "All figures NZD, excluding GST. A website is closer to a vehicle than a painting: the ongoing number is not optional, and leaving it out of the original decision is how people end up surprised. If you'd rather skip the arithmetic, [my own maintenance plans](/services/website-maintenance) are fixed monthly and priced against the ranges below.",
       },
       { type: "h2", text: "The line items, with real 2026 NZ ranges" },
       {
@@ -3813,7 +3813,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       { type: "h2", text: "Three realistic annual budgets" },
       {
         type: "p",
-        text: "These are illustrative budgets assembled from the published ranges above — not invoices from named clients.",
+        text: "These are illustrative budgets assembled from the published ranges above, not invoices from named clients.",
       },
       { type: "h3", text: "A — Sole trader, 5-page brochure site, DIY upkeep" },
       {
@@ -3830,7 +3830,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       },
       {
         type: "p",
-        text: "Viable if you are genuinely disciplined about updates and backups. Most people aren't, and the failure mode is silent — you find out when the site goes down or a browser starts flagging it as insecure.",
+        text: "Viable if you are disciplined about updates and backups. Most people aren't, and the failure mode is silent. You find out when the site goes down or a browser starts flagging it as insecure.",
       },
       { type: "h3", text: "B — Established SME, 15-page site, provider on a plan" },
       {
@@ -3874,14 +3874,14 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       {
         type: "list",
         items: [
-          "**Core, theme and plugin updates** — monthly at minimum, applied to staging first",
-          "**Off-site backups** — daily, retained 30+ days, stored somewhere other than the same server",
-          "**A tested restore** — backups nobody has ever restored aren't backups. Ask when they last tested one.",
+          "**Core, theme and plugin updates**: monthly at minimum, applied to staging first",
+          "**Off-site backups**: daily, retained 30+ days, stored somewhere other than the same server",
+          "**A tested restore**: backups nobody has ever restored aren't backups. Ask when they last tested one.",
           "**Uptime monitoring** that alerts a human",
           "**Security scanning** and malware monitoring",
           "**SSL renewal** and expiry monitoring",
-          "**Performance checks** — Core Web Vitals reviewed quarterly, not once at launch",
-          "**A defined allowance of content changes** — stated in hours, not as \"minor updates\"",
+          "**Performance checks**: Core Web Vitals reviewed quarterly, not once at launch",
+          "**A defined allowance of content changes**: stated in hours, not as \"minor updates\"",
           "**A response-time commitment**",
         ],
       },
@@ -3892,7 +3892,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
       { type: "h2", text: "Why WordPress costs more to maintain" },
       {
         type: "p",
-        text: "Platform choice sets your maintenance bill more than any other decision you make — more than page count, more than design, more than who built it.",
+        text: "Platform choice sets your maintenance bill more than any other decision you make: more than page count, more than design, more than who built it.",
       },
       {
         type: "p",
@@ -3915,7 +3915,7 @@ wp cache flush`,
       },
       {
         type: "p",
-        text: "**Wix and hosted builders** carry near-zero maintenance. That's a genuine advantage and it's worth real money — you pay for it in the subscription and in the lack of portability.",
+        text: "**Wix and hosted builders** carry near-zero maintenance. That's a genuine advantage and it's worth real money. You pay for it in the subscription and in the lack of portability.",
       },
       {
         type: "p",
@@ -3953,7 +3953,7 @@ updates:
       },
       {
         type: "p",
-        text: "An emergency recovery routinely costs more than several years of a plan. That's the entire economic argument, and it's why every provider pushes retainers — they have all cleaned up the alternative.",
+        text: "An emergency recovery routinely costs more than several years of a plan. That's the entire economic argument, and it's why every provider pushes retainers. They have all cleaned up the alternative.",
       },
       { type: "h2", text: "How to reduce the bill without creating risk" },
       {
@@ -3993,12 +3993,12 @@ updates:
       { type: "h3", text: "Do I really need a website maintenance plan?" },
       {
         type: "p",
-        text: "On WordPress or any plugin-based platform, effectively yes — outdated plugins are the leading cause of compromised sites, and an emergency recovery typically costs more than several years of a plan. Hosted builders like Wix need far less, because the platform patches itself.",
+        text: "On WordPress or any plugin-based platform, effectively yes: outdated plugins are the leading cause of compromised sites, and an emergency recovery typically costs more than several years of a plan. Hosted builders like Wix need far less, because the platform patches itself.",
       },
       { type: "h3", text: "How much does a .co.nz domain cost per year?" },
       {
         type: "p",
-        text: "Usually $25–$50, though some providers charge considerably more. Check who the domain is registered to while you're looking — it should be in your business name, not your developer's.",
+        text: "Usually $25–$50, though some providers charge considerably more. Check who the domain is registered to while you're looking. It should be in your business name, not your developer's.",
       },
       { type: "h3", text: "Should I pay for an SSL certificate separately?" },
       {
@@ -4008,7 +4008,7 @@ updates:
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Add up what you currently pay across hosting, domain, plugins and support, then compare it against the three budgets above. If you're paying band B money for band A service — no backups you've tested, no monitoring, no response time — that's the conversation to have with your provider this week.",
+        text: "Add up what you currently pay across hosting, domain, plugins and support, then compare it against the three budgets above. If you're paying band B money for band A service (no backups you've tested, no monitoring, no response time) that's the conversation to have with your provider this week.",
       },
       {
         type: "p",
@@ -4029,28 +4029,28 @@ updates:
     content: [
       {
         type: "p",
-        text: "\"I already have Instagram and a Facebook page — why do I need a website?\" It's a fair question. Social is free, everyone is already there, and a website costs money.",
+        text: "\"I already have Instagram and a Facebook page: why do I need a website?\" It's a fair question. Social is free, everyone is already there, and a website costs money.",
       },
       {
         type: "p",
-        text: "But the framing is a trap. It isn't either/or, and treating your social profiles as a replacement for a website is one of the riskier bets a small business can make — for one reason that has nothing to do with design or features.",
+        text: "But the framing is a trap. It isn't either/or, and treating your social profiles as a replacement for a website is one of the riskier bets a small business can make, for one reason that has nothing to do with design or features.",
       },
       { type: "h2", text: "The core problem: you don't own your social media" },
       {
         type: "p",
-        text: "On social media you are a tenant, not an owner. The platform owns the audience, the reach, and — in every practical sense — the content. That means three things:",
+        text: "On social media you are a tenant, not an owner. The platform owns the audience, the reach, and, in every practical sense, the content. That means three things:",
       },
       {
         type: "list",
         items: [
-          "**The rules change overnight.** Instagram posts now reach only 3-4% of a business's followers on average; Facebook business pages hit 1-2%, with some as low as 0.5%. In other words, if you have 10,000 followers, an average post might reach 200-300 of them today — a few years ago, that same account could reach 1,000+. The audience you spent years building can be throttled to a fraction without warning and without recourse. Facebook's organic reach for business pages was 16% in 2012 — it's now under 2%, and that's structural, not temporary.",
+          "**The rules change overnight.** Instagram posts now reach only 3-4% of a business's followers on average; Facebook business pages hit 1-2%, with some as low as 0.5%. In other words, if you have 10,000 followers, an average post might reach 200-300 of them today: a few years ago, that same account could reach 1,000+. The audience you spent years building can be throttled to a fraction without warning and without recourse. Facebook's organic reach for business pages was 16% in 2012. It's now under 2%, and that's structural, not temporary.",
           "**Accounts get suspended.** Sometimes by mistake, sometimes with no meaningful appeal, and every follower and post can go with it.",
           "**Platforms decline.** Audiences migrate and networks fade. If your entire presence lives on one, its decline is your decline.",
         ],
       },
       {
         type: "p",
-        text: "*Sources: BrightEdge (2026), The Kirk Group tracking Facebook reach 2012–2026), and current platform analytics showing Instagram at 3.5% average reach and Facebook at 1.65% — most business pages now under 2%.*",
+        text: "*Sources: BrightEdge (2026), The Kirk Group tracking Facebook reach 2012–2026), and current platform analytics showing Instagram at 3.5% average reach and Facebook at 1.65%, most business pages now under 2%.*",
       },
       {
         type: "p",
@@ -4060,11 +4060,11 @@ updates:
       { type: "h3", text: "It's your credibility check" },
       {
         type: "p",
-        text: "People who find you on social routinely search for your website before they buy, specifically to confirm you're a real business. **81% of consumers research online before making a purchase**, and businesses with a website are perceived as **41% more trustworthy than those without one** — the strongest credibility signal outside of reviews.",
+        text: "People who find you on social routinely search for your website before they buy, specifically to confirm you're a real business. **81% of consumers research online before making a purchase**, and businesses with a website are perceived as **41% more trustworthy than those without one**: the strongest credibility signal outside of reviews.",
       },
       {
         type: "p",
-        text: "In 2026, no website reads the way no phone number would have read thirty years ago — not a deliberate choice, just a gap someone else's competitor doesn't have.",
+        text: "In 2026, no website reads the way no phone number would have read thirty years ago, not a deliberate choice, just a gap someone else's competitor doesn't have.",
       },
       {
         type: "p",
@@ -4078,7 +4078,7 @@ updates:
       { type: "h3", text: "It's what shows up in a search" },
       {
         type: "p",
-        text: "When somebody searches for your service and your town, a website can rank for it. Social profiles rarely surface for those searches, and when they do they don't present the offer the way a purpose-built page does. **Organic search drives roughly 53% of all trackable website traffic, compared to just 5-7% from social media** — and search generates over 1,000% more traffic than organic social. Search traffic is people actively looking to buy — the highest-intent audience you'll ever get, and social alone leaves you invisible to it.",
+        text: "When somebody searches for your service and your town, a website can rank for it. Social profiles rarely surface for those searches, and when they do they don't present the offer the way a purpose-built page does. **Organic search drives roughly 53% of all trackable website traffic, compared to just 5-7% from social media**: and search generates over 1,000% more traffic than organic social. Search traffic is people actively looking to buy: the highest-intent audience you'll ever get, and social alone leaves you invisible to it.",
       },
       {
         type: "p",
@@ -4092,16 +4092,16 @@ updates:
       { type: "h2", text: "What social does that a website can't" },
       {
         type: "p",
-        text: "This isn't an argument against social. It's an argument against relying on it alone, and the distinction matters because social is genuinely better than a website at several things:",
+        text: "This isn't an argument against social. It's an argument against relying on it alone, and the distinction matters because social is better than a website at several things:",
       },
       {
         type: "list",
         items: [
-          "**Discovery** — it puts you in front of people who were never searching for you",
-          "**Reach** — one post can travel further than a year of your website traffic",
-          "**Real-time contact** — comments and DMs happen where people already are",
-          "**Personality** — behind-the-scenes content builds trust that a services page can't",
-          "**No build required** — you can start today, for nothing",
+          "**Discovery**: it puts you in front of people who were never searching for you",
+          "**Reach**: one post can travel further than a year of your website traffic",
+          "**Real-time contact**: comments and DMs happen where people already are",
+          "**Personality**: behind-the-scenes content builds trust that a services page can't",
+          "**No build required**: you can start today, for nothing",
         ],
       },
       {
@@ -4119,7 +4119,7 @@ updates:
       },
       {
         type: "p",
-        text: "Social is the window on a busy street; the website is the shop. The window pulls people in, the shop is where business actually happens — and where you hold the keys. If the shop isn't converting the people the window sends, that's a separate and very fixable problem: [why your website isn't getting leads](/blogs/website-not-getting-leads) works through the nine usual causes.",
+        text: "Social is the window on a busy street; the website is the shop. The window pulls people in, the shop is where business actually happens, and where you hold the keys. If the shop isn't converting the people the window sends, that's a separate and very fixable problem: [why your website isn't getting leads](/blogs/website-not-getting-leads) works through the nine usual causes.",
       },
       { type: "h2", text: "The test that settles it" },
       {
@@ -4129,7 +4129,7 @@ updates:
       {
         type: "list",
         items: [
-          "**If your business survives** — because customers can still find you on Google, reach your site and contact you directly — you've built on ground you own.",
+          "**If your business survives**: because customers can still find you on Google, reach your site and contact you directly, you've built on ground you own.",
           "**If your business effectively disappears** with the account, you built on rented land, and the landlord just changed the locks.",
         ],
       },
@@ -4140,17 +4140,17 @@ updates:
       { type: "h2", text: "\"But I'm just a small local business\"" },
       {
         type: "p",
-        text: "Small and local is where a website earns its keep fastest. Local customers search constantly — a service and a suburb, \"open now\", \"near me\" — and those searches go to websites, not profiles.",
+        text: "Small and local is where a website earns its keep fastest. Local customers search constantly (a service and a suburb, \"open now\", \"near me\") and those searches go to websites, not profiles.",
       },
       {
         type: "p",
-        text: "It doesn't need to be expensive. It needs to exist, load fast on a phone, and say what you do, where you work and how to reach you. A focused five-page site does that, and it keeps doing it while you sleep. What that costs is set out on the [services page](/services) — and if you're weighing it against a rebuild, [does your website need a developer or just a few fixes](/blogs/does-my-website-need-a-developer) is the honest version of that question.",
+        text: "It doesn't need to be expensive. It needs to exist, load fast on a phone, and say what you do, where you work and how to reach you. A focused five-page site does that, and it keeps doing it while you sleep. What that costs is set out on the [services page](/services), and if you're weighing it against a rebuild, [does your website need a developer or just a few fixes](/blogs/does-my-website-need-a-developer) is the honest version of that question.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Do I need a website if I have social media?" },
       {
         type: "p",
-        text: "Yes, because they do different jobs. Social is where people discover you; a website is where they check you're real, find what they need, and get in touch. It's also the only part of your online presence you own — a suspended account or an algorithm change can't take it away.",
+        text: "Yes, because they do different jobs. Social is where people discover you; a website is where they check you're real, find what they need, and get in touch. It's also the only part of your online presence you own: a suspended account or an algorithm change can't take it away.",
       },
       { type: "h3", text: "Can a Facebook page replace a business website?" },
       {
@@ -4160,7 +4160,7 @@ updates:
       { type: "h3", text: "Is social media better than a website for getting customers?" },
       {
         type: "p",
-        text: "Better at discovery, worse at conversion. Social puts you in front of people who weren't looking for you; a website converts people who were. Businesses that do well run both and send the traffic one way — social to site, not the reverse.",
+        text: "Better at discovery, worse at conversion. Social puts you in front of people who weren't looking for you; a website converts people who were. Businesses that do well run both and send the traffic one way: social to site, not the reverse.",
       },
       { type: "h3", text: "What happens to my customers if my social account is banned?" },
       {
@@ -4179,7 +4179,7 @@ updates:
       },
       {
         type: "p",
-        text: "If you'd like to know what that would take for your business — or whether you need one at all yet — [get in touch](/contact), and you can see what I build on the [projects page](/projects).",
+        text: "If you'd like to know what that would take for your business, or whether you need one at all yet, [get in touch](/contact), and you can see what I build on the [projects page](/projects).",
       },
     ],
   },
@@ -4190,17 +4190,17 @@ updates:
       "A 2026 breakdown of business website costs in USD — templates, custom builds and web apps — with real price bands and what actually drives the number.",
     coverImage:
       "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=450&fit=crop",
-    category: "Business",
+    category: "Pricing",
     publishedAt: "2026-08-11",
     tags: ["Website Cost", "Small Business", "Hiring"],
     content: [
       {
         type: "p",
-        text: "The honest answer is anywhere from $0 to $150,000+. That range is useless to you, so this breaks the cost into tiers you can map to your own situation — with real numbers, what sits behind each price, and where people quietly overpay.",
+        text: "The honest answer is anywhere from $0 to $150,000+. That range is useless to you, so this breaks the cost into tiers you can map to your own situation, with real numbers, what sits behind each price, and where people quietly overpay.",
       },
       {
         type: "p",
-        text: "Figures here are USD and describe the international market. If you're buying in New Zealand, [what a website costs in New Zealand](/blogs/website-cost-new-zealand-2026) has the local numbers in NZD excluding GST, and my own fixed prices are on the [services page](/services) — they sit below the market bands below, because a solo developer carries none of the overhead those bands are averaging.",
+        text: "Figures here are USD and describe the international market. If you're buying in New Zealand, [what a website costs in New Zealand](/blogs/website-cost-new-zealand-2026) has the local numbers in NZD excluding GST, and my own fixed prices are on the [services page](/services). They sit below the market bands below, because a solo developer carries none of the overhead those bands are averaging.",
       },
       { type: "h2", text: "The short answer: five price tiers" },
       {
@@ -4227,10 +4227,10 @@ updates:
       {
         type: "list",
         items: [
-          "**Design originality** — a template costs a tenth of a bespoke design, because somebody already did the hard part.",
-          "**Custom functionality** — booking systems, member logins, dashboards and integrations are where the hours pile up.",
-          "**Content** — copywriting, photography and structured data are often the hidden half of a budget.",
-          "**Who does the work** — a solo senior developer, a small studio and a forty-person agency price the same site very differently.",
+          "**Design originality**: a template costs a tenth of a bespoke design, because somebody already did the hard part.",
+          "**Custom functionality**: booking systems, member logins, dashboards and integrations are where the hours pile up.",
+          "**Content**: copywriting, photography and structured data are often the hidden half of a budget.",
+          "**Who does the work**: a solo senior developer, a small studio and a forty-person agency price the same site very differently.",
         ],
       },
       {
@@ -4248,12 +4248,12 @@ updates:
       },
       {
         type: "p",
-        text: "**The catch:** you own the content, not the platform. Performance, SEO control and custom behaviour are capped by what the builder allows. Businesses routinely outgrow this tier within 12–24 months and pay again to migrate off it — so if you already know you'll need custom features, skipping this tier saves you a rebuild. The trade-offs in full are in [WordPress vs Wix vs Custom](/blogs/wordpress-vs-wix-vs-custom-website).",
+        text: "**The catch:** you own the content, not the platform. Performance, SEO control and custom behaviour are capped by what the builder allows. Businesses routinely outgrow this tier within 12–24 months and pay again to migrate off it, so if you already know you'll need custom features, skipping this tier saves you a rebuild. The trade-offs in full are in [WordPress vs Wix vs Custom](/blogs/wordpress-vs-wix-vs-custom-website).",
       },
       { type: "h2", text: "Tier 2: Template plus customisation — $500 to $3,000" },
       {
         type: "p",
-        text: "Here a developer or designer takes a premium theme — WordPress, Webflow, Shopify — and adapts it to your brand: your colours, your copy, your logo, a few layout changes. You get something that looks intentional without paying for original design.",
+        text: "Here a developer or designer takes a premium theme (WordPress, Webflow, Shopify) and adapts it to your brand: your colours, your copy, your logo, a few layout changes. You get something that looks intentional without paying for original design.",
       },
       {
         type: "p",
@@ -4261,12 +4261,12 @@ updates:
       },
       {
         type: "p",
-        text: "**The honest trade-off:** template sites can look seen-before, and heavy plugin stacks get slow and fragile over time. Budget for maintenance from the start — [annual website maintenance costs](/blogs/annual-website-maintenance-costs-nz) covers what that actually runs to.",
+        text: "**The honest trade-off:** template sites can look seen-before, and heavy plugin stacks get slow and fragile over time. Budget for maintenance from the start: [annual website maintenance costs](/blogs/annual-website-maintenance-costs-nz) covers what that actually runs to.",
       },
       { type: "h2", text: "Tier 3: Semi-custom sites — $3,000 to $12,000" },
       {
         type: "p",
-        text: "This is the band most established small and mid-sized businesses should be in. You get a custom design built to your brand, hand-coded or built on a modern stack, fast load times, real SEO structure, and one or two genuinely custom features — a booking flow, a filterable portfolio, a lightweight CRM hook.",
+        text: "This is the band most established small and mid-sized businesses should be in. You get a custom design built to your brand, hand-coded or built on a modern stack, fast load times, real SEO structure, and one or two custom features: a booking flow, a filterable portfolio, a lightweight CRM hook.",
       },
       {
         type: "p",
@@ -4296,16 +4296,16 @@ updates:
       },
       {
         type: "p",
-        text: "This is where agency and freelancer pricing diverge most. A mid-size agency might quote **$35,000–$60,000** for the same scope a senior solo developer or small studio delivers for **$15,000–$30,000** — largely because you're paying for overhead rather than extra quality. That isn't a knock on agencies; it's just what you're buying.",
+        text: "This is where agency and freelancer pricing diverge most. A mid-size agency might quote **$35,000–$60,000** for the same scope a senior solo developer or small studio delivers for **$15,000–$30,000**: largely because you're paying for overhead rather than extra quality. That isn't a knock on agencies; it's just what you're buying.",
       },
       { type: "h2", text: "Tier 5: Custom web applications — $30,000 to $150,000+" },
       {
         type: "p",
-        text: "When your \"website\" is really software — a customer portal, a booking-and-payments platform, a dashboard, a SaaS product — you've crossed from website into application, and pricing changes entirely. There's a full breakdown in [custom web application cost](/blogs/custom-web-application-cost).",
+        text: "When your \"website\" is really software (a customer portal, a booking-and-payments platform, a dashboard, a SaaS product) you've crossed from website into application, and pricing changes entirely. There's a full breakdown in [custom web application cost](/blogs/custom-web-application-cost).",
       },
       {
         type: "p",
-        text: "Ballpark: a focused MVP runs **$30,000–$70,000**, and a production-grade multi-user platform with auth, roles, billing and integrations runs **$80,000–$150,000+**. The variable isn't design — it's the number of user flows, the data complexity, and how much has to be genuinely custom rather than assembled from existing services.",
+        text: "Ballpark: a focused MVP runs **$30,000–$70,000**, and a production-grade multi-user platform with auth, roles, billing and integrations runs **$80,000–$150,000+**. The variable isn't design. It's the number of user flows, the data complexity, and how much has to be custom rather than assembled from existing services.",
       },
       { type: "h2", text: "The costs nobody quotes you upfront" },
       {
@@ -4315,11 +4315,11 @@ updates:
       {
         type: "list",
         items: [
-          "**Domain** — around $12–$20 a year",
-          "**Hosting** — $0–$20 a month for a marketing site on Vercel, Netlify or managed WordPress; more for applications",
-          "**SSL certificate** — usually free via Let's Encrypt, and normally bundled",
-          "**Maintenance** — $50–$500 a month depending on complexity: updates, security patches, backups, small changes",
-          "**Content updates** — either your time or a retainer",
+          "**Domain**: around $12–$20 a year",
+          "**Hosting**: $0–$20 a month for a marketing site on Vercel, Netlify or managed WordPress; more for applications",
+          "**SSL certificate**: usually free via Let's Encrypt, and normally bundled",
+          "**Maintenance**: $50–$500 a month depending on complexity: updates, security patches, backups, small changes",
+          "**Content updates**: either your time or a retainer",
         ],
       },
       {
@@ -4330,23 +4330,23 @@ updates:
       {
         type: "list",
         items: [
-          "**DIY builder** — cheapest upfront, most expensive in your time, hardest to scale",
-          "**Agency** — most process and hand-holding, highest price, slowest, and you rarely talk to whoever is actually building",
-          "**Solo senior developer or small studio** — direct communication, comparable output, roughly half the price, with the trade-off that you're working with one person's bandwidth",
+          "**DIY builder**: cheapest upfront, most expensive in your time, hardest to scale",
+          "**Agency**: most process and hand-holding, highest price, slowest, and you rarely talk to whoever is actually building",
+          "**Solo senior developer or small studio**: direct communication, comparable output, roughly half the price, with the trade-off that you're working with one person's bandwidth",
         ],
       },
       {
         type: "p",
-        text: "For most SMBs the solo route hits the best value-to-quality ratio, provided the developer is genuinely senior and communicates well. Verifying that is its own job — [how to choose a web development company](/blogs/how-to-choose-a-web-development-company) is the checklist.",
+        text: "For most SMBs the solo route hits the best value-to-quality ratio, provided the developer is senior and communicates well. Verifying that is its own job: [how to choose a web development company](/blogs/how-to-choose-a-web-development-company) is the checklist.",
       },
       { type: "h2", text: "How to set your budget" },
       {
         type: "list",
         items: [
-          "**Decide what the site must do** — brochure, lead generation, e-commerce or application. That picks your tier.",
-          "**Count the custom features.** Each real feature — booking, login, payments, dashboard — adds cost. Static pages barely do.",
+          "**Decide what the site must do**: brochure, lead generation, e-commerce or application. That picks your tier.",
+          "**Count the custom features.** Each real feature (booking, login, payments, dashboard) adds cost. Static pages barely do.",
           "**Add 15–20% for content and photography** if you don't already have it.",
-          "**Add year-one running costs** — hosting plus maintenance.",
+          "**Add year-one running costs**: hosting plus maintenance.",
           "**Get two or three quotes** and compare scope, not price. A $4,000 quote and a $9,000 quote are usually building two different things.",
         ],
       },
@@ -4364,7 +4364,7 @@ updates:
       { type: "h3", text: "Is a cheap website worth it?" },
       {
         type: "p",
-        text: "It is if your site is genuinely a brochure and you know that's all you need. It isn't if you'll need custom features within a year, because you'll pay twice — once for the cheap build and again for the migration off it. Buy the tier your goals need, not the one a salesperson talks you into.",
+        text: "It is if your site is a brochure and you know that's all you need. It isn't if you'll need custom features within a year, because you'll pay twice: once for the cheap build and again for the migration off it. Buy the tier your goals need, not the one a salesperson talks you into.",
       },
       { type: "h3", text: "What ongoing costs should I expect after launch?" },
       {
@@ -4374,16 +4374,16 @@ updates:
       { type: "h3", text: "Should I hire a freelancer or an agency?" },
       {
         type: "p",
-        text: "A senior freelancer or small studio for most business sites and focused applications; an agency when you genuinely need brand strategy, multi-channel campaigns or team depth. The freelancer route trades capacity for cost and directness, not quality.",
+        text: "A senior freelancer or small studio for most business sites and focused applications; an agency when you need brand strategy, multi-channel campaigns or team depth. The freelancer route trades capacity for cost and directness, not quality.",
       },
       { type: "h2", text: "The bottom line" },
       {
         type: "p",
-        text: "In 2026 a credible small business website costs most companies **$3,000–$12,000** to build well, plus a few hundred a year to run. Go cheaper only if the site is genuinely just a brochure; go more custom only when a real feature or brand requirement demands it.",
+        text: "In 2026 a credible small business website costs most companies **$3,000–$12,000** to build well, plus a few hundred a year to run. Go cheaper only if the site is just a brochure; go more custom only when a real feature or brand requirement demands it.",
       },
       {
         type: "p",
-        text: "If you want a straight answer on which tier fits your business and a fixed-scope, fixed-price quote, [get in touch](/contact) — and you can see what the work looks like on the [projects page](/projects).",
+        text: "If you want a straight answer on which tier fits your business and a fixed-scope, fixed-price quote, [get in touch](/contact), and you can see what the work looks like on the [projects page](/projects).",
       },
     ],
   },
@@ -4400,7 +4400,7 @@ updates:
     content: [
       {
         type: "p",
-        text: "Most businesses keep a website years past its expiry date — not because it's working, but because replacing it feels like a hassle. Meanwhile a dated site quietly costs leads, ranking and credibility every day.",
+        text: "Most businesses keep a website years past its expiry date, not because it's working, but because replacing it feels like a hassle. Meanwhile a dated site costs leads, ranking and credibility every day.",
       },
       {
         type: "p",
@@ -4413,12 +4413,12 @@ updates:
       },
       {
         type: "p",
-        text: "**Test it yourself:** run your homepage through [PageSpeed Insights](https://pagespeed.web.dev/). A mobile score below 50, or a Largest Contentful Paint over 2.5 seconds, is a sign — and usually a symptom of a bloated theme or unoptimised images. [Why your website is slow](/blogs/why-is-my-website-slow) covers the usual causes.",
+        text: "**Test it yourself:** run your homepage through [PageSpeed Insights](https://pagespeed.web.dev/). A mobile score below 50, or a Largest Contentful Paint over 2.5 seconds, is a sign, and usually a symptom of a bloated theme or unoptimised images. [Why your website is slow](/blogs/why-is-my-website-slow) covers the usual causes.",
       },
       { type: "h2", text: "2. It doesn't work properly on mobile" },
       {
         type: "p",
-        text: "More than half of web traffic is mobile, and Google indexes the mobile version of your site first. If yours was built before responsive design was standard — or was only ever checked on a desktop — it's failing the majority of your visitors.",
+        text: "More than half of web traffic is mobile, and Google indexes the mobile version of your site first. If yours was built before responsive design was standard, or was only ever checked on a desktop, it's failing the majority of your visitors.",
       },
       {
         type: "p",
@@ -4427,7 +4427,7 @@ updates:
       { type: "h2", text: "3. It looks like it was built a decade ago" },
       {
         type: "p",
-        text: "Design dates faster than content. Tiny text, cramped layouts, stock photos everyone has seen, gradients and bevels from a past era — these make visitors quietly question whether your business is current. Design is a proxy for trust.",
+        text: "Design dates faster than content. Tiny text, cramped layouts, stock photos everyone has seen, gradients and bevels from a past era. These make visitors question whether your business is current. Design is a proxy for trust.",
       },
       {
         type: "p",
@@ -4440,7 +4440,7 @@ updates:
       },
       {
         type: "p",
-        text: "**Test it yourself:** can a first-time visitor tell what you do, why you're credible, and how to contact you — in under ten seconds, without scrolling? If not, no ad budget will fix it. [Why your website isn't getting leads](/blogs/website-not-getting-leads) works through the nine causes in order.",
+        text: "**Test it yourself:** can a first-time visitor tell what you do, why you're credible, and how to contact you, in under ten seconds, without scrolling? If not, no ad budget will fix it. [Why your website isn't getting leads](/blogs/website-not-getting-leads) works through the nine causes in order.",
       },
       { type: "h2", text: "5. You can't update it yourself" },
       {
@@ -4481,11 +4481,11 @@ updates:
       { type: "h2", text: "9. It's a nightmare to maintain" },
       {
         type: "p",
-        text: "Sites built on sprawling plugin stacks and abandoned themes decay. Plugins conflict, updates break layouts, and every fix risks a new bug. If your developer sighs whenever you request a change, the build is the problem — not the request.",
+        text: "Sites built on sprawling plugin stacks and abandoned themes decay. Plugins conflict, updates break layouts, and every fix risks a new bug. If your developer sighs whenever you request a change, the build is the problem, not the request.",
       },
       {
         type: "p",
-        text: "**Test it yourself:** how often does something break on its own — a form stops sending, a layout shifts, a page 404s? Recurring breakage means the foundation is unstable, and patching costs more over time than rebuilding clean.",
+        text: "**Test it yourself:** how often does something break on its own, a form stops sending, a layout shifts, a page 404s? Recurring breakage means the foundation is unstable, and patching costs more over time than rebuilding clean.",
       },
       { type: "h2", text: "10. It's invisible on Google" },
       {
@@ -4494,7 +4494,7 @@ updates:
       },
       {
         type: "p",
-        text: "**Test it yourself:** search your service plus your city in an incognito window. Nowhere on page one while competitors are? That's foundational, not a plugin you can bolt on — and [why your website doesn't show up on Google](/blogs/why-website-not-showing-on-google) explains what to check first.",
+        text: "**Test it yourself:** search your service plus your city in an incognito window. Nowhere on page one while competitors are? That's foundational, not a plugin you can bolt on, and [why your website doesn't show up on Google](/blogs/why-website-not-showing-on-google) explains what to check first.",
       },
       { type: "h2", text: "Redesign or rebuild? How to tell" },
       {
@@ -4504,8 +4504,8 @@ updates:
       {
         type: "list",
         items: [
-          "**A redesign** — a new look on the same foundation — makes sense if the site is only dated visually but is fast, secure, mobile-friendly and editable.",
-          "**A rebuild** — a new foundation — is right when the problems are structural: slow, insecure, unmaintainable, or built on a stack that can't support what you need next.",
+          "**A redesign**: a new look on the same foundation, makes sense if the site is only dated visually but is fast, secure, mobile-friendly and editable.",
+          "**A rebuild**: a new foundation, is right when the problems are structural: slow, insecure, unmaintainable, or built on a stack that can't support what you need next.",
         ],
       },
       {
@@ -4516,11 +4516,11 @@ updates:
       {
         type: "list",
         items: [
-          "**Fast by default** — modern frameworks and optimised assets hit Core Web Vitals without heroics",
-          "**Mobile-first** — designed for the phone, scaled up to desktop",
-          "**Secure** — HTTPS, current dependencies, no abandoned plugins",
-          "**Editable** — a CMS your team can actually use",
-          "**Findable** — semantic HTML, structured data and SEO structure built in from the start",
+          "**Fast by default**: modern frameworks and optimised assets hit Core Web Vitals without heroics",
+          "**Mobile-first**: designed for the phone, scaled up to desktop",
+          "**Secure**: HTTPS, current dependencies, no abandoned plugins",
+          "**Editable**: a CMS your team can actually use",
+          "**Findable**: semantic HTML, structured data and SEO structure built in from the start",
         ],
       },
       {
@@ -4546,7 +4546,7 @@ updates:
       { type: "h3", text: "Should I redesign or rebuild my website?" },
       {
         type: "p",
-        text: "Redesign if the site is only dated visually but is fast, secure, mobile-friendly and editable. Rebuild when the problems are structural — performance you can't fix, a platform you can't secure, or a stack that can't support what's next.",
+        text: "Redesign if the site is only dated visually but is fast, secure, mobile-friendly and editable. Rebuild when the problems are structural: performance you can't fix, a platform you can't secure, or a stack that can't support what's next.",
       },
       { type: "h3", text: "What does it cost to replace a business website?" },
       {
@@ -4556,11 +4556,11 @@ updates:
       { type: "h2", text: "The bottom line" },
       {
         type: "p",
-        text: "Your website is often the first and sometimes only impression a prospect gets. If it's slow, dated, insecure, invisible or not converting, it isn't a neutral asset — it's a leak. Four or more red flags means the site is costing you more than a rebuild would.",
+        text: "Your website is often the first and sometimes only impression a prospect gets. If it's slow, dated, insecure, invisible or not converting, it isn't a neutral asset. It's a leak. Four or more red flags means the site is costing you more than a rebuild would.",
       },
       {
         type: "p",
-        text: "If you want an honest assessment of whether yours needs a redesign or a full rebuild, [send me the URL](/contact) and I'll tell you straight — including when the answer is neither.",
+        text: "If you want an honest assessment of whether yours needs a redesign or a full rebuild, [send me the URL](/contact) and I'll tell you straight, including when the answer is neither.",
       },
     ],
   },
@@ -4581,7 +4581,7 @@ updates:
       },
       {
         type: "p",
-        text: "This is the practical process — the questions to ask, the red flags to spot, and how to decide between a freelancer, a studio and a large agency. I'm on the other side of these conversations constantly, so this includes the parts most vendors would rather you didn't ask about.",
+        text: "This is the practical process: the questions to ask, the red flags to spot, and how to decide between a freelancer, a studio and a large agency. I'm on the other side of these conversations constantly, so this includes the parts most vendors would rather you didn't ask about.",
       },
       { type: "h2", text: "First, get clear on what you actually need" },
       {
@@ -4591,7 +4591,7 @@ updates:
       {
         type: "list",
         items: [
-          "**The goal.** A brochure site, a lead-generation machine, an e-commerce store or a web application — each needs a different kind of builder.",
+          "**The goal.** A brochure site, a lead-generation machine, an e-commerce store or a web application. Each needs a different kind of builder.",
           "**The budget range.** Even a rough band lets vendors self-select. Vagueness here invites padded quotes.",
           "**The timeline and your involvement.** Do you need it in six weeks? Will you supply content, or do you need that written too?",
         ],
@@ -4640,10 +4640,10 @@ updates:
       {
         type: "list",
         items: [
-          "**Your domain name** — registered in your account, not the vendor's",
-          "**Your hosting** — or at minimum full admin access and the ability to migrate",
-          "**Your source code** — the actual files, handed over, with no licence that lets anyone revoke your site",
-          "**Your content and assets** — copy, images, everything",
+          "**Your domain name**: registered in your account, not the vendor's",
+          "**Your hosting**: or at minimum full admin access and the ability to migrate",
+          "**Your source code**: the actual files, handed over, with no licence that lets anyone revoke your site",
+          "**Your content and assets**: copy, images, everything",
         ],
       },
       {
@@ -4653,12 +4653,12 @@ updates:
       { type: "h2", text: "Freelancer vs studio vs agency" },
       {
         type: "p",
-        text: "There's no universally best option — only the right fit for your project size and how much hand-holding you want.",
+        text: "There's no universally best option, only the right fit for your project size and how much hand-holding you want.",
       },
       { type: "h3", text: "Solo freelancer or senior developer" },
       {
         type: "p",
-        text: "**Best for** small-to-mid business sites, semi-custom to custom builds, and anyone who values talking directly to whoever is building. **Pros:** direct communication, roughly half an agency's price for the same output, fast decisions. **Cons:** one person's bandwidth — check they're genuinely senior and reliable rather than simply cheap.",
+        text: "**Best for** small-to-mid business sites, semi-custom to custom builds, and anyone who values talking directly to whoever is building. **Pros:** direct communication, roughly half an agency's price for the same output, fast decisions. **Cons:** one person's bandwidth, check they're senior and reliable rather than simply cheap.",
       },
       { type: "h3", text: "Small studio of two to eight people" },
       {
@@ -4682,17 +4682,17 @@ updates:
       {
         type: "list",
         items: [
-          "**Scope** — exact pages, features and integrations included",
-          "**Content** — is copywriting and imagery included, or yours to supply?",
-          "**Revisions** — how many rounds before extra charges apply",
-          "**Timeline** — a realistic date, with milestones",
-          "**Post-launch** — what support is included and what costs extra",
-          "**Ownership** — confirmed in writing",
+          "**Scope**: exact pages, features and integrations included",
+          "**Content**: is copywriting and imagery included, or yours to supply?",
+          "**Revisions**: how many rounds before extra charges apply",
+          "**Timeline**: a realistic date, with milestones",
+          "**Post-launch**: what support is included and what costs extra",
+          "**Ownership**: confirmed in writing",
         ],
       },
       {
         type: "p",
-        text: "Line them up side by side and the expensive quote often turns out to be the complete one, while the cheap quote quietly excludes half the work. Judge total value, not the headline number — [what a business website costs](/blogs/business-website-cost-2026) sets out what each band should actually buy.",
+        text: "Line them up side by side and the expensive quote often turns out to be the complete one, while the cheap quote leaves out half the work. Judge total value, not the headline number: [what a business website costs](/blogs/business-website-cost-2026) sets out what each band should actually buy.",
       },
       { type: "h2", text: "Test them with a small first step" },
       {
@@ -4722,7 +4722,7 @@ updates:
       { type: "h3", text: "Who owns the website when a developer builds it?" },
       {
         type: "p",
-        text: "You should — domain registered in your name, full hosting access, the source code handed over, and all content and assets. Any vendor who resists is building lock-in, and that's the single most common way businesses get trapped.",
+        text: "You should: domain registered in your name, full hosting access, the source code handed over, and all content and assets. Any vendor who resists is building lock-in, and that's the single most common way businesses get trapped.",
       },
       { type: "h3", text: "Why do two website quotes for the same brief differ so much?" },
       {
@@ -4732,11 +4732,11 @@ updates:
       { type: "h2", text: "The bottom line" },
       {
         type: "p",
-        text: "It comes down to three things: **clarity** — do they understand your goal before quoting? **Proof** — can they show real, live work and references? And **ownership** — do you walk away owning everything? Price matters, but it's the last filter rather than the first.",
+        text: "It comes down to three things: **clarity**: do they understand your goal before quoting? **Proof**: can they show real, live work and references? And **ownership**: do you walk away owning everything? Price matters, but it's the last filter rather than the first.",
       },
       {
         type: "p",
-        text: "If you'd like to see live work, ask the hard questions and get a fixed-scope quote with ownership in writing, [start with a call](/contact) and judge for yourself — or look through the [projects page](/projects) first.",
+        text: "If you'd like to see live work, ask the hard questions and get a fixed-scope quote with ownership in writing, [start with a call](/contact) and judge for yourself, or look through the [projects page](/projects) first.",
       },
     ],
   },
@@ -4747,13 +4747,13 @@ updates:
       "What a custom web application costs in 2026 — MVP to production ranges, the six factors that drive the price, and how to avoid overbuilding your first version.",
     coverImage:
       "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=800&h=450&fit=crop",
-    category: "Business",
+    category: "Pricing",
     publishedAt: "2026-08-11",
     tags: ["Web App Cost", "MERN", "Hiring"],
     content: [
       {
         type: "p",
-        text: "A custom web application in 2026 typically costs between **$30,000 and $150,000+** — but that range hides more than it reveals. A focused MVP and a full production platform can both be called \"a web app\" while costing wildly different amounts.",
+        text: "A custom web application in 2026 typically costs between **$30,000 and $150,000+**: but that range hides more than it reveals. A focused MVP and a full production platform can both be called \"a web app\" while costing wildly different amounts.",
       },
       {
         type: "p",
@@ -4766,11 +4766,11 @@ updates:
       { type: "h2", text: "Website vs web application: why the price jumps" },
       {
         type: "p",
-        text: "A **website** presents information — pages, images, a contact form. A **web application** does work: users log in, data changes, actions have consequences. Dashboards, booking-and-payment platforms, customer portals, internal tools, SaaS products.",
+        text: "A **website** presents information: pages, images, a contact form. A **web application** does work: users log in, data changes, actions have consequences. Dashboards, booking-and-payment platforms, customer portals, internal tools, SaaS products.",
       },
       {
         type: "p",
-        text: "That difference explains the jump. A marketing site might have a dozen static pages. An application has **user flows** — sequences of screens and logic where somebody does something, and where every edge case has to be handled. What if the payment fails? What if two users edit the same record? Each flow is a small piece of software, and cost tracks the number and complexity of those flows rather than the number of pages.",
+        text: "That difference explains the jump. A marketing site might have a dozen static pages. An application has **user flows**: sequences of screens and logic where somebody does something, and where every edge case has to be handled. What if the payment fails? What if two users edit the same record? Each flow is a small piece of software, and cost tracks the number and complexity of those flows rather than the number of pages.",
       },
       { type: "h2", text: "The 2026 cost tiers" },
       {
@@ -4786,7 +4786,7 @@ updates:
       },
       {
         type: "p",
-        text: "Most first-time app builders should be aiming at the **functional MVP** tier — enough to launch, learn and earn, without paying to build features nobody has validated yet.",
+        text: "Most first-time app builders should be aiming at the **functional MVP** tier: enough to launch, learn and earn, without paying to build features nobody has validated yet.",
       },
       { type: "h2", text: "What drives the price" },
       {
@@ -4796,22 +4796,22 @@ updates:
       { type: "h3", text: "1. Number and complexity of user flows" },
       {
         type: "p",
-        text: "The single biggest driver. A tool with one main flow — submit, review, approve — is a fraction of the cost of one with ten interconnected flows. When you scope your app, count the distinct things a user can do. That's your complexity map.",
+        text: "The single biggest driver. A tool with one main flow (submit, review, approve) is a fraction of the cost of one with ten interconnected flows. When you scope your app, count the distinct things a user can do. That's your complexity map.",
       },
       { type: "h3", text: "2. Accounts, roles and permissions" },
       {
         type: "p",
-        text: "The moment you have logins you have authentication, password resets and security to handle. Add roles — admin, member, viewer — and permission logic, and you've added real engineering. A single-user tool is far cheaper than a multi-role platform, and the [hospital management system](/projects/hospital-management-system) case study is what that difference looks like in practice.",
+        text: "The moment you have logins you have authentication, password resets and security to handle. Add roles (admin, member, viewer) and permission logic, and you've added real engineering. A single-user tool is far cheaper than a multi-role platform, and the [hospital management system](/projects/hospital-management-system) case study is what that difference looks like in practice.",
       },
       { type: "h3", text: "3. Data complexity" },
       {
         type: "p",
-        text: "How much data, how structured, and how interrelated? An app storing a few record types is straightforward. One modelling inventory tied to orders tied to customers tied to invoices needs careful database design — time-consuming to get right and expensive to fix later.",
+        text: "How much data, how structured, and how interrelated? An app storing a few record types is straightforward. One modelling inventory tied to orders tied to customers tied to invoices needs careful database design: time-consuming to get right and expensive to fix later.",
       },
       { type: "h3", text: "4. Integrations" },
       {
         type: "p",
-        text: "Every external service you connect — payment processors, email, CRMs, mapping, third-party APIs — is additional work. Not just wiring it up, but handling failures, syncing state and staying inside their limits. Three integrations add meaningfully to a build.",
+        text: "Every external service you connect (payment processors, email, CRMs, mapping, third-party APIs) is additional work. Not just wiring it up, but handling failures, syncing state and staying inside their limits. Three integrations add meaningfully to a build.",
       },
       { type: "h3", text: "5. Design and UX" },
       {
@@ -4838,7 +4838,7 @@ updates:
       },
       {
         type: "p",
-        text: "Notice that visible design is a minority of the cost. Most of the budget is logic and data — the parts users never see and entirely depend on. Skimping on the discovery 10% is the most expensive mistake available to you, because vague requirements cause rework and rework is where budgets die.",
+        text: "Notice that visible design is a minority of the cost. Most of the budget is logic and data: the parts users never see and entirely depend on. Skimping on the discovery 10% is the most expensive mistake available to you, because vague requirements cause rework and rework is where budgets die.",
       },
       { type: "h2", text: "Hidden costs nobody mentions upfront" },
       {
@@ -4848,12 +4848,12 @@ updates:
       {
         type: "list",
         items: [
-          "**Infrastructure spikes** — the quiet part about cloud hosting is that it's cheap at small scale and scales exponentially. One successful feature sends traffic up; now you're renting more servers. Budget a 2–3× cushion on hosting costs for the first year.",
-          "**Third-party API fees** — payment processors (Stripe: 2.9% + 30¢ per transaction), mapping, email delivery, analytics. None of them are \"one price.\" They're usage-based and they're easy to underestimate.",
-          "**Security patching** — you will have dependencies with CVEs. Patches need testing to make sure they don't break your code. A mature app generates 4–12 patches a quarter, each one needing a few hours of attention.",
-          "**QA that got scoped out** — most fixed-price quotes cut features or testing to hit a date. You'll find the missing test cases when a user does something the build never considered. That's the beginning of post-launch firefighting.",
-          "**Recovery when something breaks** — not all downtime is preventable. A database corrupts, a third-party service goes down. You'll need someone on call who knows your codebase.",
-          "**Knowledge transfer** — if the developer leaves, the next person has to learn what was never documented. In production, that learning happens at critical moments, paid at emergency rates.",
+          "**Infrastructure spikes**: the quiet part about cloud hosting is that it's cheap at small scale and scales exponentially. One successful feature sends traffic up; now you're renting more servers. Budget a 2–3× cushion on hosting costs for the first year.",
+          "**Third-party API fees**: payment processors (Stripe: 2.9% + 30¢ per transaction), mapping, email delivery, analytics. None of them are \"one price.\" They're usage-based and they're easy to underestimate.",
+          "**Security patching**: you will have dependencies with CVEs. Patches need testing to make sure they don't break your code. A mature app generates 4–12 patches a quarter, each one needing a few hours of attention.",
+          "**QA that got scoped out**: most fixed-price quotes cut features or testing to hit a date. You'll find the missing test cases when a user does something the build never considered. That's the beginning of post-launch firefighting.",
+          "**Recovery when something breaks**: not all downtime is preventable. A database corrupts, a third-party service goes down. You'll need someone on call who knows your codebase.",
+          "**Knowledge transfer**: if the developer leaves, the next person has to learn what was never documented. In production, that learning happens at critical moments, paid at emergency rates.",
         ],
       },
       { type: "h2", text: "Ongoing costs after launch" },
@@ -4864,15 +4864,15 @@ updates:
       {
         type: "list",
         items: [
-          "**Hosting and infrastructure** — $20 to $500+ a month depending on scale",
-          "**Third-party service fees** — payments, email, APIs, usually usage-based",
-          "**Maintenance** — bug fixes, dependency updates and security patches, commonly **15–20% of the build cost per year**",
-          "**New features** — the successful apps are the ones that keep evolving",
+          "**Hosting and infrastructure**: $20 to $500+ a month depending on scale",
+          "**Third-party service fees**: payments, email, APIs, usually usage-based",
+          "**Maintenance**: bug fixes, dependency updates and security patches, commonly **15–20% of the build cost per year**",
+          "**New features**: the successful apps are the ones that keep evolving",
         ],
       },
       {
         type: "p",
-        text: "Plan for this from the start. An app you can't afford to maintain becomes a security liability within a year — the same pattern set out in [annual website maintenance costs](/blogs/annual-website-maintenance-costs-nz).",
+        text: "Plan for this from the start. An app you can't afford to maintain becomes a security liability within a year: the same pattern set out in [annual website maintenance costs](/blogs/annual-website-maintenance-costs-nz).",
       },
       { type: "h2", text: "How to keep the cost down without cutting corners" },
       {
@@ -4908,13 +4908,13 @@ updates:
       {
         type: "list",
         items: [
-          "A **senior solo developer or small team** can build a well-architected MVP for **$30,000–$70,000**, with direct communication and fast decisions — ideal when the app has a focused, well-defined scope.",
-          "A **larger agency** typically quotes **$80,000–$200,000+** for comparable MVP scope, which is justified when you need many specialists in parallel, formal process, or genuinely enterprise-scale complexity.",
+          "A **senior solo developer or small team** can build a well-architected MVP for **$30,000–$70,000**, with direct communication and fast decisions: ideal when the app has a focused, well-defined scope.",
+          "A **larger agency** typically quotes **$80,000–$200,000+** for comparable MVP scope, which is justified when you need many specialists in parallel, formal process, or enterprise-scale complexity.",
         ],
       },
       {
         type: "p",
-        text: "For a first product or a focused internal tool, the solo or small-team route usually delivers better value. For sprawling multi-team systems, an agency's capacity earns its premium. Match the builder to the actual complexity, not to the ambition of the pitch deck — [how to choose a web development company](/blogs/how-to-choose-a-web-development-company) covers how to tell them apart.",
+        text: "For a first product or a focused internal tool, the solo or small-team route usually delivers better value. For sprawling multi-team systems, an agency's capacity earns its premium. Match the builder to the actual complexity, not to the ambition of the pitch deck: [how to choose a web development company](/blogs/how-to-choose-a-web-development-company) covers how to tell them apart.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "How much does it cost to build a web application?" },
@@ -4925,7 +4925,7 @@ updates:
       { type: "h3", text: "What's the difference between a website and a web application?" },
       {
         type: "p",
-        text: "A website presents information; an application does work. Users log in, data changes, and actions have consequences that have to be handled — including the edge cases. That's why pricing is based on user flows rather than page count.",
+        text: "A website presents information; an application does work. Users log in, data changes, and actions have consequences that have to be handled, including the edge cases. That's why pricing is based on user flows rather than page count.",
       },
       { type: "h3", text: "How much does an MVP cost to build?" },
       {
@@ -4945,17 +4945,17 @@ updates:
       { type: "h3", text: "What's the cheapest version of a web app that would actually be useful?" },
       {
         type: "p",
-        text: "An MVP sits at $30,000–$70,000 — but only when the scope is ruthlessly cut. The formula: one user role, 2–3 core workflows, no fancy integrations, minimal admin interface. Everything else is phase two. Most first versions ship with 20% of what people asked for and 100% of what they need.",
+        text: "An MVP sits at $30,000–$70,000, but only when the scope is ruthlessly cut. The formula: one user role, 2–3 core workflows, no fancy integrations, minimal admin interface. Everything else is phase two. Most first versions ship with 20% of what people asked for and 100% of what they need.",
       },
       { type: "h3", text: "Can I build an app without a developer — using no-code tools?" },
       {
         type: "p",
-        text: "For specific use cases yes — appointment booking, forms, customer databases. For anything with significant custom logic, multi-role permissions or heavy integrations, no. No-code platforms charge monthly fees instead of upfront cost and become expensive as you scale. For a real MVP or a long-lived product, a developer pays for itself inside a year.",
+        text: "For specific use cases yes: appointment booking, forms, customer databases. For anything with significant custom logic, multi-role permissions or heavy integrations, no. No-code platforms charge monthly fees instead of upfront cost and become expensive as you scale. For a real MVP or a long-lived product, a developer pays for itself inside a year.",
       },
       { type: "h3", text: "Should I build an MVP or go straight to the full version?" },
       {
         type: "p",
-        text: "Always start with the MVP. Build the smallest version that delivers core value, launch it, and expand based on what real users actually do — not on what you imagined in a spec. The [Standish Group CHAOS report](https://www.standishgroup.com/reports/2023-standish-group-chaos-report/) found that only 31% of software projects land on time and on budget. Small scope projects succeed at higher rates. Start small, prove it works, then invest in scale.",
+        text: "Always start with the MVP. Build the smallest version that delivers core value, launch it, and expand based on what real users actually do, not on what you imagined in a spec. The [Standish Group CHAOS report](https://www.standishgroup.com/reports/2023-standish-group-chaos-report/) found that only 31% of software projects land on time and on budget. Small scope projects succeed at higher rates. Start small, prove it works, then invest in scale.",
       },
       { type: "h2", text: "The bottom line" },
       {
@@ -4964,7 +4964,7 @@ updates:
       },
       {
         type: "p",
-        text: "The smartest way to control that is to build the smallest version that delivers real value, use existing services for solved problems, and nail scope before development starts. If what you're describing is really a logged-in area for customers, [what a customer portal costs to build](/blogs/customer-portal-development-cost) breaks that down separately. If you want an honest scope-and-cost conversation — including whether you need a full application yet — [get in touch](/contact).",
+        text: "The smartest way to control that is to build the smallest version that delivers real value, use existing services for solved problems, and nail scope before development starts. If what you're describing is really a logged-in area for customers, [what a customer portal costs to build](/blogs/customer-portal-development-cost) breaks that down separately. If you want an honest scope-and-cost conversation, including whether you need a full application yet, [get in touch](/contact).",
       },
     ],
   },
@@ -4986,22 +4986,22 @@ updates:
       },
       {
         type: "p",
-        text: "This post is for the situation where the site exists, it's working or half-working, and the person who built it is unreachable, unresponsive, or simply someone you'd rather not work with again. If you're earlier than that — still choosing who to hire — [how to compare web developer quotes](/blogs/how-to-compare-web-developer-quotes) is the better starting point.",
+        text: "This post is for the situation where the site exists, it's working or half-working, and the person who built it is unreachable, unresponsive, or simply someone you'd rather not work with again. If you're earlier than that, still choosing who to hire, [how to compare web developer quotes](/blogs/how-to-compare-web-developer-quotes) is the better starting point.",
       },
       { type: "h2", text: "The four things to secure before you hire anyone" },
       { type: "h3", text: "1. The domain registrar account" },
       {
         type: "p",
-        text: "This is the one that matters most, because it's the one that's hardest to recover and easiest to lose. Your domain is registered with a registrar — GoDaddy, Namecheap, a NZ registrar like Freeparking or 1st Domains, a Cyprus provider, or a reseller account owned by your developer.",
+        text: "This is the one that matters most, because it's the one that's hardest to recover and easiest to lose. Your domain is registered with a registrar: GoDaddy, Namecheap, a NZ registrar like Freeparking or 1st Domains, a Cyprus provider, or a reseller account owned by your developer.",
       },
       {
         type: "p",
-        text: "Run a [WHOIS lookup](https://who.is/) on your domain. It will show the registrar and, unless privacy protection is on, the registrant contact. **The registrant should be your business, not your developer.** If it isn't, that's the first thing to fix, and it's fixable — see the recovery section below.",
+        text: "Run a [WHOIS lookup](https://who.is/) on your domain. It will show the registrar and, unless privacy protection is on, the registrant contact. **The registrant should be your business, not your developer.** If it isn't, that's the first thing to fix, and it's fixable: see the recovery section below.",
       },
       { type: "h3", text: "2. Hosting or server access" },
       {
         type: "p",
-        text: "Either a control panel login (cPanel, Plesk, a managed WordPress host) or a cloud account (AWS, Vercel, Netlify, DigitalOcean). What you want is the **account owner** login, not a user account someone created for you — an account owner can add and remove people, and a user cannot.",
+        text: "Either a control panel login (cPanel, Plesk, a managed WordPress host) or a cloud account (AWS, Vercel, Netlify, DigitalOcean). What you want is the **account owner** login, not a user account someone created for you: an account owner can add and remove people, and a user cannot.",
       },
       {
         type: "p",
@@ -5010,7 +5010,7 @@ updates:
       { type: "h3", text: "3. The code" },
       {
         type: "p",
-        text: "Repository access is what you want — GitHub, GitLab or Bitbucket, with your own account added as an owner or admin. A zip file emailed at handover is much weaker: it's a snapshot with no history, and version history is exactly what a new developer reads to understand why the code is the way it is.",
+        text: "Repository access is what you want: GitHub, GitLab or Bitbucket, with your own account added as an owner or admin. A zip file emailed at handover is much weaker: it's a snapshot with no history, and version history is exactly what a new developer reads to understand why the code is the way it is.",
       },
       {
         type: "p",
@@ -5023,7 +5023,7 @@ updates:
       },
       {
         type: "p",
-        text: "Locked out of your own website, or not sure which of these you actually hold? Tell me what you can and can't log into and I'll tell you what's recoverable, what isn't, and roughly what each path costs — free, before you commit to anything. [Get in touch](/contact).",
+        text: "Locked out of your own website, or not sure which of these you actually hold? Tell me what you can and can't log into and I'll tell you what's recoverable, what isn't, and roughly what each path costs: free, before you commit to anything. [Get in touch](/contact).",
       },
       { type: "h2", text: "Why developers go quiet (it's usually not malice)" },
       {
@@ -5032,7 +5032,7 @@ updates:
       },
       {
         type: "p",
-        text: "The site keeps running regardless — that's the trap. A website with nobody maintaining it works fine right up until a certificate expires, a host migrates, or a dependency breaks. Then it stops, and only at that point does anyone discover the access problem. **The best time to fix this is while everything still works.**",
+        text: "The site keeps running regardless. That's the trap. A website with nobody maintaining it works fine right up until a certificate expires, a host migrates, or a dependency breaks. Then it stops, and only at that point does anyone discover the access problem. **The best time to fix this is while everything still works.**",
       },
       { type: "h2", text: "What to do if you can't reach your current developer" },
       {
@@ -5043,20 +5043,20 @@ updates:
         type: "list",
         items: [
           "**WHOIS the domain** to identify the registrar. This tells you which company to talk to, which is more than most people in this situation start with.",
-          "**Attempt registrar account recovery** directly with that registrar. If the domain is registered to your business, registrars have a documented process for proving ownership — typically company documents, an ID, and matching billing details. This works more often than people expect.",
+          "**Attempt registrar account recovery** directly with that registrar. If the domain is registered to your business, registrars have a documented process for proving ownership, typically company documents, an ID, and matching billing details. This works more often than people expect.",
           "**Check your card and bank statements** for hosting, domain and email charges. Whoever the payments go to is who holds that account, and a paying customer has leverage a third party doesn't.",
           "**Try CMS password recovery** to the email address on the admin account. If that email is your own domain and you control mail, you may already be able to get back in.",
-          "**Check whether your email is separate from your hosting.** If your business email runs through the same provider, prioritise it — losing email is worse than losing the website.",
+          "**Check whether your email is separate from your hosting.** If your business email runs through the same provider, prioritise it: losing email is worse than losing the website.",
         ],
       },
       {
         type: "p",
-        text: "What's genuinely unrecoverable: a domain registered in someone else's name at a registrar that won't transfer it, and code that only ever existed on a machine you can't access. Both have workarounds — a new domain, or a rebuild — but neither is a recovery, and a developer who implies otherwise is selling you something.",
+        text: "What's unrecoverable: a domain registered in someone else's name at a registrar that won't transfer it, and code that only ever existed on a machine you can't access. Both have workarounds (a new domain, or a rebuild) but neither is a recovery, and a developer who implies otherwise is selling you something.",
       },
       { type: "h2", text: "What a new developer needs before quoting a takeover" },
       {
         type: "p",
-        text: "A takeover quote is different from a build quote, and you should be suspicious of anyone who prices one without looking at the code first. A new build is a known quantity — the developer decides how it's made. An inherited codebase is somebody else's decisions, and nobody can price the cost of understanding decisions they haven't read yet.",
+        text: "A takeover quote is different from a build quote, and you should be suspicious of anyone who prices one without looking at the code first. A new build is a known quantity: the developer decides how it's made. An inherited codebase is somebody else's decisions, and nobody can price the cost of understanding decisions they haven't read yet.",
       },
       {
         type: "p",
@@ -5065,7 +5065,7 @@ updates:
       {
         type: "list",
         items: [
-          "What the site is actually built on — platform, framework, versions, and how far behind they are",
+          "What the site is actually built on: platform, framework, versions, and how far behind they are",
           "Where it's hosted and what that costs",
           "Whether there's version control, and how much history survives",
           "What's broken now, and what's about to break",
@@ -5080,7 +5080,7 @@ updates:
       { type: "h2", text: "What a takeover costs" },
       {
         type: "p",
-        text: "These are market ranges from published price guides, not my quote — and takeover pricing varies more than new-build pricing precisely because the starting condition varies so much. **Inherited code is normally priced above equivalent greenfield work**, because someone has to read and understand another developer's decisions before safely changing any of them.",
+        text: "These are market ranges from published price guides, not my quote, and takeover pricing varies more than new-build pricing precisely because the starting condition varies so much. **Inherited code is normally priced above equivalent greenfield work**, because someone has to read and understand another developer's decisions before safely changing any of them.",
       },
       { type: "h3", text: "New Zealand (NZD)" },
       {
@@ -5121,11 +5121,11 @@ updates:
       {
         type: "list",
         items: [
-          "**No version control.** There's no history, so nobody can see why anything was done or safely undo a change. Every edit is riskier and therefore slower — this is the single biggest driver of \"why is this so expensive to change?\"",
+          "**No version control.** There's no history, so nobody can see why anything was done or safely undo a change. Every edit is riskier and therefore slower. This is the single biggest driver of \"why is this so expensive to change?\"",
           "**Outdated dependencies.** Old libraries with published vulnerabilities. The fix is usually mandatory and rarely quoted for, because upgrading one thing tends to break another.",
           "**No staging environment.** Changes get tested on the live site, in front of your customers. Setting up staging is cheap and it's the first thing worth paying for.",
           "**Hardcoded credentials.** Passwords and API keys written into the code itself. If the code has ever been shared, those credentials are effectively public and all of them need rotating.",
-          "**No backups.** Nothing to restore from when something goes wrong. Verify that backups both exist and have been restored from at least once — an untested backup is a hope, not a backup.",
+          "**No backups.** Nothing to restore from when something goes wrong. Verify that backups both exist and have been restored from at least once: an untested backup is a hope, not a backup.",
           "**No documentation.** Not fatal, but it converts directly into hours, because the new developer has to rediscover everything by reading.",
         ],
       },
@@ -5136,7 +5136,7 @@ updates:
       },
       {
         type: "p",
-        text: "The reverse is also true and less often said. If the site works, ranks, and just needs someone to look after it, a rebuild is an expensive way to solve a maintenance problem — and you'd be giving up accumulated search visibility to do it. If what you actually want is one new capability rather than a new site, [what it costs to add features to an existing website](/blogs/cost-to-add-features-existing-website) covers that decision directly.",
+        text: "The reverse is also true and less often said. If the site works, ranks, and just needs someone to look after it, a rebuild is an expensive way to solve a maintenance problem, and you'd be giving up accumulated search visibility to do it. If what you actually want is one new capability rather than a new site, [what it costs to add features to an existing website](/blogs/cost-to-add-features-existing-website) covers that decision directly.",
       },
       { type: "h2", text: "What to do differently with the next developer" },
       {
@@ -5151,7 +5151,7 @@ updates:
           "**Pay for hosting on your own card**, with the developer added as a user. Access follows the bill.",
           // The contract post is now published, so this points at it again —
           // it covers the ownership clause directly rather than in passing.
-          "**Get ownership in writing** before work starts — the code, the domain, the hosting, the design files, transferring on final payment. [What a web developer contract should include](/blogs/web-developer-contract-checklist) covers the specific clauses.",
+          "**Get ownership in writing** before work starts: the code, the domain, the hosting, the design files, transferring on final payment. [What a web developer contract should include](/blogs/web-developer-contract-checklist) covers the specific clauses.",
           "**Ask for a documented handover**: where things live, how to deploy, what breaks, who to call. A recorded screen-share is worth more than a PDF nobody reads.",
         ],
       },
@@ -5159,12 +5159,12 @@ updates:
       { type: "h3", text: "My web developer isn't responding. Can I get my website back?" },
       {
         type: "p",
-        text: "Usually yes, at least in part. Start with a WHOIS lookup to identify your domain registrar, then go through that registrar's ownership-recovery process — if the domain is registered to your business, this is a documented procedure requiring proof of identity and company details. Check bank statements to find who's paying for hosting, and try CMS password recovery to an email address you control. What's genuinely unrecoverable is a domain registered in someone else's name at an uncooperative registrar, and code that never existed anywhere but their machine.",
+        text: "Usually yes, at least in part. Start with a WHOIS lookup to identify your domain registrar, then go through that registrar's ownership-recovery process, if the domain is registered to your business, this is a documented procedure requiring proof of identity and company details. Check bank statements to find who's paying for hosting, and try CMS password recovery to an email address you control. What's unrecoverable is a domain registered in someone else's name at an uncooperative registrar, and code that never existed anywhere but their machine.",
       },
       { type: "h3", text: "Who legally owns my website code?" },
       {
         type: "p",
-        text: "It depends on your contract and on the law where each party is based, so treat this as background rather than a ruling — I'm a developer, not a lawyer, and anything significant is worth a proper legal opinion. In practice, ownership follows what the written agreement says. Where a contract is silent, many jurisdictions leave copyright in commissioned work with the person who created it, even though the client paid for it — which surprises people. That's precisely why an explicit assignment-on-final-payment clause matters more than assuming.",
+        text: "It depends on your contract and on the law where each party is based, so treat this as background rather than a ruling. I'm a developer, not a lawyer, and anything significant is worth a proper legal opinion. In practice, ownership follows what the written agreement says. Where a contract is silent, many jurisdictions leave copyright in commissioned work with the person who created it, even though the client paid for it, which surprises people. That's precisely why an explicit assignment-on-final-payment clause matters more than assuming.",
       },
       // Narrowed to the takeover case. The general fix-vs-rebuild question is
       // owned by /blogs/fix-or-rebuild-website — the two FAQ entries were
@@ -5172,26 +5172,26 @@ updates:
       { type: "h3", text: "Should I rebuild instead of recovering a site I'm locked out of?" },
       {
         type: "p",
-        text: "Sometimes, and a developer worth hiring will tell you so even though the rebuild is the larger invoice. If the domain sits in someone else's name at a registrar that won't transfer it, or the code only ever existed on a machine nobody can reach, recovery can cost more than starting clean — and you may need a different domain either way. Recover rather than rebuild when the site still ranks and access is the only missing piece. The general version of this decision is in [should you fix your website or build a new one](/blogs/fix-or-rebuild-website).",
+        text: "Sometimes, and a developer worth hiring will tell you so even though the rebuild is the larger invoice. If the domain sits in someone else's name at a registrar that won't transfer it, or the code only ever existed on a machine nobody can reach, recovery can cost more than starting clean, and you may need a different domain either way. Recover rather than rebuild when the site still ranks and access is the only missing piece. The general version of this decision is in [should you fix your website or build a new one](/blogs/fix-or-rebuild-website).",
       },
       { type: "h3", text: "Can a developer work on a website someone else built?" },
       {
         type: "p",
-        text: "Yes, and it's routine — but it should start with a paid audit rather than a fixed quote. An inherited codebase is another developer's decisions, and nobody can honestly price the work of understanding decisions they haven't read. Expect a small bounded audit first, then a real quote based on what it found.",
+        text: "Yes, and it's routine, but it should start with a paid audit rather than a fixed quote. An inherited codebase is another developer's decisions, and nobody can honestly price the work of understanding decisions they haven't read. Expect a small bounded audit first, then a real quote based on what it found.",
       },
       { type: "h3", text: "What access do I need to give a new web developer?" },
       {
         type: "p",
-        text: "Domain registrar, hosting or server, the code repository, and an owner-level CMS or admin account. Add them as a user on accounts you own rather than handing over your own credentials, so you can remove access later without changing every password. If any of the four doesn't exist or you can't produce it, say so up front — it changes the scope, and it's better discovered before the quote than after.",
+        text: "Domain registrar, hosting or server, the code repository, and an owner-level CMS or admin account. Add them as a user on accounts you own rather than handing over your own credentials, so you can remove access later without changing every password. If any of the four doesn't exist or you can't produce it, say so up front. It changes the scope, and it's better discovered before the quote than after.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Do the WHOIS lookup today. It takes a minute, it's free, and it tells you whether you have an inconvenience or a real problem — which determines everything else you do next.",
+        text: "Do the WHOIS lookup today. It takes a minute, it's free, and it tells you whether you have an inconvenience or a real problem, which determines everything else you do next.",
       },
       {
         type: "p",
-        text: "If you'd like a second pair of eyes, send me what you have and what you're locked out of. I'll tell you honestly what's recoverable, whether the site is worth keeping, and what I'd do first — including if the answer is that you don't need to pay anyone yet. [Get in touch](/contact), or [see what I work on](/services).",
+        text: "If you'd like a second pair of eyes, send me what you have and what you're locked out of. I'll tell you honestly what's recoverable, whether the site is worth keeping, and what I'd do first, including if the answer is that you don't need to pay anyone yet. [Get in touch](/contact), or [see what I work on](/services).",
       },
     ],
   },
@@ -5209,7 +5209,7 @@ updates:
     content: [
       {
         type: "p",
-        text: "Before comparing prices, compare five things: **what's being built** (pages, features and integrations named), **who owns the result** after final payment, **what happens after launch**, **what you have to supply**, and **what a change costs**. Two quotes are only comparable when both answer all five. Usually the expensive one does and the cheap one doesn't — and that gap is most of the price difference.",
+        text: "Before comparing prices, compare five things: **what's being built** (pages, features and integrations named), **who owns the result** after final payment, **what happens after launch**, **what you have to supply**, and **what a change costs**. Two quotes are only comparable when both answer all five. Usually the expensive one does and the cheap one doesn't, and that gap is most of the price difference.",
       },
       {
         type: "p",
@@ -5217,7 +5217,7 @@ updates:
       },
       {
         type: "p",
-        text: "Not sure what your project should cost? Send me what you need it to do and I'll tell you the realistic scope, timeline and range before you spend anything — including if your project is simpler than you've been quoted for. [Get in touch](/contact).",
+        text: "Not sure what your project should cost? Send me what you need it to do and I'll tell you the realistic scope, timeline and range before you spend anything, including if your project is simpler than you've been quoted for. [Get in touch](/contact).",
       },
       { type: "h2", text: "1. Is the scope written down, or implied?" },
       {
@@ -5230,7 +5230,7 @@ updates:
       },
       {
         type: "p",
-        text: "The red flag is a single-line quote — \"Website — $3,500.\" You can't compare that to anything, and neither can the developer when you later ask for something they never priced.",
+        text: "The red flag is a single-line quote, \"Website, $3,500.\" You can't compare that to anything, and neither can the developer when you later ask for something they never priced.",
       },
       { type: "h2", text: "2. Is design included, and whose design?" },
       {
@@ -5244,7 +5244,7 @@ updates:
       },
       {
         type: "p",
-        text: "None of these is wrong. A local trades business genuinely may not need a custom design. But **paying custom prices for a template is the most common overcharge in this market**, and it's invisible unless you ask which one you're getting.",
+        text: "None of these is wrong. A local trades business may not need a custom design. But **paying custom prices for a template is the most common overcharge in this market**, and it's invisible unless you ask which one you're getting.",
       },
       { type: "h2", text: "3. How many revision rounds — and what counts as one?" },
       {
@@ -5258,11 +5258,11 @@ updates:
       { type: "h2", text: "4. Who owns the code, domain and hosting?" },
       {
         type: "p",
-        text: "The one that costs people the most, years later. Ask directly and in writing: **after final payment, do I own the code, the domain, the hosting account and the design files — and can I move to another developer without rebuilding?**",
+        text: "The one that costs people the most, years later. Ask directly and in writing: **after final payment, do I own the code, the domain, the hosting account and the design files, and can I move to another developer without rebuilding?**",
       },
       {
         type: "p",
-        text: "If the answer is vague, or the developer registers the domain in their own name, you're renting your website. This is the situation behind almost every \"I can't reach my developer and my site is down\" story — and [taking over a website from another developer](/blogs/take-over-existing-website-developer) is what it costs to get out of it.",
+        text: "If the answer is vague, or the developer registers the domain in their own name, you're renting your website. This is the situation behind almost every \"I can't reach my developer and my site is down\" story, and [taking over a website from another developer](/blogs/take-over-existing-website-developer) is what it costs to get out of it.",
       },
       { type: "h2", text: "5. What are the ongoing costs after launch?" },
       {
@@ -5289,7 +5289,7 @@ updates:
       },
       {
         type: "p",
-        text: "Performance, accessibility and mobile behaviour should be stated as standard. Ask what they target — a named [Core Web Vitals](https://web.dev/articles/lcp) threshold or WCAG 2.1 AA is a good sign. Silence isn't.",
+        text: "Performance, accessibility and mobile behaviour should be stated as standard. Ask what they target: a named [Core Web Vitals](https://web.dev/articles/lcp) threshold or WCAG 2.1 AA is a good sign. Silence isn't.",
       },
       { type: "h2", text: "8. What SEO is actually included?" },
       {
@@ -5305,7 +5305,7 @@ updates:
       },
       {
         type: "p",
-        text: "Anyone promising rankings on a fixed timeline is guessing — nobody controls Google's results. If your current site isn't appearing at all, [why your website isn't showing on Google](/blogs/why-website-not-showing-on-google) covers the usual causes.",
+        text: "Anyone promising rankings on a fixed timeline is guessing. Nobody controls Google's results. If your current site isn't appearing at all, [why your website isn't showing on Google](/blogs/why-website-not-showing-on-google) covers the usual causes.",
       },
       { type: "h2", text: "9. Can you verify the work?" },
       {
@@ -5314,12 +5314,12 @@ updates:
       },
       {
         type: "p",
-        text: "For an application rather than a brochure site, ask what the hard part was on a comparable build. On a [hospital system with three staff roles sharing one patient record](/projects/hospital-management-system), the hard part wasn't the interface — it was that permissions had to be enforced server-side, so the UI only ever hides what the API already refuses. That's the shape of answer you're listening for.",
+        text: "For an application rather than a brochure site, ask what the hard part was on a comparable build. On a [hospital system with three staff roles sharing one patient record](/projects/hospital-management-system), the hard part wasn't the interface. It was that permissions had to be enforced server-side, so the UI only ever hides what the API already refuses. That's the shape of answer you're listening for.",
       },
       { type: "h2", text: "10. What does a change cost after you've signed?" },
       {
         type: "p",
-        text: "Scope changes on nearly every project. It isn't a failure, it's what happens when a real business meets a real build. What matters is that the quote states an hourly rate or a written change-request process for out-of-scope work.",
+        text: "Scope changes on nearly every project. It isn't a failure, it's what happens when a real business meets a real build. The quote should state an hourly rate or a written change-request process for out-of-scope work.",
       },
       {
         type: "p",
@@ -5358,12 +5358,12 @@ updates:
       },
       {
         type: "p",
-        text: "Note the overlap between Cypriot sources at the low end and the gap at the middle — that spread is real, and it's mostly the template-versus-custom distinction from check 2 showing up in the numbers. Adding Greek and English versions typically adds around 20% to a Cyprus project.",
+        text: "Note the overlap between Cypriot sources at the low end and the gap at the middle. That spread is real, and it's mostly the template-versus-custom distinction from check 2 showing up in the numbers. Adding Greek and English versions typically adds around 20% to a Cyprus project.",
       },
       {
         type: "p",
         // Was /blogs/why-web-development-quotes-differ — unwritten, 404.
-        text: "The pattern that matters more than any single number: **agencies price for overhead, freelancers price for time, and offshore teams price for volume.** The same brief genuinely costs different amounts depending on who's carrying what — [what a business website costs](/blogs/business-website-cost-2026) breaks that down band by band.",
+        text: "The pattern that matters more than any single number: **agencies price for overhead, freelancers price for time, and offshore teams price for volume.** The same brief costs different amounts depending on who's carrying what, [what a business website costs](/blogs/business-website-cost-2026) breaks that down band by band.",
       },
       { type: "h2", text: "When you don't need a developer at all" },
       {
@@ -5372,7 +5372,7 @@ updates:
       },
       {
         type: "p",
-        text: "**You probably don't need a custom build** if you need under about five pages, you're not selling online, there are no logins or bookings, and you're happy editing text yourself. A well-configured site builder will serve you for a fraction of the cost — [WordPress vs Wix vs a custom website](/blogs/wordpress-vs-wix-vs-custom-website) walks through that choice.",
+        text: "**You probably don't need a custom build** if you need under about five pages, you're not selling online, there are no logins or bookings, and you're happy editing text yourself. A well-configured site builder will serve you for a fraction of the cost: [WordPress vs Wix vs a custom website](/blogs/wordpress-vs-wix-vs-custom-website) walks through that choice.",
       },
       {
         type: "p",
@@ -5381,7 +5381,7 @@ updates:
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Get three quotes, and send all three developers **the same written brief** — same pages, same features, same must-haves. Most quote variance disappears the moment everyone is pricing the same thing.",
+        text: "Get three quotes, and send all three developers **the same written brief**: same pages, same features, same must-haves. Most quote variance disappears the moment everyone is pricing the same thing.",
       },
       {
         type: "p",
@@ -5417,11 +5417,11 @@ updates:
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Write the brief before you ask for a single price. One page describing what the site has to do, in business terms, is the most valuable document in this whole process — and the developers worth hiring will ask for it unprompted.",
+        text: "Write the brief before you ask for a single price. One page describing what the site has to do, in business terms, is the most valuable document in this whole process, and the developers worth hiring will ask for it unprompted.",
       },
       {
         type: "p",
-        text: "If you've already got quotes and can't reconcile them, send them to me with your brief. I'll tell you what's missing, what's fairly priced and what I'd question — free, with no expectation you hire me. If one of them is a good quote, I'll tell you that too. [Get in touch](/contact), or [see what I build](/services).",
+        text: "If you've already got quotes and can't reconcile them, send them to me with your brief. I'll tell you what's missing, what's fairly priced and what I'd question: free, with no expectation you hire me. If one of them is a good quote, I'll tell you that too. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -5443,11 +5443,11 @@ updates:
       },
       {
         type: "p",
-        text: "That's an unsatisfying answer if you came here for a price, so this post explains exactly which conditions move the number and by roughly how much — enough that you can predict which bracket you're in before you ask anyone.",
+        text: "That's an unsatisfying answer if you came here for a price, so this post explains exactly which conditions move the number and by roughly how much: enough that you can predict which bracket you're in before you ask anyone.",
       },
       {
         type: "p",
-        text: "Want the short version for your specific site? Tell me what it's built on and what you want to add, and I'll tell you which bracket you're in and why — free. [Get in touch](/contact).",
+        text: "Want the short version for your specific site? Tell me what it's built on and what you want to add, and I'll tell you which bracket you're in and why: free. [Get in touch](/contact).",
       },
       { type: "h2", text: "Why the same feature costs double on an older site" },
       {
@@ -5467,12 +5467,12 @@ updates:
       { type: "h3", text: "Outdated dependencies" },
       {
         type: "p",
-        text: "New features generally need current libraries. If the site is several major versions behind, the upgrade comes first — and upgrades cascade, because bringing one package forward often forces others. This work is real, mandatory and almost never in the original quote, which is why it turns up as a surprise.",
+        text: "New features generally need current libraries. If the site is several major versions behind, the upgrade comes first, and upgrades cascade, because bringing one package forward often forces others. This work is real, mandatory and almost never in the original quote, which is why it turns up as a surprise.",
       },
       { type: "h3", text: "No documentation and no original developer" },
       {
         type: "p",
-        text: "Someone has to read the code and work out what it does before changing it safely. On a small site that's an afternoon. On a large one with unusual decisions in it, it's a meaningful share of the total, and it's pure discovery cost — you get no visible feature for it.",
+        text: "Someone has to read the code and work out what it does before changing it safely. On a small site that's an afternoon. On a large one with unusual decisions in it, it's a meaningful share of the total, and it's pure discovery cost. You get no visible feature for it.",
       },
       {
         type: "p",
@@ -5481,7 +5481,7 @@ updates:
       { type: "h2", text: "What actually drives the price of each feature" },
       {
         type: "p",
-        text: "Independently of the codebase, features differ enormously in how much genuinely new work they need. The useful question is **how much of this is a solved problem you can rent, and how much is specific to your business.**",
+        text: "Independently of the codebase, features differ enormously in how much new work they need. The useful question is **how much of this is a solved problem you can rent, and how much is specific to your business.**",
       },
       {
         type: "table",
@@ -5507,7 +5507,7 @@ updates:
       },
       {
         type: "p",
-        text: "The fix has to sit at the point the data is written — a uniqueness constraint, a transaction, or a version check on the slot — and it's the difference between a calendar staff trust and one they quietly abandon for a paper diary. On the [hospital system I built](/projects/hospital-management-system), that decision was made before any feature work started, because a calendar nobody trusts is worse than no calendar at all: it still has to be maintained. For price bands specific to this feature, see [what a booking website costs](/blogs/booking-website-cost).",
+        text: "The fix has to sit at the point the data is written (a uniqueness constraint, a transaction, or a version check on the slot) and it's the difference between a calendar staff trust and one they abandon for a paper diary. On the [hospital system I built](/projects/hospital-management-system), that decision was made before any feature work started, because a calendar nobody trusts is worse than no calendar at all: it still has to be maintained. For price bands specific to this feature, see [what a booking website costs](/blogs/booking-website-cost).",
       },
       { type: "h3", text: "Logins, because of permissions" },
       {
@@ -5519,7 +5519,7 @@ updates:
         // Was /blogs/customer-portal-development-cost — an unwritten post that
         // shipped as a real 404. Repointed to the published cost guide, which
         // covers portals under the same roles-and-permissions cost driver.
-        text: "The rule that keeps it safe is that permissions are enforced on the server, not in the interface — the UI should only ever hide what the API already refuses. A hidden button is a convenience, never a security boundary. If your feature is heading in this direction, [what a custom web application costs](/blogs/custom-web-application-cost) prices portals under the same roles-and-permissions driver, and the [hospital management system](/projects/hospital-management-system) case study is what it looks like built.",
+        text: "The rule that keeps it safe is that permissions are enforced on the server, not in the interface: the UI should only ever hide what the API already refuses. A hidden button is a convenience, never a security boundary. If your feature is heading in this direction, [what a custom web application costs](/blogs/custom-web-application-cost) prices portals under the same roles-and-permissions driver, and the [hospital management system](/projects/hospital-management-system) case study is what it looks like built.",
       },
       { type: "h2", text: "How to estimate the cost yourself" },
       {
@@ -5543,7 +5543,7 @@ updates:
       },
       {
         type: "p",
-        text: "So when you get a quote, ask for the estimated hours as well as the total. Two quotes at the same price can mean very different things — twenty hours from a senior developer, or forty from a junior — and knowing which tells you what you're buying.",
+        text: "So when you get a quote, ask for the estimated hours as well as the total. Two quotes at the same price can mean very different things (twenty hours from a senior developer, or forty from a junior) and knowing which tells you what you're buying.",
       },
       { type: "h2", text: "When adding the feature is the wrong move" },
       {
@@ -5553,8 +5553,8 @@ updates:
       {
         type: "list",
         items: [
-          "**The feature already exists as a product.** Bookings, scheduling, help desks and newsletters all have mature hosted tools. A monthly subscription that solves it today usually beats a custom build you also have to maintain — and you can always build it properly later once you know it's load-bearing.",
-          "**You're adding the third or fourth major feature to an aging site.** At that point you're funding a rebuild in instalments, at a worse price and with no coherent result. Published NZ ranges put a simple web app at $15,000–$40,000 and a mid-complexity platform at $40,000–$120,000 — worth comparing against the sum of what you're about to spend piecemeal.",
+          "**The feature already exists as a product.** Bookings, scheduling, help desks and newsletters all have mature hosted tools. A monthly subscription that solves it today usually beats a custom build you also have to maintain, and you can always build it properly later once you know it's load-bearing.",
+          "**You're adding the third or fourth major feature to an aging site.** At that point you're funding a rebuild in instalments, at a worse price and with no coherent result. Published NZ ranges put a simple web app at $15,000–$40,000 and a mid-complexity platform at $40,000–$120,000: worth comparing against the sum of what you're about to spend piecemeal.",
           "**Nobody has asked for it.** The most expensive feature is one built on an assumption. If you can't name the customers who'll use it, build the smallest version that tests the idea.",
         ],
       },
@@ -5562,7 +5562,7 @@ updates:
       { type: "h3", text: "How much does it cost to add a booking system to a website?" },
       {
         type: "p",
-        text: "It depends far more on your existing codebase than on the booking feature itself, which is why no honest developer quotes it sight-unseen. The cost drivers are your availability rules, timezone handling, cancellations and reminders — plus the concurrency problem of preventing two customers booking the same slot, which has to be solved where the data is written rather than in the browser. If an off-the-shelf booking product fits your rules, it will almost always be cheaper than a custom build.",
+        text: "It depends far more on your existing codebase than on the booking feature itself, which is why no honest developer quotes it sight-unseen. The cost drivers are your availability rules, timezone handling, cancellations and reminders, plus the concurrency problem of preventing two customers booking the same slot, which has to be solved where the data is written rather than in the browser. If an off-the-shelf booking product fits your rules, it will almost always be cheaper than a custom build.",
       },
       { type: "h3", text: "Why does adding a small feature cost so much?" },
       {
@@ -5577,12 +5577,12 @@ updates:
       { type: "h3", text: "How much does it cost to add a login to an existing website?" },
       {
         type: "p",
-        text: "Simple customer accounts are relatively cheap because hosted authentication services handle passwords, resets and security. The cost scales with permissions, not screens: two roles is a feature, while six roles with overlapping rules about who can see and change each record is a project in its own right. Be specific about roles when you ask for a quote — it's the variable that moves the number most.",
+        text: "Simple customer accounts are relatively cheap because hosted authentication services handle passwords, resets and security. The cost scales with permissions, not screens: two roles is a feature, while six roles with overlapping rules about who can see and change each record is a project in its own right. Be specific about roles when you ask for a quote. It's the variable that moves the number most.",
       },
       { type: "h3", text: "Can any developer add features to a site someone else built?" },
       {
         type: "p",
-        text: "Yes, but they should look at the code before quoting a fixed price. An inherited codebase is another developer's decisions, and the work of understanding them can't be priced blind. Expect a short paid audit, then a real quote — and treat a confident fixed price offered without access to the code as either padded or about to become a variation invoice.",
+        text: "Yes, but they should look at the code before quoting a fixed price. An inherited codebase is another developer's decisions, and the work of understanding them can't be priced blind. Expect a short paid audit, then a real quote, and treat a confident fixed price offered without access to the code as either padded or about to become a variation invoice.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -5591,7 +5591,7 @@ updates:
       },
       {
         type: "p",
-        text: "If you'd like that answered honestly — including whether an off-the-shelf product would serve you better than anything I'd build — send me the details. [Get in touch](/contact), or [see what I work on](/services).",
+        text: "If you'd like that answered honestly, including whether an off-the-shelf product would serve you better than anything I'd build, send me the details. [Get in touch](/contact), or [see what I work on](/services).",
       },
     ],
   },
@@ -5621,18 +5621,18 @@ updates:
       },
       {
         type: "p",
-        text: "Not sure which band you need? Tell me what customers have to book and how your scheduling works, and I'll tell you whether a plugin will do — before you spend anything. If a $40/month tool solves it, that's what I'll say. [Get in touch](/contact).",
+        text: "Not sure which band you need? Tell me what customers have to book and how your scheduling works, and I'll tell you whether a plugin will do, before you spend anything. If a $40/month tool solves it, that's what I'll say. [Get in touch](/contact).",
       },
       { type: "h2", text: "What actually drives the price" },
       { type: "h3", text: "1. Plugin vs custom — the biggest fork" },
       {
         type: "p",
-        text: "A booking plugin is configuration: install it, set your hours, done. A custom booking system is engineering — it has to prevent double-bookings, handle cancellations, respect your real rules, and stay correct when two people book at once. That difference is most of the price gap, and it's a genuine difference rather than a markup.",
+        text: "A booking plugin is configuration: install it, set your hours, done. A custom booking system is engineering. It has to prevent double-bookings, handle cancellations, respect your real rules, and stay correct when two people book at once. That difference is most of the price gap, and it's a genuine difference rather than a markup.",
       },
       { type: "h3", text: "2. Conflict handling — harder than it looks" },
       {
         type: "p",
-        text: "Two customers opening the same slot at the same moment isn't an edge case, it's Saturday morning. Preventing both from succeeding is real work done where the booking is written, not a setting you toggle. **A client-side availability check can't arbitrate between two requests that arrive in the same second** — each was rendered from a calendar that was accurate when it loaded and stale by the time it was submitted.",
+        text: "Two customers opening the same slot at the same moment isn't an edge case, it's Saturday morning. Preventing both from succeeding is real work done where the booking is written, not a setting you toggle. **A client-side availability check can't arbitrate between two requests that arrive in the same second**: each was rendered from a calendar that was accurate when it loaded and stale by the time it was submitted.",
       },
       {
         type: "p",
@@ -5641,7 +5641,7 @@ updates:
       { type: "h3", text: "3. Payments and deposits" },
       {
         type: "p",
-        text: "Taking a card at booking time — a deposit to stop no-shows, or full prepayment — means integrating a payment gateway such as Stripe or Windcave, with its own error states and testing. Done properly, **no card data reaches your application at all**; the gateway handles it, which is how the [e-commerce dashboard](/projects/ecommerce-dashboard) build handles payments. It's worth it for businesses losing money to no-shows, and it's a real line item rather than a checkbox.",
+        text: "Taking a card at booking time (a deposit to stop no-shows, or full prepayment) means integrating a payment gateway such as Stripe or Windcave, with its own error states and testing. Done properly, **no card data reaches your application at all**; the gateway handles it, which is how the [e-commerce dashboard](/projects/ecommerce-dashboard) build handles payments. It's worth it for businesses losing money to no-shows, and it's a real line item rather than a checkbox.",
       },
       { type: "h3", text: "4. Staff, locations and resources" },
       {
@@ -5670,7 +5670,7 @@ updates:
       { type: "h2", text: "When you don't need a custom booking website" },
       {
         type: "p",
-        text: "Worth saying plainly. If you're a solo operator with straightforward hours and services, a **$15–$40/month booking tool** — Calendly, Acuity, SavvyCal — embedded in your existing site will serve you well, and I'd tell you that before quoting a custom build.",
+        text: "Worth saying plainly. If you're a solo operator with straightforward hours and services, a **$15–$40/month booking tool**: Calendly, Acuity, SavvyCal, embedded in your existing site will serve you well, and I'd tell you that before quoting a custom build.",
       },
       {
         type: "p",
@@ -5679,7 +5679,7 @@ updates:
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Write down exactly what a customer does from \"I want to book\" to \"it's confirmed\", and what has to happen behind the scenes when they do. **That flow, not the number of pages, decides the price.** Take it to any developer and you'll get comparable quotes instead of three numbers that mean nothing — the same principle as [comparing web developer quotes](/blogs/how-to-compare-web-developer-quotes) generally.",
+        text: "Write down exactly what a customer does from \"I want to book\" to \"it's confirmed\", and what has to happen behind the scenes when they do. **That flow, not the number of pages, decides the price.** Take it to any developer and you'll get comparable quotes instead of three numbers that mean nothing: the same principle as [comparing web developer quotes](/blogs/how-to-compare-web-developer-quotes) generally.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "How much does an online booking system cost in New Zealand?" },
@@ -5690,17 +5690,17 @@ updates:
       { type: "h3", text: "Is a booking plugin as good as a custom booking system?" },
       {
         type: "p",
-        text: "For a solo operator with simple scheduling, often yes — and far cheaper, at roughly $15–$40 a month. A plugin becomes limiting when you have multiple staff or shared resources, unusual booking rules, or a booking flow central to your brand. The honest test is whether the off-the-shelf tool fits your workflow or fights it.",
+        text: "For a solo operator with simple scheduling, often yes, and far cheaper, at roughly $15–$40 a month. A plugin becomes limiting when you have multiple staff or shared resources, unusual booking rules, or a booking flow central to your brand. The honest test is whether the off-the-shelf tool fits your workflow or fights it.",
       },
       { type: "h3", text: "Can I add online booking to my existing website?" },
       {
         type: "p",
-        text: "Usually yes. A booking tool can be embedded into most existing sites, and a custom booking module can often be added without a rebuild. What it costs depends mostly on the state of the current site — [what it costs to add features to a website](/blogs/cost-to-add-features-existing-website) covers why the existing codebase matters more than the feature.",
+        text: "Usually yes. A booking tool can be embedded into most existing sites, and a custom booking module can often be added without a rebuild. What it costs depends mostly on the state of the current site: [what it costs to add features to a website](/blogs/cost-to-add-features-existing-website) covers why the existing codebase matters more than the feature.",
       },
       { type: "h3", text: "How do you stop double-bookings on a website?" },
       {
         type: "p",
-        text: "By making the booking record the single source of truth and enforcing the conflict check where the booking is written — a uniqueness constraint, a transaction, or a version check on the slot. Checking availability in the browser cannot solve it, because two people can both be looking at a calendar that was accurate when it loaded. This is real engineering, and part of why custom booking costs more than a static site.",
+        text: "By making the booking record the single source of truth and enforcing the conflict check where the booking is written: a uniqueness constraint, a transaction, or a version check on the slot. Checking availability in the browser cannot solve it, because two people can both be looking at a calendar that was accurate when it loaded. This is real engineering, and part of why custom booking costs more than a static site.",
       },
       { type: "h3", text: "What are the ongoing costs of a booking website?" },
       {
@@ -5714,7 +5714,7 @@ updates:
       },
       {
         type: "p",
-        text: "Send me that flow and I'll come back with a realistic scope and range — free, no obligation, and if a simple tool solves it that's what I'll tell you. [Get in touch](/contact), or [see what I build](/services).",
+        text: "Send me that flow and I'll come back with a realistic scope and range: free, no obligation, and if a simple tool solves it that's what I'll tell you. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -5738,7 +5738,7 @@ updates:
     content: [
       {
         type: "p",
-        text: "In New Zealand in 2026, adding a customer login runs **$2,000–$4,000 + GST** for sign-up, login, password reset and a basic profile; **$4,000–$10,000 + GST** once there's a real account area behind it — orders, downloads, bookings, personal data; and **$10,000+ + GST** for multiple user types with permissions and admin controls. The login itself is a small part. What lives behind the door is where the cost is.",
+        text: "In New Zealand in 2026, adding a customer login runs **$2,000–$4,000 + GST** for sign-up, login, password reset and a basic profile; **$4,000–$10,000 + GST** once there's a real account area behind it: orders, downloads, bookings, personal data; and **$10,000+ + GST** for multiple user types with permissions and admin controls. The login itself is a small part. What lives behind the door is where the cost is.",
       },
       {
         type: "p",
@@ -5746,27 +5746,27 @@ updates:
       },
       {
         type: "p",
-        text: "Not sure how much you actually need behind the login? Tell me what customers should be able to do once they're in and I'll tell you whether that's a $2,000 job or a $10,000 one — before you commit. [Get in touch](/contact).",
+        text: "Not sure how much you actually need behind the login? Tell me what customers should be able to do once they're in and I'll tell you whether that's a $2,000 job or a $10,000 one, before you commit. [Get in touch](/contact).",
       },
       { type: "h2", text: "Why a login is never just a login" },
       { type: "h3", text: "Security is the real work" },
       {
         type: "p",
-        text: "The moment users have accounts you're storing credentials and personal data. That means secure password hashing, session management, protection against the common attacks, and a password-reset flow that can't be abused to take over an account. It's done properly on the server or it isn't done at all — and it's most of what you're paying for, while being completely invisible in a demo.",
+        text: "The moment users have accounts you're storing credentials and personal data. That means secure password hashing, session management, protection against the common attacks, and a password-reset flow that can't be abused to take over an account. It's done properly on the server or it isn't done at all, and it's most of what you're paying for, while being completely invisible in a demo.",
       },
       { type: "h3", text: "Permissions decide the price" },
       {
         type: "p",
-        text: "The single biggest cost driver is **who can see what**. One user seeing their own data is straightforward. Customer, staff and admin each seeing a different view of the same records, with the rules enforced server-side, is real engineering — and the cost scales with the number of distinct answers to \"who is allowed to read or change this?\", not with the number of screens.",
+        text: "The single biggest cost driver is **who can see what**. One user seeing their own data is straightforward. Customer, staff and admin each seeing a different view of the same records, with the rules enforced server-side, is real engineering, and the cost scales with the number of distinct answers to \"who is allowed to read or change this?\", not with the number of screens.",
       },
       {
         type: "p",
-        text: "The rule that keeps it safe: **the interface should only ever hide what the server already refuses.** A hidden button is a convenience, never a security boundary — remove the client-side check by hand and you should get a refusal, not the data. That's how role-based access is built on the [hospital system](/projects/hospital-management-system), where reception, doctors and administrators share one patient record and getting it wrong isn't a UI bug but a records breach.",
+        text: "The rule that keeps it safe: **the interface should only ever hide what the server already refuses.** A hidden button is a convenience, never a security boundary, remove the client-side check by hand and you should get a refusal, not the data. That's how role-based access is built on the [hospital system](/projects/hospital-management-system), where reception, doctors and administrators share one patient record and getting it wrong isn't a UI bug but a records breach.",
       },
       { type: "h3", text: "What's behind the door is the actual build" },
       {
         type: "p",
-        text: "Order history, downloads, a booking manager, saved data — these are priced like any other feature, and they're the bulk of the project. The authentication is the cheap part.",
+        text: "Order history, downloads, a booking manager, saved data. These are priced like any other feature, and they're the bulk of the project. The authentication is the cheap part.",
       },
       { type: "h3", text: "Account flows add up" },
       {
@@ -5785,21 +5785,21 @@ updates:
       },
       {
         type: "p",
-        text: "If you're reading the third row and nodding, you're not costing a login — you're costing an application. [What a customer portal costs to build](/blogs/customer-portal-development-cost) is the more accurate guide.",
+        text: "If you're reading the third row and nodding, you're not costing a login. You're costing an application. [What a customer portal costs to build](/blogs/customer-portal-development-cost) is the more accurate guide.",
       },
       { type: "h2", text: "When you don't need a custom login" },
       {
         type: "p",
-        text: "If all you want is gated content or a simple members' area, a membership plugin or a hosted authentication service on its lower tiers may do it for a fraction of a custom build — and I'd point you there first.",
+        text: "If all you want is gated content or a simple members' area, a membership plugin or a hosted authentication service on its lower tiers may do it for a fraction of a custom build, and I'd point you there first.",
       },
       {
         type: "p",
-        text: "Custom login is worth it when the account area is core to your product, holds genuinely sensitive data, or needs permission logic the ready-made options can't express cleanly. That last one is the usual reason: off-the-shelf tools handle authentication well and complex authorisation badly.",
+        text: "Custom login is worth it when the account area is core to your product, holds sensitive data, or needs permission logic the ready-made options can't express cleanly. That last one is the usual reason: off-the-shelf tools handle authentication well and complex authorisation badly.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Before getting quotes, write down what a logged-in customer can **do** — not \"they log in\", but every action available once inside, and who else can see the result. That list is the actual project, and it's what turns three wildly different quotes into comparable ones.",
+        text: "Before getting quotes, write down what a logged-in customer can **do**: not \"they log in\", but every action available once inside, and who else can see the result. That list is the actual project, and it's what turns three wildly different quotes into comparable ones.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "How much does it cost to add a login to a website?" },
@@ -5810,19 +5810,19 @@ updates:
       { type: "h3", text: "Why is a login expensive if it's just a username and password?" },
       {
         type: "p",
-        text: "Because the username and password are the small part. Storing credentials securely, managing sessions, making password reset safe from account takeover, and building whatever customers actually do once logged in — that's the real work, and almost all of it is invisible in a demo. The security is the product, not an add-on.",
+        text: "Because the username and password are the small part. Storing credentials securely, managing sessions, making password reset safe from account takeover, and building whatever customers actually do once logged in. That's the real work, and almost all of it is invisible in a demo. The security is the product, not an add-on.",
       },
       { type: "h3", text: "Can I use an off-the-shelf login instead of a custom one?" },
       {
         type: "p",
-        text: "Often yes. Membership plugins and hosted authentication services handle simple gated areas cheaply and securely, and they're the right answer more often than developers admit. They start to struggle when your permission rules get specific — off-the-shelf tools handle authentication well and complex authorisation badly, and that's usually what pushes a project to custom.",
+        text: "Often yes. Membership plugins and hosted authentication services handle simple gated areas cheaply and securely, and they're the right answer more often than developers admit. They start to struggle when your permission rules get specific: off-the-shelf tools handle authentication well and complex authorisation badly, and that's usually what pushes a project to custom.",
       },
       // The login-vs-portal definition question belongs to the portal post.
       // Keeping it here too put the same question text in two FAQPage blocks.
       { type: "h3", text: "Can I add a customer login to an existing website?" },
       {
         type: "p",
-        text: "Usually yes, and it rarely needs a rebuild. What decides the price is the state of the existing site — whether it has version control, a staging environment and current dependencies — rather than the login itself. On a fragile codebase the safe route is to fix the foundation first, because adding accounts to a site nobody can change safely is how small jobs turn into large invoices. For where a login stops being a login, see [what a customer portal costs to build](/blogs/customer-portal-development-cost).",
+        text: "Usually yes, and it rarely needs a rebuild. What decides the price is the state of the existing site (whether it has version control, a staging environment and current dependencies) rather than the login itself. On a fragile codebase the safe route is to fix the foundation first, because adding accounts to a site nobody can change safely is how small jobs turn into large invoices. For where a login stops being a login, see [what a customer portal costs to build](/blogs/customer-portal-development-cost).",
       },
       { type: "h3", text: "Is customer data safe with a custom login?" },
       {
@@ -5836,7 +5836,7 @@ updates:
       },
       {
         type: "p",
-        text: "Send me that list and I'll give you a realistic scope and range — free. If an off-the-shelf tool solves it, I'll tell you that instead. [Get in touch](/contact), or [see what I build](/services).",
+        text: "Send me that list and I'll give you a realistic scope and range: free. If an off-the-shelf tool solves it, I'll tell you that instead. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -5854,7 +5854,7 @@ updates:
     content: [
       {
         type: "p",
-        text: "**Fix it** if the foundation is sound and the problems are on the surface — dated design, a few broken features, slow pages, stale content. **Rebuild it** if the problems are structural: you can't edit it, it runs on something unsupported, it breaks whenever it's touched, it isn't mobile-friendly at its core, or nobody can safely work on the code. The deciding question isn't how bad it looks. It's how sound the thing underneath is.",
+        text: "**Fix it** if the foundation is sound and the problems are on the surface: dated design, a few broken features, slow pages, stale content. **Rebuild it** if the problems are structural: you can't edit it, it runs on something unsupported, it breaks whenever it's touched, it isn't mobile-friendly at its core, or nobody can safely work on the code. The deciding question isn't how bad it looks. It's how sound the thing underneath is.",
       },
       {
         type: "p",
@@ -5862,7 +5862,7 @@ updates:
       },
       {
         type: "p",
-        text: "Not sure which side yours falls on? Send me your site and I'll tell you honestly whether it's worth fixing — free, and I'll say \"just fix it\" if that's the truth. [Get in touch](/contact).",
+        text: "Not sure which side yours falls on? Send me your site and I'll tell you honestly whether it's worth fixing: free, and I'll say \"just fix it\" if that's the truth. [Get in touch](/contact).",
       },
       { type: "h2", text: "Fix it if these describe your site" },
       {
@@ -5870,31 +5870,31 @@ updates:
         items: [
           "**The design is dated but the site works**, and you can still update it yourself.",
           "**A few specific features are broken** while the rest is fine.",
-          "**It's slow for fixable reasons** — oversized images, cheap hosting, script bloat — rather than fundamental ones. [Why your website is slow](/blogs/why-is-my-website-slow) covers how to tell the difference.",
+          "**It's slow for fixable reasons**: oversized images, cheap hosting, script bloat, rather than fundamental ones. [Why your website is slow](/blogs/why-is-my-website-slow) covers how to tell the difference.",
           "**It's built on something current** and still supported.",
           "**You basically like it** and just want it modernised.",
         ],
       },
       {
         type: "p",
-        text: "These are surface problems. Fixing is genuinely cheaper here, and a rebuild would be waste — including the search visibility you'd be putting at risk for no reason.",
+        text: "These are surface problems. Fixing is cheaper here, and a rebuild would be waste, including the search visibility you'd be putting at risk for no reason.",
       },
       { type: "h2", text: "Rebuild it if these describe your site" },
       {
         type: "list",
         items: [
           "**You can't edit your own site.** Every change means paying someone, because there's no CMS or the CMS is unusable. On its own, this is a strong rebuild signal.",
-          "**It's built on something outdated or unsupported** — an abandoned theme, an end-of-life platform, dependencies nobody maintains.",
-          "**It breaks whenever it's touched.** Fixing one thing breaks another — the classic sign of a fragile foundation.",
+          "**It's built on something outdated or unsupported**: an abandoned theme, an end-of-life platform, dependencies nobody maintains.",
+          "**It breaks whenever it's touched.** Fixing one thing breaks another: the classic sign of a fragile foundation.",
           "**It isn't mobile-friendly at its core.** Bolting responsiveness onto a site that wasn't built for it routinely costs more than starting clean.",
-          "**Nobody can safely work on the code** — no version control, no documentation, no staging environment. Every change is a gamble.",
-          "**You're locked out, or your developer has gone.** Sometimes a clean rebuild genuinely beats recovering a tangle you don't control — [taking over a website from another developer](/blogs/take-over-existing-website-developer) walks through that call.",
+          "**Nobody can safely work on the code**: no version control, no documentation, no staging environment. Every change is a gamble.",
+          "**You're locked out, or your developer has gone.** Sometimes a clean rebuild beats recovering a tangle you don't control: [taking over a website from another developer](/blogs/take-over-existing-website-developer) walks through that call.",
         ],
       },
       { type: "h2", text: "The trap: when fixing costs more than rebuilding" },
       {
         type: "p",
-        text: "Here's the part nobody warns you about. On a badly-built site, **every fix takes longer than it should** — the person doing it has to understand someone else's decisions first, then work around problems they can't remove without breaking something else.",
+        text: "Here's the part nobody warns you about. On a badly-built site, **every fix takes longer than it should**: the person doing it has to understand someone else's decisions first, then work around problems they can't remove without breaking something else.",
       },
       {
         type: "p",
@@ -5916,7 +5916,7 @@ updates:
       },
       {
         type: "p",
-        text: "A developer worth hiring will tell you honestly which side you're on — including \"just fix it\", which is the cheaper answer for them to give and the more trustworthy one to hear.",
+        text: "A developer worth hiring will tell you honestly which side you're on, including \"just fix it\", which is the cheaper answer for them to give and the more trustworthy one to hear.",
       },
       { type: "h2", text: "What a rebuild costs in New Zealand" },
       {
@@ -5926,18 +5926,18 @@ updates:
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Get someone to look at what your site is actually built on before you decide anything. The answer usually isn't a judgement call — it's visible in the foundation within an hour. A dated but soundly-built site should be fixed. A fragile or unsupported one should be rebuilt, and the sooner you accept that, the less you spend patching your way to the same conclusion.",
+        text: "Get someone to look at what your site is actually built on before you decide anything. The answer usually isn't a judgement call. It's visible in the foundation within an hour. A dated but soundly-built site should be fixed. A fragile or unsupported one should be rebuilt, and the sooner you accept that, the less you spend patching your way to the same conclusion.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Is it cheaper to fix or rebuild a website?" },
       {
         type: "p",
-        text: "Fixing is cheaper when the foundation is sound and the problems are on the surface. When the site runs on something outdated, can't be edited, or breaks whenever it's touched, repeated fixes often overtake the cost of a clean rebuild — because every change on a fragile site takes longer than it should and leaves the fragility in place. Compare the two-year total, not today's invoice.",
+        text: "Fixing is cheaper when the foundation is sound and the problems are on the surface. When the site runs on something outdated, can't be edited, or breaks whenever it's touched, repeated fixes often overtake the cost of a clean rebuild, because every change on a fragile site takes longer than it should and leaves the fragility in place. Compare the two-year total, not today's invoice.",
       },
       { type: "h3", text: "How do I know if my website needs rebuilding?" },
       {
         type: "p",
-        text: "The clearest signals are structural: you can't edit it yourself, it's built on something outdated or unsupported, it breaks whenever it's changed, or it isn't mobile-friendly at its core. Surface problems — a dated look, slow pages, a few broken features — usually just need fixing. If several structural signals apply at once, that's your answer.",
+        text: "The clearest signals are structural: you can't edit it yourself, it's built on something outdated or unsupported, it breaks whenever it's changed, or it isn't mobile-friendly at its core. Surface problems (a dated look, slow pages, a few broken features) usually just need fixing. If several structural signals apply at once, that's your answer.",
       },
       { type: "h3", text: "Can an old website be modernised without a full rebuild?" },
       {
@@ -5947,12 +5947,12 @@ updates:
       { type: "h3", text: "Will rebuilding my website hurt my Google rankings?" },
       {
         type: "p",
-        text: "It can if it's handled carelessly, but it doesn't have to. A proper rebuild maps every old URL to its new equivalent, sets up 301 redirects, and carries the content and structure across intact. Rankings are lost to bad rebuilds, not to rebuilds as such — and redirect mapping is a line item worth checking for explicitly in any quote.",
+        text: "It can if it's handled carelessly, but it doesn't have to. A proper rebuild maps every old URL to its new equivalent, sets up 301 redirects, and carries the content and structure across intact. Rankings are lost to bad rebuilds, not to rebuilds as such, and redirect mapping is a line item worth checking for explicitly in any quote.",
       },
       { type: "h3", text: "How much does a website rebuild cost in NZ?" },
       {
         type: "p",
-        text: "It depends on scope, exactly like a new build — published NZ ranges run $2,000–$5,000 for a template small-business site and $5,990–$15,000 + GST for a custom 8–15 page site. A rebuild of a site with logins, bookings or integrations is priced as an application instead, which starts considerably higher.",
+        text: "It depends on scope, exactly like a new build: published NZ ranges run $2,000–$5,000 for a template small-business site and $5,990–$15,000 + GST for a custom 8–15 page site. A rebuild of a site with logins, bookings or integrations is priced as an application instead, which starts considerably higher.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -5961,7 +5961,7 @@ updates:
       },
       {
         type: "p",
-        text: "Send me the URL and I'll give you a straight assessment — fix or rebuild, and roughly what each would cost. Free, and I'll tell you to just fix it if that's the honest answer. [Get in touch](/contact), or [see recent work](/projects).",
+        text: "Send me the URL and I'll give you a straight assessment: fix or rebuild, and roughly what each would cost. Free, and I'll tell you to just fix it if that's the honest answer. [Get in touch](/contact), or [see recent work](/projects).",
       },
     ],
   },
@@ -5983,16 +5983,16 @@ updates:
       },
       {
         type: "p",
-        text: "Same brief, same meeting, wildly different numbers. Here's what's actually behind the gap — and which parts of it are legitimate.",
+        text: "Same brief, same meeting, wildly different numbers. Here's what's actually behind the gap, and which parts of it are legitimate.",
       },
       {
         type: "p",
-        text: "Got three quotes and no way to compare them? Send them over and I'll show you which line items genuinely differ — free, no strings. [Get in touch](/contact).",
+        text: "Got three quotes and no way to compare them? Send them over and I'll show you which line items differ: free, no strings. [Get in touch](/contact).",
       },
       { type: "h2", text: "1. You didn't send the same brief" },
       {
         type: "p",
-        text: "You described the project verbally, three times, slightly differently. One developer heard \"booking system\", one heard \"contact form\", one heard \"we'll figure that out later\" — and all three priced what they heard.",
+        text: "You described the project verbally, three times, slightly differently. One developer heard \"booking system\", one heard \"contact form\", one heard \"we'll figure that out later\", and all three priced what they heard.",
       },
       {
         type: "p",
@@ -6016,7 +6016,7 @@ updates:
       },
       {
         type: "p",
-        text: "Pay agency rates when you genuinely need agency breadth — brand strategy, multi-channel campaigns, real team depth. Below that, you're buying overhead. [Remote developer vs local agency](/blogs/remote-developer-vs-local-agency) covers the trade-off in more detail.",
+        text: "Pay agency rates when you need agency breadth: brand strategy, multi-channel campaigns, real team depth. Below that, you're buying overhead. [Remote developer vs local agency](/blogs/remote-developer-vs-local-agency) covers the trade-off in more detail.",
       },
       { type: "h2", text: "3. Design is the biggest invisible variable" },
       {
@@ -6026,21 +6026,21 @@ updates:
       { type: "h3", text: "Template" },
       {
         type: "p",
-        text: "A bought theme, lightly customised with your colours, fonts and logo. The layout decisions were made by someone else for a generic business, and you're adapting to them. Fast, cheap, and genuinely fine for a business that needs to look credible and be found. Published NZ range for a template small-business site: **$2,000–$5,000** ([Lucid Media](https://www.lucidmedia.co.nz/guides/web-design-cost-nz/)).",
+        text: "A bought theme, lightly customised with your colours, fonts and logo. The layout decisions were made by someone else for a generic business, and you're adapting to them. Fast, cheap, and fine for a business that needs to look credible and be found. Published NZ range for a template small-business site: **$2,000–$5,000** ([Lucid Media](https://www.lucidmedia.co.nz/guides/web-design-cost-nz/)).",
       },
       { type: "h3", text: "Semi-custom" },
       {
         type: "p",
-        text: "A design system — typography, spacing, components, colour — applied to your brand and arranged for your content. Nobody starts from a blank canvas, but the pages are laid out for what you actually sell rather than for a demo. This is where most SMB work lands, and it's the band published at **$5,990–$15,000 + GST** for 8–15 pages ([Fuel Design](https://www.fueldesign.co.nz/blog/how-much-does-a-website-cost-in-new-zealand-2026-pricing-guide/)).",
+        text: "A design system (typography, spacing, components, colour) applied to your brand and arranged for your content. Nobody starts from a blank canvas, but the pages are laid out for what you actually sell rather than for a demo. This is where most SMB work lands, and it's the band published at **$5,990–$15,000 + GST** for 8–15 pages ([Fuel Design](https://www.fueldesign.co.nz/blog/how-much-does-a-website-cost-in-new-zealand-2026-pricing-guide/)).",
       },
       { type: "h3", text: "Fully custom" },
       {
         type: "p",
-        text: "A designer works on your project specifically — research, wireframes, iterations, a design language that's yours. What this buys is **decisions**: every page considered against what you're trying to make happen, rather than fitted into a layout that already existed.",
+        text: "A designer works on your project specifically: research, wireframes, iterations, a design language that's yours. What this buys is **decisions**: every page considered against what you're trying to make happen, rather than fitted into a layout that already existed.",
       },
       {
         type: "p",
-        text: "It's worth paying for when the brand is the product, when the interface is genuinely novel, or when you're competing on experience rather than price. It's not worth paying for on a five-page site for a trades business, and **paying custom prices for a template is the most common overcharge in this market.** Ask which one you're getting, in writing.",
+        text: "It's worth paying for when the brand is the product, when the interface is novel, or when you're competing on experience rather than price. It's not worth paying for on a five-page site for a trades business, and **paying custom prices for a template is the most common overcharge in this market.** Ask which one you're getting, in writing.",
       },
       { type: "h2", text: "4. The cheap quote excludes what you'll need anyway" },
       {
@@ -6050,19 +6050,19 @@ updates:
       {
         type: "list",
         items: [
-          "**Content writing** — the single most common one. \"Client to supply copy\" is a real dependency, and projects stall on it more than on anything else.",
-          "**Image licensing** — stock photography that's actually licensed for commercial use.",
+          "**Content writing**: the single most common one. \"Client to supply copy\" is a real dependency, and projects stall on it more than on anything else.",
+          "**Image licensing**: stock photography that's actually licensed for commercial use.",
           "**A CMS**, so you can edit the site without paying someone.",
           "**Migration** of an existing site's content, and the redirect map that preserves your search rankings.",
           "**Hosting and SSL setup**, and who pays for them afterwards.",
-          "**Post-launch fixes** — whether there's a warranty period on their own work.",
-          "**Training and handover** — a recorded walkthrough beats a PDF nobody opens.",
-          "**Testing** — which browsers, which devices, stated explicitly.",
+          "**Post-launch fixes**: whether there's a warranty period on their own work.",
+          "**Training and handover**: a recorded walkthrough beats a PDF nobody opens.",
+          "**Testing**: which browsers, which devices, stated explicitly.",
         ],
       },
       {
         type: "p",
-        text: "Add the exclusions back and the cheap quote often lands mid-range. Sometimes above it — which is why the itemised comparison matters more than the totals.",
+        text: "Add the exclusions back and the cheap quote often lands mid-range. Sometimes above it, which is why the itemised comparison matters more than the totals.",
       },
       { type: "h2", text: "5. Sometimes the expensive quote is right" },
       {
@@ -6072,9 +6072,9 @@ updates:
       {
         type: "list",
         items: [
-          "**Integrations with systems that break.** Your quote depends on someone else's API — its rate limits, its downtime, and what happens when a sync fails halfway through. That risk has to be priced by whoever carries it.",
+          "**Integrations with systems that break.** Your quote depends on someone else's API: its rate limits, its downtime, and what happens when a sync fails halfway through. That risk has to be priced by whoever carries it.",
           "**Data migration.** Moving thousands of records from a system that stored them inconsistently is slow, unglamorous work that can't be skipped.",
-          "**Permissions and sensitive data.** Multiple user types seeing different views of the same records is engineering, not configuration — see [what a customer portal costs](/blogs/customer-portal-development-cost).",
+          "**Permissions and sensitive data.** Multiple user types seeing different views of the same records is engineering, not configuration: see [what a customer portal costs](/blogs/customer-portal-development-cost).",
           "**Accessibility and compliance requirements**, when they're contractual rather than aspirational.",
           "**Real traffic.** A site that has to stay up under load is a different engineering problem from one that doesn't.",
         ],
@@ -6102,7 +6102,7 @@ updates:
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Write one brief. Send it to everyone. Ask each quote to itemise what's included **and what's excluded** — the exclusions list is more informative than the inclusions list, and good providers write it quickly because they've been burned before.",
+        text: "Write one brief. Send it to everyone. Ask each quote to itemise what's included **and what's excluded**: the exclusions list is more informative than the inclusions list, and good providers write it quickly because they've been burned before.",
       },
       {
         type: "p",
@@ -6112,7 +6112,7 @@ updates:
       { type: "h3", text: "Is a cheap web developer a red flag?" },
       {
         type: "p",
-        text: "Not by itself — a solo developer with low overhead is genuinely cheaper than an agency for the same work, and NZ published rates bear that out at $65–$175/hr freelance against $220–$320+/hr for a large agency. The red flags are structural rather than numerical: no written scope, no ownership clause, full payment up front, or a price that only looks low because content, migration, training and post-launch support were quietly left out.",
+        text: "Not by itself: a solo developer with low overhead is cheaper than an agency for the same work, and NZ published rates bear that out at $65–$175/hr freelance against $220–$320+/hr for a large agency. The red flags are structural rather than numerical: no written scope, no ownership clause, full payment up front, or a price that only looks low because content, migration, training and post-launch support were quietly left out.",
       },
       { type: "h3", text: "How much should a small business website cost in New Zealand?" },
       {
@@ -6122,12 +6122,12 @@ updates:
       { type: "h3", text: "Why do agencies charge so much more than freelancers?" },
       {
         type: "p",
-        text: "Because you're paying for a different structure, not different code. An agency rate covers project managers, account managers, designers, QA and premises; a freelance rate covers one person's time. NZ providers put the blended agency rate at $140–$320+/hr against $65–$175/hr freelance. That's worth paying when you need brand strategy, multi-channel work or genuine team depth — and it's overhead when you don't.",
+        text: "Because you're paying for a different structure, not different code. An agency rate covers project managers, account managers, designers, QA and premises; a freelance rate covers one person's time. NZ providers put the blended agency rate at $140–$320+/hr against $65–$175/hr freelance. That's worth paying when you need brand strategy, multi-channel work or genuine team depth, and it's overhead when you don't.",
       },
       { type: "h3", text: "Can I negotiate a web development quote?" },
       {
         type: "p",
-        text: "Negotiate the scope, not the price. Asking a developer to do the same work for less money usually means they take it out somewhere you won't see until later — testing, revisions, or post-launch support. Asking what you could cut to reach your budget is a better conversation, and a good developer will have suggestions ready, often starting with phasing the project.",
+        text: "Negotiate the scope, not the price. Asking a developer to do the same work for less money usually means they take it out somewhere you won't see until later: testing, revisions, or post-launch support. Asking what you could cut to reach your budget is a better conversation, and a good developer will have suggestions ready, often starting with phasing the project.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -6136,7 +6136,7 @@ updates:
       },
       {
         type: "p",
-        text: "If you'd rather have a second opinion, send them to me with your brief and I'll tell you what's missing and what I'd question — including when one of them is a good quote. [Get in touch](/contact), or [see what I build](/services).",
+        text: "If you'd rather have a second opinion, send them to me with your brief and I'll tell you what's missing and what I'd question, including when one of them is a good quote. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -6154,7 +6154,7 @@ updates:
     content: [
       {
         type: "p",
-        text: "In New Zealand, published ranges put a **simple portal or internal tool at $15,000–$40,000**, a **mid-complexity platform at $40,000–$120,000**, and enterprise builds well above that. The number is driven far more by **roles and permissions** than by screens — the cost scales with how many distinct answers there are to \"who is allowed to see or change this record?\", not with how many pages you draw.",
+        text: "In New Zealand, published ranges put a **simple portal or internal tool at $15,000–$40,000**, a **mid-complexity platform at $40,000–$120,000**, and enterprise builds well above that. The number is driven far more by **roles and permissions** than by screens: the cost scales with how many distinct answers there are to \"who is allowed to see or change this record?\", not with how many pages you draw.",
       },
       {
         type: "p",
@@ -6162,7 +6162,7 @@ updates:
       },
       {
         type: "p",
-        text: "Want to know which band you're in? Tell me who logs in and what each type of user is allowed to see, and I'll tell you honestly — including if an off-the-shelf tool would serve you better. [Get in touch](/contact).",
+        text: "Want to know which band you're in? Tell me who logs in and what each type of user is allowed to see, and I'll tell you honestly, including if an off-the-shelf tool would serve you better. [Get in touch](/contact).",
       },
       { type: "h2", text: "What a customer portal actually is" },
       {
@@ -6171,22 +6171,22 @@ updates:
       },
       {
         type: "p",
-        text: "That definition matters because it separates a portal from a login. A login proves who someone is. A portal decides what they're allowed to do — and the second problem is much harder than the first. If you only need the door rather than the building, [what it costs to add a customer login](/blogs/customer-login-website-cost) is the cheaper conversation.",
+        text: "That definition matters because it separates a portal from a login. A login proves who someone is. A portal decides what they're allowed to do, and the second problem is much harder than the first. If you only need the door rather than the building, [what it costs to add a customer login](/blogs/customer-login-website-cost) is the cheaper conversation.",
       },
       { type: "h2", text: "What drives the cost" },
       { type: "h3", text: "1. Roles and permissions — the dominant factor" },
       {
         type: "p",
-        text: "One role is a feature. Two roles is a feature with a condition. Four roles with overlapping rules — where a manager can see a staff member's records but not another manager's, and a customer can see their own invoices but not their neighbour's — is an authorisation model, and it has to be designed before anything gets built.",
+        text: "One role is a feature. Two roles is a feature with a condition. Four roles with overlapping rules (where a manager can see a staff member's records but not another manager's, and a customer can see their own invoices but not their neighbour's) is an authorisation model, and it has to be designed before anything gets built.",
       },
       {
         type: "p",
-        text: "The rule that keeps it safe is that permissions are enforced on the server, so **the UI only ever hides what the API already refuses.** On the [hospital system I built](/projects/hospital-management-system), role-based access was designed first for exactly that reason: reception, doctors and administrators all need the same patient record, each needing it to show something different, and getting that wrong isn't a UI bug — it's a records breach. Removing the client-side check by hand gets you a refusal, not a patient record. A hidden button is a convenience, never a security boundary.",
+        text: "The rule that keeps it safe is that permissions are enforced on the server, so **the UI only ever hides what the API already refuses.** On the [hospital system I built](/projects/hospital-management-system), role-based access was designed first for exactly that reason: reception, doctors and administrators all need the same patient record, each needing it to show something different, and getting that wrong isn't a UI bug, it's a records breach. Removing the client-side check by hand gets you a refusal, not a patient record. A hidden button is a convenience, never a security boundary.",
       },
       { type: "h3", text: "2. Integrations" },
       {
         type: "p",
-        text: "A portal that shows data is cheap. A portal that shows data **from your accounting system, your CRM and your inventory** is priced by the quality of those systems' APIs — their rate limits, their downtime, and what your portal does when a sync fails halfway through. This is the line item most likely to be underestimated by whoever quotes it.",
+        text: "A portal that shows data is cheap. A portal that shows data **from your accounting system, your CRM and your inventory** is priced by the quality of those systems' APIs: their rate limits, their downtime, and what your portal does when a sync fails halfway through. This is the line item most likely to be underestimated by whoever quotes it.",
       },
       { type: "h3", text: "3. Data volume and shape" },
       {
@@ -6196,7 +6196,7 @@ updates:
       { type: "h3", text: "4. Security requirements" },
       {
         type: "p",
-        text: "If the portal holds health, financial or personal data, the requirements stop being technical preferences and start being obligations — encryption at rest, audit logging of who accessed what, and a retention policy. NZ providers price **penetration testing at $3,000–$8,000** as a separate line ([Web Maniacs](https://webmaniacs.co.nz/custom-web-application-development-pricing-nz/)), and on a portal holding sensitive records that's money well spent.",
+        text: "If the portal holds health, financial or personal data, the requirements stop being technical preferences and start being obligations: encryption at rest, audit logging of who accessed what, and a retention policy. NZ providers price **penetration testing at $3,000–$8,000** as a separate line ([Web Maniacs](https://webmaniacs.co.nz/custom-web-application-development-pricing-nz/)), and on a portal holding sensitive records that's money well spent.",
       },
       { type: "h2", text: "Published ranges" },
       { type: "h3", text: "New Zealand (NZD)" },
@@ -6243,7 +6243,7 @@ updates:
       },
       {
         type: "p",
-        text: "**Build custom when** your permission rules can't be expressed in the off-the-shelf tool, when the portal is genuinely part of your product rather than an admin convenience, or when integrating your existing systems is the whole point. **Buy off-the-shelf when** you mainly need to share documents and status with customers, which is most of the time.",
+        text: "**Build custom when** your permission rules can't be expressed in the off-the-shelf tool, when the portal is part of your product rather than an admin convenience, or when integrating your existing systems is the whole point. **Buy off-the-shelf when** you mainly need to share documents and status with customers, which is most of the time.",
       },
       { type: "h2", text: "When a shared folder and an email would do" },
       {
@@ -6261,7 +6261,7 @@ updates:
       },
       {
         type: "p",
-        text: "That table is the actual specification of your portal. It's what a developer needs to quote accurately, it's what turns incomparable quotes into comparable ones, and filling it in frequently reveals that you need three roles rather than the six you assumed — which is the cheapest scope reduction available to you.",
+        text: "That table is the actual specification of your portal. It's what a developer needs to quote accurately, it's what turns incomparable quotes into comparable ones, and filling it in frequently reveals that you need three roles rather than the six you assumed, which is the cheapest scope reduction available to you.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "How much does it cost to build a customer portal?" },
@@ -6272,22 +6272,22 @@ updates:
       { type: "h3", text: "What's the difference between a customer portal and a login?" },
       {
         type: "p",
-        text: "A login proves who someone is; a portal decides what they're allowed to do. In a portal the same underlying records look different depending on who is looking — a customer sees their own invoices, staff see all customers, a manager sees staff activity too. That authorisation model is the expensive part, and it's why portals are priced as software rather than as pages.",
+        text: "A login proves who someone is; a portal decides what they're allowed to do. In a portal the same underlying records look different depending on who is looking: a customer sees their own invoices, staff see all customers, a manager sees staff activity too. That authorisation model is the expensive part, and it's why portals are priced as software rather than as pages.",
       },
       { type: "h3", text: "Should I build a custom portal or buy one?" },
       {
         type: "p",
-        text: "Buy off-the-shelf if you mainly need to share documents and status with customers — client portals are a mature product category and a subscription beats a build you also have to maintain. Build custom when your permission rules can't be expressed in the ready-made tool, when the portal is part of your product rather than an admin convenience, or when integrating your existing systems is the actual point of the project.",
+        text: "Buy off-the-shelf if you mainly need to share documents and status with customers: client portals are a mature product category and a subscription beats a build you also have to maintain. Build custom when your permission rules can't be expressed in the ready-made tool, when the portal is part of your product rather than an admin convenience, or when integrating your existing systems is the actual point of the project.",
       },
       { type: "h3", text: "What are the ongoing costs of a customer portal?" },
       {
         type: "p",
-        text: "In NZ, published figures are $200–$2,000/month for hosting and infrastructure, $1,500–$5,000/month for a mid-complexity support retainer, and an annual maintenance allowance of 15–20% of the original build cost. Budget the maintenance explicitly — a portal holds user accounts, and one nobody maintains becomes a security liability within about a year.",
+        text: "In NZ, published figures are $200–$2,000/month for hosting and infrastructure, $1,500–$5,000/month for a mid-complexity support retainer, and an annual maintenance allowance of 15–20% of the original build cost. Budget the maintenance explicitly: a portal holds user accounts, and one nobody maintains becomes a security liability within about a year.",
       },
       { type: "h3", text: "How do I keep portal permissions secure?" },
       {
         type: "p",
-        text: "Enforce them on the server, so the interface only ever hides what the API already refuses. If someone removes a client-side check by hand they should get a refusal rather than the data. Ask any developer directly where permissions are enforced — if the answer is about hiding buttons or routes in the front end, that's not a security boundary, and on a portal holding customer data it's the difference between a UI bug and a breach.",
+        text: "Enforce them on the server, so the interface only ever hides what the API already refuses. If someone removes a client-side check by hand they should get a refusal rather than the data. Ask any developer directly where permissions are enforced, if the answer is about hiding buttons or routes in the front end, that's not a security boundary, and on a portal holding customer data it's the difference between a UI bug and a breach.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -6296,7 +6296,7 @@ updates:
       },
       {
         type: "p",
-        text: "Send it to me and I'll tell you what band you're in and where the risk sits — free, and including the cases where I'd point you at an existing product instead. [Get in touch](/contact), or [see what I build](/services).",
+        text: "Send it to me and I'll tell you what band you're in and where the risk sits: free, and including the cases where I'd point you at an existing product instead. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -6318,11 +6318,11 @@ updates:
       },
       {
         type: "p",
-        text: "Every figure below comes from a provider that publishes its own numbers, cited so you can check it. NZ figures are in NZD and Cyprus figures in EUR — they're kept in separate sections deliberately, because mixing currencies in a cost guide is how people end up budgeting 60% wrong.",
+        text: "Every figure below comes from a provider that publishes its own numbers, cited so you can check it. NZ figures are in NZD and Cyprus figures in EUR. They're kept in separate sections deliberately, because mixing currencies in a cost guide is how people end up budgeting 60% wrong.",
       },
       {
         type: "p",
-        text: "Want a number for your actual project rather than a range? Describe what you need it to do and I'll give you a realistic scope and price — free, before you commit to anything. [Get in touch](/contact).",
+        text: "Want a number for your actual project rather than a range? Describe what you need it to do and I'll give you a realistic scope and price: free, before you commit to anything. [Get in touch](/contact).",
       },
       { type: "h2", text: "New Zealand — hourly rates (NZD)" },
       {
@@ -6343,7 +6343,7 @@ updates:
       },
       {
         type: "p",
-        text: "The senior-versus-junior gap is worth reading carefully. A senior at $175/hr who finishes in twelve hours costs less than a junior at $90/hr who takes thirty and needs review — which is why **you should always ask for estimated hours alongside the rate.** A rate on its own tells you nothing about the invoice.",
+        text: "The senior-versus-junior gap is worth reading carefully. A senior at $175/hr who finishes in twelve hours costs less than a junior at $90/hr who takes thirty and needs review, which is why **you should always ask for estimated hours alongside the rate.** A rate on its own tells you nothing about the invoice.",
       },
       { type: "h2", text: "New Zealand — fixed project prices (NZD)" },
       {
@@ -6398,7 +6398,7 @@ updates:
       },
       {
         type: "p",
-        text: "Sources: [Cyprus Digital Agency](https://cyprusdigitalagency.com/website-design-cost-in-cyprus-2026/), [Bandziuk](https://www.bandziuk.com/blog/website-development-cost-in-cyprus), [Uveler](https://uveler.com/blogs/marketing-agency-cost-cyprus/). Note the gap between the low sources and Uveler's bands — that's the template-versus-custom distinction showing up as a price difference rather than a described one, which is exactly why [quotes differ so much](/blogs/why-web-development-quotes-differ).",
+        text: "Sources: [Cyprus Digital Agency](https://cyprusdigitalagency.com/website-design-cost-in-cyprus-2026/), [Bandziuk](https://www.bandziuk.com/blog/website-development-cost-in-cyprus), [Uveler](https://uveler.com/blogs/marketing-agency-cost-cyprus/). Note the gap between the low sources and Uveler's bands. That's the template-versus-custom distinction showing up as a price difference rather than a described one, which is exactly why [quotes differ so much](/blogs/why-web-development-quotes-differ).",
       },
       {
         type: "p",
@@ -6426,8 +6426,8 @@ updates:
         type: "list",
         items: [
           "**Scope, above everything else.** Page count barely matters; features, integrations and user roles do. A five-page site with a booking system costs more than a twenty-page brochure site.",
-          "**Design depth** — template, semi-custom or built from scratch. This alone can double a quote and is frequently not stated.",
-          "**Who you hire.** The same brief genuinely costs different amounts from a freelancer, a studio and an agency, because you're buying different structures.",
+          "**Design depth**: template, semi-custom or built from scratch. This alone can double a quote and is frequently not stated.",
+          "**Who you hire.** The same brief costs different amounts from a freelancer, a studio and an agency, because you're buying different structures.",
           "**Content.** If you're supplying it, the project is cheaper and slower. If they're writing it, it's more expensive and faster. Decide deliberately.",
           "**Integrations.** Anything that has to talk to another system is priced by that system's API quality, not by your requirements.",
           "**Deadlines.** Compressed timelines cost more everywhere, because they mean overtime or additional people.",
@@ -6440,13 +6440,13 @@ updates:
       },
       {
         type: "p",
-        text: "The honest trade-off is that fixed-price only works when the scope is genuinely settled first, so there's more work up front before anyone starts building — and genuinely exploratory projects are a poor fit for it. [Hourly vs fixed price](/blogs/hourly-vs-fixed-price-web-developer) covers when each is the right choice, including the cases where hourly serves you better. Current scope and package details are on [my services page](/services).",
+        text: "The honest trade-off is that fixed-price only works when the scope is settled first, so there's more work up front before anyone starts building, and exploratory projects are a poor fit for it. [Hourly vs fixed price](/blogs/hourly-vs-fixed-price-web-developer) covers when each is the right choice, including the cases where hourly serves you better. Current scope and package details are on [my services page](/services).",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "What is the hourly rate for a web developer in New Zealand?" },
       {
         type: "p",
-        text: "Published 2026 NZ rates run $65–$110/hr for a junior-to-mid freelancer, $120–$175/hr for a senior or specialist, $140–$220/hr blended at a boutique studio, and $220–$320+/hr at a large enterprise agency. Small content edits on an existing site are commonly billed at $50–$150/hr. Always ask for estimated hours alongside the rate — a senior at a higher rate can be cheaper in total.",
+        text: "Published 2026 NZ rates run $65–$110/hr for a junior-to-mid freelancer, $120–$175/hr for a senior or specialist, $140–$220/hr blended at a boutique studio, and $220–$320+/hr at a large enterprise agency. Small content edits on an existing site are commonly billed at $50–$150/hr. Always ask for estimated hours alongside the rate: a senior at a higher rate can be cheaper in total.",
       },
       { type: "h3", text: "How much does it cost to hire a web developer in Cyprus?" },
       {
@@ -6456,7 +6456,7 @@ updates:
       { type: "h3", text: "Is it cheaper to hire a freelancer than an agency?" },
       {
         type: "p",
-        text: "Yes, substantially — NZ published rates put freelancers at $65–$175/hr against $220–$320+/hr blended for a large agency, and NZ providers themselves describe the difference as overhead rather than capability. The trade-off is single-point-of-failure risk: one person gets sick, takes holidays, or has other clients. Ask about capacity and handover before deciding.",
+        text: "Yes, substantially: NZ published rates put freelancers at $65–$175/hr against $220–$320+/hr blended for a large agency, and NZ providers themselves describe the difference as overhead rather than capability. The trade-off is single-point-of-failure risk: one person gets sick, takes holidays, or has other clients. Ask about capacity and handover before deciding.",
       },
       { type: "h3", text: "What are the hidden costs of hiring a web developer?" },
       {
@@ -6478,7 +6478,7 @@ updates:
       },
       {
         type: "p",
-        text: "If you're unsure which band you're in, describe what the site or app has to do and I'll tell you — including when the answer is that you need less than you were quoted for. [Get in touch](/contact), or [see what I build](/services).",
+        text: "If you're unsure which band you're in, describe what the site or app has to do and I'll tell you, including when the answer is that you need less than you were quoted for. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -6496,7 +6496,7 @@ updates:
     content: [
       {
         type: "p",
-        text: "A web development quote should name **eleven things**: scope, deliverables, exclusions, ownership, revisions, timeline with your obligations, payment schedule, the change-request rate, post-launch support, ongoing costs, and what happens if either side walks away. A quote missing any of them isn't cheaper — it's incomplete, and the gap becomes an invoice later.",
+        text: "A web development quote should name **eleven things**: scope, deliverables, exclusions, ownership, revisions, timeline with your obligations, payment schedule, the change-request rate, post-launch support, ongoing costs, and what happens if either side walks away. A quote missing any of them isn't cheaper. It's incomplete, and the gap becomes an invoice later.",
       },
       {
         type: "p",
@@ -6504,13 +6504,13 @@ updates:
       },
       {
         type: "p",
-        text: "Want me to run this checklist over a quote you've received? Send it across — free, and I'll tell you if it's a good quote. [Get in touch](/contact).",
+        text: "Want me to run this checklist over a quote you've received? Send it across: free, and I'll tell you if it's a good quote. [Get in touch](/contact).",
       },
       { type: "h2", text: "The checklist" },
       { type: "h3", text: "1. Scope — what's being built" },
       {
         type: "p",
-        text: "Pages named individually. Features described by what they do. Integrations named by product. **If you can't tell from the quote what you're getting, neither can the developer** — and that ambiguity resolves in whichever direction is cheaper for them once work starts.",
+        text: "Pages named individually. Features described by what they do. Integrations named by product. **If you can't tell from the quote what you're getting, neither can the developer**: and that ambiguity resolves in whichever direction is cheaper for them once work starts.",
       },
       {
         type: "p",
@@ -6533,12 +6533,12 @@ updates:
       },
       {
         type: "p",
-        text: "What a missing line means: you may be renting your website without knowing it. This is the single most expensive omission on the list, and it surfaces years later — see [taking over a website from another developer](/blogs/take-over-existing-website-developer) for what it costs to unwind.",
+        text: "What a missing line means: you may be renting your website without knowing it. This is the single most expensive omission on the list, and it surfaces years later: see [taking over a website from another developer](/blogs/take-over-existing-website-developer) for what it costs to unwind.",
       },
       { type: "h3", text: "5. Revisions — how many, and what counts as one" },
       {
         type: "p",
-        text: "A number, attached to a stage. \"Two rounds at design, one at build\" is a real term. \"Unlimited revisions\" is either untrue or already priced in. Check whether a round means one batch of consolidated feedback or one individual change — the difference is enormous.",
+        text: "A number, attached to a stage. \"Two rounds at design, one at build\" is a real term. \"Unlimited revisions\" is either untrue or already priced in. Check whether a round means one batch of consolidated feedback or one individual change: the difference is enormous.",
       },
       { type: "h3", text: "6. Timeline — including what you have to do" },
       {
@@ -6576,7 +6576,7 @@ updates:
       { type: "h3", text: "11. What happens if either party walks away" },
       {
         type: "p",
-        text: "The clause nobody wants to discuss and everybody needs. What do you owe for work completed? What do you receive — does partial work transfer to you, and in what form? How much notice does either side give? This matters most when the relationship is going badly, which is exactly when nobody wants to negotiate it from scratch.",
+        text: "The clause nobody wants to discuss and everybody needs. What do you owe for work completed? What do you receive: does partial work transfer to you, and in what form? How much notice does either side give? This matters most when the relationship is going badly, which is exactly when nobody wants to negotiate it from scratch.",
       },
       { type: "h2", text: "Copy this into your reply" },
       {
@@ -6609,7 +6609,7 @@ compare quotes side by side.`,
       { type: "h2", text: "What a good quote looks like" },
       {
         type: "p",
-        text: "It constrains the developer as much as it constrains you. It names what's excluded before you ask. It states what happens when things change, because things change. And it tells you what you have to do and when — which is the part that most often decides whether a project lands on time.",
+        text: "It constrains the developer as much as it constrains you. It names what's excluded before you ask. It states what happens when things change, because things change. And it tells you what you have to do and when, which is the part that most often decides whether a project lands on time.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "What should a website quote include?" },
@@ -6620,22 +6620,22 @@ compare quotes side by side.`,
       { type: "h3", text: "What's usually left out of a web development quote?" },
       {
         type: "p",
-        text: "Exclusions, most often — which is why asking for them directly is the highest-value question you can ask. After that: content writing, image licensing, migration and redirect mapping from an old site, training and handover, third-party subscription fees, and the twelve-month total of hosting and maintenance rather than just the build price.",
+        text: "Exclusions, most often, which is why asking for them directly is the highest-value question you can ask. After that: content writing, image licensing, migration and redirect mapping from an old site, training and handover, third-party subscription fees, and the twelve-month total of hosting and maintenance rather than just the build price.",
       },
       { type: "h3", text: "Is a one-page website quote a bad sign?" },
       {
         type: "p",
-        text: "Length isn't the issue; specificity is. A one-page quote that names the pages, the exclusions, the ownership terms and the payment schedule is better than five pages of marketing copy around a single total. A quote reading \"Website — $3,500\" can't be compared with anything, and won't help either of you when you ask for something that was never priced.",
+        text: "Length isn't the issue; specificity is. A one-page quote that names the pages, the exclusions, the ownership terms and the payment schedule is better than five pages of marketing copy around a single total. A quote reading \"Website: $3,500\" can't be compared with anything, and won't help either of you when you ask for something that was never priced.",
       },
       { type: "h3", text: "Should a web developer quote include ongoing costs?" },
       {
         type: "p",
-        text: "Yes, and a quote that omits them isn't cheaper — it's incomplete. Hosting, domain renewal, SSL, maintenance and any third-party subscriptions the build depends on all continue after launch. Ask for the twelve-month total, since that's the figure you're actually committing to rather than the one-off build price.",
+        text: "Yes, and a quote that omits them isn't cheaper. It's incomplete. Hosting, domain renewal, SSL, maintenance and any third-party subscriptions the build depends on all continue after launch. Ask for the twelve-month total, since that's the figure you're actually committing to rather than the one-off build price.",
       },
       { type: "h3", text: "What if the developer won't put the scope in writing?" },
       {
         type: "p",
-        text: "Treat that as your answer. \"We'll figure it out as we go\" reliably means you'll pay for it as you go, and without a written scope you have no basis for saying that something should have been included. Even a single page covering scope, price, timeline, ownership and payment protects both sides — and a developer who resists writing one is telling you how disputes will go.",
+        text: "Treat that as your answer. \"We'll figure it out as we go\" reliably means you'll pay for it as you go, and without a written scope you have no basis for saying that something should have been included. Even a single page covering scope, price, timeline, ownership and payment protects both sides, and a developer who resists writing one is telling you how disputes will go.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -6662,7 +6662,7 @@ compare quotes side by side.`,
     content: [
       {
         type: "p",
-        text: "**Fixed price** when the scope can be written down before work starts — it protects your budget and moves the estimating risk to the developer. **Hourly** when the work is genuinely exploratory, ongoing, or likely to change direction — it protects your flexibility and stops you paying a padding premium for uncertainty. **Retainer** when the work never really ends. Neither of the first two is more honest than the other; they allocate the same risk to different people.",
+        text: "**Fixed price** when the scope can be written down before work starts. It protects your budget and moves the estimating risk to the developer. **Hourly** when the work is exploratory, ongoing, or likely to change direction. It protects your flexibility and stops you paying a padding premium for uncertainty. **Retainer** when the work never really ends. Neither of the first two is more honest than the other; they allocate the same risk to different people.",
       },
       {
         type: "p",
@@ -6670,7 +6670,7 @@ compare quotes side by side.`,
       },
       {
         type: "p",
-        text: "Not sure which fits your project? Describe what you're trying to build and I'll tell you which model I'd use and why — including when I'd say hourly, which isn't how I usually work. [Get in touch](/contact).",
+        text: "Not sure which fits your project? Describe what you're trying to build and I'll tell you which model I'd use and why, including when I'd say hourly, which isn't how I usually work. [Get in touch](/contact).",
       },
       { type: "h2", text: "Fixed price" },
       { type: "h3", text: "What it protects" },
@@ -6691,24 +6691,24 @@ compare quotes side by side.`,
         type: "list",
         items: [
           "**A risk premium.** The developer is carrying the overrun risk, so the price includes a buffer for it. On a well-understood project that buffer is small. On a vague one it's large, because it has to be.",
-          "**Change friction.** Once the scope is fixed, every new idea is a variation with a price attached. That's the mechanism working as designed, but it can feel adversarial mid-project — especially when the new idea is obviously good.",
+          "**Change friction.** Once the scope is fixed, every new idea is a variation with a price attached. That's the mechanism working as designed, but it can feel adversarial mid-project, especially when the new idea is obviously good.",
         ],
       },
       { type: "h3", text: "When it goes wrong" },
       {
         type: "p",
-        text: "When the scope wasn't actually settled. A fixed price on an unclear brief is the worst of both worlds: you pay the uncertainty premium *and* you still end up in change-request conversations. **Fixed price only works with a written scope** — which is why [what should be in a web development quote](/blogs/what-should-be-in-web-development-quote) matters more here than anywhere else.",
+        text: "When the scope wasn't actually settled. A fixed price on an unclear brief is the worst of both worlds: you pay the uncertainty premium *and* you still end up in change-request conversations. **Fixed price only works with a written scope**: which is why [what should be in a web development quote](/blogs/what-should-be-in-web-development-quote) matters more here than anywhere else.",
       },
       { type: "h2", text: "Hourly" },
       { type: "h3", text: "What it protects" },
       {
         type: "p",
-        text: "Your flexibility, and your money on well-run projects. You can change direction without renegotiating, you only pay for work actually done, and you're not funding someone else's risk buffer. On genuinely exploratory work — where the right answer emerges as you go — it's the more honest model.",
+        text: "Your flexibility, and your money on well-run projects. You can change direction without renegotiating, you only pay for work actually done, and you're not funding someone else's risk buffer. On exploratory work, where the right answer emerges as you go, it's the more honest model.",
       },
       { type: "h3", text: "What it costs you" },
       {
         type: "p",
-        text: "Certainty. You don't know the final number, and neither does anyone else. That's fine with a developer you trust and uncomfortable with one you don't — and it's why hourly tends to suit second projects rather than first ones.",
+        text: "Certainty. You don't know the final number, and neither does anyone else. That's fine with a developer you trust and uncomfortable with one you don't, and it's why hourly tends to suit second projects rather than first ones.",
       },
       {
         type: "p",
@@ -6722,7 +6722,7 @@ compare quotes side by side.`,
       { type: "h2", text: "Retainer" },
       {
         type: "p",
-        text: "For work that doesn't have an end — maintenance, ongoing improvements, someone on call when something breaks. You buy a block of hours or an agreed scope of coverage each month.",
+        text: "For work that doesn't have an end: maintenance, ongoing improvements, someone on call when something breaks. You buy a block of hours or an agreed scope of coverage each month.",
       },
       {
         type: "p",
@@ -6748,11 +6748,11 @@ compare quotes side by side.`,
       { type: "h2", text: "What I use, and the downside" },
       {
         type: "p",
-        text: "I work **fixed-scope, fixed-price**. The reasoning is that most of my clients are small businesses making a considered purchase, and for them budget certainty is worth more than flexibility — they'd rather know the number than optimise it.",
+        text: "I work **fixed-scope, fixed-price**. The reasoning is that most of my clients are small businesses making a considered purchase, and for them budget certainty is worth more than flexibility. They'd rather know the number than optimise it.",
       },
       {
         type: "p",
-        text: "The honest downside: it means more work before we start. I can't give a fixed price without understanding the project properly, so there's a scoping conversation you have to invest in before you get a number. And it makes me a poor fit for genuinely exploratory work, where the requirements are meant to emerge — in that situation an hourly developer will serve you better, and I'd tell you so rather than pad a number to cover the unknown.",
+        text: "The honest downside: it means more work before we start. I can't give a fixed price without understanding the project properly, so there's a scoping conversation you have to invest in before you get a number. And it makes me a poor fit for exploratory work, where the requirements are meant to emerge, in that situation an hourly developer will serve you better, and I'd tell you so rather than pad a number to cover the unknown.",
       },
       {
         type: "p",
@@ -6762,12 +6762,12 @@ compare quotes side by side.`,
       { type: "h3", text: "Should I pay a web developer hourly or a fixed price?" },
       {
         type: "p",
-        text: "Fixed price when the scope can be written down before work starts, which covers most marketing sites and defined builds — it gives you budget certainty and puts overrun risk on the developer. Hourly when the work is exploratory, ongoing, or lands in an existing codebase nobody has read yet, because a fixed price on an unknown gets padded and you pay for the padding whether or not the risk materialises.",
+        text: "Fixed price when the scope can be written down before work starts, which covers most marketing sites and defined builds. It gives you budget certainty and puts overrun risk on the developer. Hourly when the work is exploratory, ongoing, or lands in an existing codebase nobody has read yet, because a fixed price on an unknown gets padded and you pay for the padding whether or not the risk materialises.",
       },
       { type: "h3", text: "Is fixed-price web development more expensive?" },
       {
         type: "p",
-        text: "On a well-defined project, only slightly — the risk premium is small when the risk is small. On a vague brief it's substantially more expensive, because the developer has to price the uncertainty. That's an argument for settling the scope before asking for a fixed price, not an argument against fixed price.",
+        text: "On a well-defined project, only slightly: the risk premium is small when the risk is small. On a vague brief it's substantially more expensive, because the developer has to price the uncertainty. That's an argument for settling the scope before asking for a fixed price, not an argument against fixed price.",
       },
       { type: "h3", text: "What are the risks of hourly web development billing?" },
       {
@@ -6782,7 +6782,7 @@ compare quotes side by side.`,
       { type: "h3", text: "What is a web development retainer?" },
       {
         type: "p",
-        text: "A monthly agreement covering ongoing work — maintenance, updates, small changes and availability when something breaks. NZ published ranges are $50–$200/month for a website and $1,500–$5,000/month for a mid-complexity application; Cyprus runs €100–€500/month. Check what counts as covered, since monitoring-only and work-included retainers are very different products at similar prices.",
+        text: "A monthly agreement covering ongoing work: maintenance, updates, small changes and availability when something breaks. NZ published ranges are $50–$200/month for a website and $1,500–$5,000/month for a mid-complexity application; Cyprus runs €100–€500/month. Check what counts as covered, since monitoring-only and work-included retainers are very different products at similar prices.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -6817,7 +6817,7 @@ compare quotes side by side.`,
       },
       {
         type: "p",
-        text: "Considering a remote developer and want the honest version? Ask me the awkward questions directly — timezone, payment, what happens if you're unhappy. [Get in touch](/contact).",
+        text: "Considering a remote developer and want the honest version? Ask me the awkward questions directly: timezone, payment, what happens if you're unhappy. [Get in touch](/contact).",
       },
       { type: "h2", text: "The timezone question, answered honestly" },
       {
@@ -6831,11 +6831,11 @@ compare quotes side by side.`,
       },
       {
         type: "p",
-        text: "What actually works: NZ late afternoon. 4pm–6pm in Auckland is 9am–11am in Pakistan — a comfortable, reliable overlap on both sides, every working day, no heroics required. Scheduled calls land there. In practice you send work at the end of your day and it's done when you start the next one, which suits some businesses well and genuinely frustrates others.",
+        text: "What actually works: NZ late afternoon. 4pm–6pm in Auckland is 9am–11am in Pakistan: a comfortable, reliable overlap on both sides, every working day, no heroics required. Scheduled calls land there. In practice you send work at the end of your day and it's done when you start the next one, which suits some businesses well and frustrates others.",
       },
       {
         type: "p",
-        text: "**You will not get a same-hour reply at 10am NZ time.** What you get instead is a guaranteed daily overlap window, a response inside one business day always, and work progressing while you sleep. If your project needs someone reachable continuously during NZ business hours, hire locally — that's a real requirement and I'd rather you meet it.",
+        text: "**You will not get a same-hour reply at 10am NZ time.** What you get instead is a guaranteed daily overlap window, a response inside one business day always, and work progressing while you sleep. If your project needs someone reachable continuously during NZ business hours, hire locally. That's a real requirement and I'd rather you meet it.",
       },
       { type: "h3", text: "Cyprus — the easy case" },
       {
@@ -6846,27 +6846,27 @@ compare quotes side by side.`,
       { type: "h3", text: "1. A written scope" },
       {
         type: "p",
-        text: "This matters more remotely than locally, because you lose the corridor conversation that quietly corrects misunderstandings in a co-located project. Everything that isn't written down is being remembered differently by two people in two countries. [What should be in a web development quote](/blogs/what-should-be-in-web-development-quote) is the checklist.",
+        text: "This matters more remotely than locally, because you lose the corridor conversation that corrects misunderstandings in a co-located project. Everything that isn't written down is being remembered differently by two people in two countries. [What should be in a web development quote](/blogs/what-should-be-in-web-development-quote) is the checklist.",
       },
       { type: "h3", text: "2. Ownership and IP, explicitly" },
       {
         type: "p",
-        text: "Code, domain registered in your name, hosting account, design files — transferring on final payment. This is standard practice everywhere, and it's more important across borders because enforcing anything internationally is slow and expensive. **The protection is having it in writing up front, not having recourse afterwards.**",
+        text: "Code, domain registered in your name, hosting account, design files: transferring on final payment. This is standard practice everywhere, and it's more important across borders because enforcing anything internationally is slow and expensive. **The protection is having it in writing up front, not having recourse afterwards.**",
       },
       { type: "h3", text: "3. Payment method and currency" },
       {
         type: "p",
-        text: "Agree who bears the transfer fees and which currency the invoice is denominated in, before the first invoice rather than after. Exchange rates move; if the quote is in NZD and payment is in another currency, say explicitly which side carries that movement. It's a small clause that prevents a genuinely annoying conversation.",
+        text: "Agree who bears the transfer fees and which currency the invoice is denominated in, before the first invoice rather than after. Exchange rates move; if the quote is in NZD and payment is in another currency, say explicitly which side carries that movement. It's a small clause that prevents an annoying conversation.",
       },
       { type: "h3", text: "4. Communication cadence" },
       {
         type: "p",
-        text: "Name the channel, the overlap window and the expected response time. A weekly written update covering what was done, what's next and what's blocked is worth more than daily availability — it creates a record, and it surfaces problems while they're still small.",
+        text: "Name the channel, the overlap window and the expected response time. A weekly written update covering what was done, what's next and what's blocked is worth more than daily availability. It creates a record, and it surfaces problems while they're still small.",
       },
       { type: "h2", text: "How to evaluate a remote developer" },
       {
         type: "p",
-        text: "Mostly the same checks as any developer — [twelve questions to ask](/blogs/how-to-choose-a-website-developer) covers the general case — plus three that matter specifically at distance:",
+        text: "Mostly the same checks as any developer, [twelve questions to ask](/blogs/how-to-choose-a-website-developer) covers the general case, plus three that matter specifically at distance:",
       },
       {
         type: "list",
@@ -6890,7 +6890,7 @@ compare quotes side by side.`,
       { type: "h2", text: "What you actually gain" },
       {
         type: "p",
-        text: "Cost, obviously — NZ published rates put local freelancers at $65–$175/hr and offshore teams at $60–$120/hr apparent, with agencies well above both. But cost alone is a weak reason, because a cheap developer who needs replacing is the most expensive option available.",
+        text: "Cost, obviously: NZ published rates put local freelancers at $65–$175/hr and offshore teams at $60–$120/hr apparent, with agencies well above both. But cost alone is a weak reason, because a cheap developer who needs replacing is the most expensive option available.",
       },
       {
         type: "p",
@@ -6899,23 +6899,23 @@ compare quotes side by side.`,
       { type: "h2", text: "When to hire locally instead" },
       {
         type: "p",
-        text: "Genuinely, hire locally if you need someone physically present, if your organisation requires suppliers in-country, if the project needs continuous same-hours availability, or if you know you communicate much better in person than in writing. That last one is not a weakness — it's a real constraint, and remote work punishes it.",
+        text: "Genuinely, hire locally if you need someone physically present, if your organisation requires suppliers in-country, if the project needs continuous same-hours availability, or if you know you communicate much better in person than in writing. That last one is not a weakness. It's a real constraint, and remote work punishes it.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Does hiring an overseas web developer actually work?" },
       {
         type: "p",
-        text: "Yes, when four things are set up first: a written scope, an ownership clause covering code, domain and hosting, an agreed payment currency and method, and a named communication cadence with a defined overlap window. Distance doesn't cause project failures on its own — it removes the informal corrections that hide the underlying problems in a co-located project.",
+        text: "Yes, when four things are set up first: a written scope, an ownership clause covering code, domain and hosting, an agreed payment currency and method, and a named communication cadence with a defined overlap window. Distance doesn't cause project failures on its own. It removes the informal corrections that hide the underlying problems in a co-located project.",
       },
       { type: "h3", text: "How do you handle the New Zealand timezone difference?" },
       {
         type: "p",
-        text: "Pakistan is 7–8 hours behind New Zealand, so NZ mornings are unavailable — that's a real limitation and worth stating plainly. The reliable overlap is NZ late afternoon: 4pm–6pm in Auckland is 9am–11am in Pakistan, every working day. In practice you send work at the end of your day and it's progressed by the start of your next one. If you need someone reachable throughout NZ business hours, hire locally.",
+        text: "Pakistan is 7–8 hours behind New Zealand, so NZ mornings are unavailable. That's a real limitation and worth stating plainly. The reliable overlap is NZ late afternoon: 4pm–6pm in Auckland is 9am–11am in Pakistan, every working day. In practice you send work at the end of your day and it's progressed by the start of your next one. If you need someone reachable throughout NZ business hours, hire locally.",
       },
       { type: "h3", text: "Who owns the code when I hire an overseas developer?" },
       {
         type: "p",
-        text: "You should, and it must be written down before work starts — code, domain registered in your name, hosting account and design files, transferring on final payment. This matters more across borders than locally, because international enforcement is slow and expensive. The real protection is the written agreement and repository access from day one, not the ability to sue later.",
+        text: "You should, and it must be written down before work starts: code, domain registered in your name, hosting account and design files, transferring on final payment. This matters more across borders than locally, because international enforcement is slow and expensive. The real protection is the written agreement and repository access from day one, not the ability to sue later.",
       },
       { type: "h3", text: "How do I pay an international web developer?" },
       {
@@ -6925,7 +6925,7 @@ compare quotes side by side.`,
       { type: "h3", text: "What are the risks of hiring a remote developer?" },
       {
         type: "p",
-        text: "Scope drift, mid-project silence, and work that can't be handed over. All three have the same prevention: a written scope, an agreed weekly update mapped to it, and repository access from day one rather than at handover. Treat a missed update as a signal rather than an oversight — it's the earliest warning you'll get.",
+        text: "Scope drift, mid-project silence, and work that can't be handed over. All three have the same prevention: a written scope, an agreed weekly update mapped to it, and repository access from day one rather than at handover. Treat a missed update as a signal rather than an oversight. It's the earliest warning you'll get.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -6934,7 +6934,7 @@ compare quotes side by side.`,
       },
       {
         type: "p",
-        text: "Ask me those directly if you like — including whether I'm the wrong choice for your project, which is sometimes the answer. [Get in touch](/contact), or [read more about how I work](/about).",
+        text: "Ask me those directly if you like, including whether I'm the wrong choice for your project, which is sometimes the answer. [Get in touch](/contact), or [read more about how I work](/about).",
       },
     ],
   },
@@ -6956,7 +6956,7 @@ compare quotes side by side.`,
       },
       {
         type: "p",
-        text: "**One thing up front: I'm a developer, not a lawyer.** What follows describes what these clauses do and why they matter in practice, based on how web projects actually go wrong. It isn't legal advice, and it isn't a substitute for it. For anything significant — a large budget, sensitive data, or a client who worries you — pay a lawyer to look at the contract. That's a small cost against the thing it protects.",
+        text: "**One thing up front: I'm a developer, not a lawyer.** What follows describes what these clauses do and why they matter in practice, based on how web projects actually go wrong. It isn't legal advice, and it isn't a substitute for it. For anything significant (a large budget, sensitive data, or a client who worries you) pay a lawyer to look at the contract. That's a small cost against the thing it protects.",
       },
       {
         type: "p",
@@ -6971,7 +6971,7 @@ compare quotes side by side.`,
       { type: "h3", text: "2. Scope and deliverables" },
       {
         type: "p",
-        text: "What's being built, described specifically enough that a third party could tell whether it was delivered. This is the clause everything else hangs off — a warranty on undefined work means nothing, and neither does a termination clause that can't establish what was completed.",
+        text: "What's being built, described specifically enough that a third party could tell whether it was delivered. This is the clause everything else hangs off: a warranty on undefined work means nothing, and neither does a termination clause that can't establish what was completed.",
       },
       { type: "h3", text: "3. Exclusions" },
       {
@@ -6995,7 +6995,7 @@ compare quotes side by side.`,
       },
       {
         type: "p",
-        text: "Worth understanding why this needs saying explicitly: in many jurisdictions, where a contract is silent, copyright in commissioned work stays with the person who created it even though the client paid for it. That surprises people, and it's the mechanism behind a lot of \"but I paid for this\" disputes. Whether it applies to you depends on where each party sits and what the contract says — which is precisely the kind of question to put to a lawyer rather than to a developer's blog.",
+        text: "Worth understanding why this needs saying explicitly: in many jurisdictions, where a contract is silent, copyright in commissioned work stays with the person who created it even though the client paid for it. That surprises people, and it's the mechanism behind a lot of \"but I paid for this\" disputes. Whether it applies to you depends on where each party sits and what the contract says, which is precisely the kind of question to put to a lawyer rather than to a developer's blog.",
       },
       {
         type: "p",
@@ -7024,17 +7024,17 @@ compare quotes side by side.`,
       { type: "h3", text: "11. Termination" },
       {
         type: "p",
-        text: "How either side ends the agreement, what notice is required, what's owed for work completed, and — critically — **what you receive on termination.** Does partial work transfer, and in what form? This is the clause you'll want when the relationship is going badly, which is exactly when it's too late to negotiate.",
+        text: "How either side ends the agreement, what notice is required, what's owed for work completed, and, critically, **what you receive on termination.** Does partial work transfer, and in what form? This is the clause you'll want when the relationship is going badly, which is exactly when it's too late to negotiate.",
       },
       { type: "h3", text: "12. Support after launch" },
       {
         type: "p",
-        text: "Whether there's an ongoing arrangement, what it covers, what it costs and how it's terminated. Often a separate agreement, and that's fine — but it should exist before you need it. NZ maintenance retainers run $50–$200/month for a site; applications considerably more.",
+        text: "Whether there's an ongoing arrangement, what it covers, what it costs and how it's terminated. Often a separate agreement, and that's fine, but it should exist before you need it. NZ maintenance retainers run $50–$200/month for a site; applications considerably more.",
       },
       { type: "h3", text: "13. Dispute handling and governing law" },
       {
         type: "p",
-        text: "Which country's law applies and how disagreements are resolved — negotiation, then mediation, before anything formal. This matters more in cross-border work, where the practical answer is usually that litigation isn't worth it for either party, which makes the earlier clauses your real protection. [Hiring a remote developer](/blogs/hire-remote-web-developer) covers the rest of that setup.",
+        text: "Which country's law applies and how disagreements are resolved: negotiation, then mediation, before anything formal. This matters more in cross-border work, where the practical answer is usually that litigation isn't worth it for either party, which makes the earlier clauses your real protection. [Hiring a remote developer](/blogs/hire-remote-web-developer) covers the rest of that setup.",
       },
       { type: "h2", text: "What a missing clause actually costs" },
       {
@@ -7071,12 +7071,12 @@ compare quotes side by side.`,
       { type: "h3", text: "Do I need a contract for a small website project?" },
       {
         type: "p",
-        text: "Yes, though it can be short. Even a single page covering scope, price, timeline, ownership and payment protects both sides and prevents the most common disputes. The size of the project changes how much detail is warranted, not whether an agreement should exist — and a developer who resists writing one is telling you something useful.",
+        text: "Yes, though it can be short. Even a single page covering scope, price, timeline, ownership and payment protects both sides and prevents the most common disputes. The size of the project changes how much detail is warranted, not whether an agreement should exist, and a developer who resists writing one is telling you something useful.",
       },
       { type: "h3", text: "Who owns the website after the contract ends?" },
       {
         type: "p",
-        text: "Whatever the contract says — which is why it must say something. A well-drafted clause transfers the code, the domain registered in your name, the hosting account and the design files to you on final payment, and names any third-party licensed components separately. Where a contract is silent, ownership can default in ways that surprise clients, and the specifics depend on jurisdiction. Worth a lawyer's eye if the project is significant.",
+        text: "Whatever the contract says, which is why it must say something. A well-drafted clause transfers the code, the domain registered in your name, the hosting account and the design files to you on final payment, and names any third-party licensed components separately. Where a contract is silent, ownership can default in ways that surprise clients, and the specifics depend on jurisdiction. Worth a lawyer's eye if the project is significant.",
       },
       { type: "h3", text: "What is a reasonable warranty period for a website?" },
       {
@@ -7086,16 +7086,16 @@ compare quotes side by side.`,
       { type: "h3", text: "Can I use a web development contract template?" },
       {
         type: "p",
-        text: "You can, but read every clause and make sure it matches your project and your jurisdiction — a template you haven't understood offers little real protection and can create false confidence. For a small straightforward site that's often an acceptable risk. For significant budgets, personal or financial data, or cross-border work, pay for a lawyer to review it.",
+        text: "You can, but read every clause and make sure it matches your project and your jurisdiction: a template you haven't understood offers little real protection and can create false confidence. For a small straightforward site that's often an acceptable risk. For significant budgets, personal or financial data, or cross-border work, pay for a lawyer to review it.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Take the contract you've been sent and check it against the thirteen clauses above. Anything missing is a question to ask before signing, and asking it costs nothing — a good developer will answer it in a sentence and probably add the clause.",
+        text: "Take the contract you've been sent and check it against the thirteen clauses above. Anything missing is a question to ask before signing, and asking it costs nothing: a good developer will answer it in a sentence and probably add the clause.",
       },
       {
         type: "p",
-        text: "If you'd like a second read on scope and ownership specifically — the two most expensive to get wrong — send it over. [Get in touch](/contact), or [see what I build](/services).",
+        text: "If you'd like a second read on scope and ownership specifically, the two most expensive to get wrong, send it over. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -7119,16 +7119,16 @@ compare quotes side by side.`,
       },
       {
         type: "p",
-        text: "Note what isn't on that list: the size of the number. A high price is not automatically overcharging, and a low price is not automatically a bargain. Overcharging is a mismatch between what you pay and what you get — not a threshold.",
+        text: "Note what isn't on that list: the size of the number. A high price is not automatically overcharging, and a low price is not automatically a bargain. Overcharging is a mismatch between what you pay and what you get, not a threshold.",
       },
       {
         type: "p",
-        text: "Got a quote that feels high? Send it to me with what you asked for and I'll tell you what's fairly priced and what I'd question — free, before you sign anything. If it's a good quote, I'll say so. [Get in touch](/contact).",
+        text: "Got a quote that feels high? Send it to me with what you asked for and I'll tell you what's fairly priced and what I'd question: free, before you sign anything. If it's a good quote, I'll say so. [Get in touch](/contact).",
       },
       { type: "h2", text: "What overcharging actually means" },
       {
         type: "p",
-        text: "The most common overcharge in this market isn't an inflated number. It's **paying custom prices for template work** — a bought theme with your logo and colours dropped in, billed as though it were designed for you.",
+        text: "The most common overcharge in this market isn't an inflated number. It's **paying custom prices for template work**: a bought theme with your logo and colours dropped in, billed as though it were designed for you.",
       },
       {
         type: "p",
@@ -7138,12 +7138,12 @@ compare quotes side by side.`,
       {
         type: "list",
         items: [
-          "**No written scope.** A single-line total — \"Website — $6,500\" — can't be checked against anything. Ask for pages named and features described. Refusal to provide it is the answer.",
+          "**No written scope.** A single-line total, \"Website, $6,500\": can't be checked against anything. Ask for pages named and features described. Refusal to provide it is the answer.",
           "**Standard things billed as extras.** Mobile-responsive design, an SSL certificate and basic SEO structure are the 2026 baseline. A line item with a price beside any of them is selling you the floor as an upgrade.",
           "**Template work at custom prices.** Ask directly: is this a purchased theme, a design system applied to my brand, or designed from scratch? All three are legitimate. Only one of them costs custom money.",
           "**No ownership clause.** If the quote doesn't say you own the code, the domain and the hosting on final payment, you may be renting. That's a hidden cost that lands years later, not a discount.",
           "**Won't itemise on request.** Good providers break a quote down quickly, because they built it from parts. Vagueness here usually means the number came first and the justification second.",
-          "**Vague ongoing costs.** \"Hosting and maintenance from $X\" with no ceiling. Published NZ figures are $39–$99/month hosting and $50–$200/month maintenance — a quote well above that should explain what's different.",
+          "**Vague ongoing costs.** \"Hosting and maintenance from $X\" with no ceiling. Published NZ figures are $39–$99/month hosting and $50–$200/month maintenance: a quote well above that should explain what's different.",
         ],
       },
       { type: "h2", text: "Six signs the price is fair" },
@@ -7156,7 +7156,7 @@ compare quotes side by side.`,
         items: [
           "**The scope names pages and features specifically**, so you can see what you're buying line by line.",
           "**Exclusions are written down** without you having to ask. Providers who state what's *not* included have been burned before and are protecting you both.",
-          "**Ownership transfers on final payment** — code, domain in your name, hosting, design files.",
+          "**Ownership transfers on final payment**: code, domain in your name, hosting, design files.",
           "**The timeline names your obligations too**, not just theirs. That's a sign of someone who has run projects rather than sold them.",
           "**There's a stated rate for changes.** A quote with a change mechanism is a quote that expects reality.",
           "**They asked questions before quoting.** A number produced without any questions about your business is a template price, and you'll discover what it doesn't cover later.",
@@ -7195,7 +7195,7 @@ compare quotes side by side.`,
       { type: "h2", text: "How to ask for an itemised breakdown without insulting anyone" },
       {
         type: "p",
-        text: "Most people avoid this because it feels like an accusation. It isn't — it's a normal commercial request, and how someone responds tells you more than the breakdown itself. Send this:",
+        text: "Most people avoid this because it feels like an accusation. It isn't. It's a normal commercial request, and how someone responds tells you more than the breakdown itself. Send this:",
       },
       {
         type: "code",
@@ -7227,17 +7227,17 @@ in writing so I can line the quotes up side by side.`,
       {
         type: "list",
         items: [
-          "**Your project touches another system.** Integrations are priced by the other system's API quality and what happens when a sync fails — risk that has to sit with whoever carries it.",
-          "**You need real permissions.** Multiple user types seeing different views of the same records is engineering, not configuration — see [what a customer portal costs](/blogs/customer-portal-development-cost).",
+          "**Your project touches another system.** Integrations are priced by the other system's API quality and what happens when a sync fails: risk that has to sit with whoever carries it.",
+          "**You need real permissions.** Multiple user types seeing different views of the same records is engineering, not configuration: see [what a customer portal costs](/blogs/customer-portal-development-cost).",
           "**Data has to be migrated.** Moving thousands of inconsistently-stored records is slow work that can't be skipped.",
           "**Compliance or accessibility is contractual** rather than aspirational.",
-          "**The cheap quote excluded things you'll need anyway** — content, migration, redirects, training. Add them back and it often lands above the quote you were suspicious of.",
+          "**The cheap quote excluded things you'll need anyway**: content, migration, redirects, training. Add them back and it often lands above the quote you were suspicious of.",
         ],
       },
       { type: "h2", text: "When you don't need to hire anyone" },
       {
         type: "p",
-        text: "Worth saying, since this post is about spending money. If you need under about five pages, you're not selling online, there are no logins or bookings, and you're happy editing text yourself, then a well-configured site builder at $20–$50/month will genuinely serve you — and any quote for a custom build is the wrong purchase, not an overpriced one.",
+        text: "Worth saying, since this post is about spending money. If you need under about five pages, you're not selling online, there are no logins or bookings, and you're happy editing text yourself, then a well-configured site builder at $20–$50/month will serve you, and any quote for a custom build is the wrong purchase, not an overpriced one.",
       },
       {
         type: "p",
@@ -7246,7 +7246,7 @@ in writing so I can line the quotes up side by side.`,
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Don't judge the number. Judge the gap between the number and the written scope. Send the itemisation request above to everyone who has quoted you, then compare the replies rather than the totals — [how to compare web developer quotes](/blogs/how-to-compare-web-developer-quotes) is the checklist for doing that properly.",
+        text: "Don't judge the number. Judge the gap between the number and the written scope. Send the itemisation request above to everyone who has quoted you, then compare the replies rather than the totals: [how to compare web developer quotes](/blogs/how-to-compare-web-developer-quotes) is the checklist for doing that properly.",
       },
       {
         type: "p",
@@ -7261,22 +7261,22 @@ in writing so I can line the quotes up side by side.`,
       { type: "h3", text: "Should responsive design be a separate charge on a website quote?" },
       {
         type: "p",
-        text: "No. In 2026 most visitors arrive on a phone, so mobile-responsive design is the baseline rather than an upgrade — and the same goes for an SSL certificate, clean URLs, real page titles and meta descriptions, and a sitemap. Seeing any of those as a priced line item usually means the baseline is being sold to you as an enhancement.",
+        text: "No. In 2026 most visitors arrive on a phone, so mobile-responsive design is the baseline rather than an upgrade, and the same goes for an SSL certificate, clean URLs, real page titles and meta descriptions, and a sitemap. Seeing any of those as a priced line item usually means the baseline is being sold to you as an enhancement.",
       },
       { type: "h3", text: "What should I do if I think a web developer's quote is too high?" },
       {
         type: "p",
-        text: "Ask for an itemised breakdown in writing — how the total splits across design, build, content and testing, whether the design is a theme or custom, what's excluded, what you own on final payment, and the change rate. It's a normal commercial request, not an accusation. How quickly and specifically someone answers tells you more about the project than the breakdown does.",
+        text: "Ask for an itemised breakdown in writing: how the total splits across design, build, content and testing, whether the design is a theme or custom, what's excluded, what you own on final payment, and the change rate. It's a normal commercial request, not an accusation. How quickly and specifically someone answers tells you more about the project than the breakdown does.",
       },
       { type: "h3", text: "Is a higher web development quote always worse value?" },
       {
         type: "p",
-        text: "No, and assuming so is how people end up with the most expensive project. The cheap quote is often cheap because content, migration, redirect mapping, training and post-launch support were left out — add them back and it frequently exceeds the quote you were worried about. Higher prices are genuinely warranted for integrations, permission models, data migration and compliance work.",
+        text: "No, and assuming so is how people end up with the most expensive project. The cheap quote is often cheap because content, migration, redirect mapping, training and post-launch support were left out: add them back and it frequently exceeds the quote you were worried about. Higher prices are warranted for integrations, permission models, data migration and compliance work.",
       },
       { type: "h3", text: "Why is an agency quote so much higher than a freelancer's?" },
       {
         type: "p",
-        text: "Because you're buying a different structure, not different code. Published NZ rates run $65–$175/hr for freelancers against $220–$320+/hr blended at a large agency, and NZ providers themselves describe the gap as overhead — project managers, account managers, QA and premises — rather than capability. That's worth paying when you need brand strategy or genuine team depth, and it's pure cost when you don't.",
+        text: "Because you're buying a different structure, not different code. Published NZ rates run $65–$175/hr for freelancers against $220–$320+/hr blended at a large agency, and NZ providers themselves describe the gap as overhead (project managers, account managers, QA and premises) rather than capability. That's worth paying when you need brand strategy or genuine team depth, and it's pure cost when you don't.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -7285,7 +7285,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "If you'd like a second opinion on what comes back, send it over — free, with no expectation you hire me, and I'll tell you plainly if one of them is a good quote or if you'd be better served by someone else entirely. [Get in touch](/contact), or [see what I build](/services).",
+        text: "If you'd like a second opinion on what comes back, send it over: free, with no expectation you hire me, and I'll tell you plainly if one of them is a good quote or if you'd be better served by someone else entirely. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -7303,15 +7303,15 @@ in writing so I can line the quotes up side by side.`,
     content: [
       {
         type: "p",
-        text: "**A freelancer** gives you lower cost, direct access to the person actually building it, and faster decisions — with everything depending on one person's availability. **An agency** gives you process, specialists in parallel, and cover when someone leaves — paid for through overhead in the price. Neither is better. They're different products for different risk profiles, and the right answer depends on which risk you'd rather carry.",
+        text: "**A freelancer** gives you lower cost, direct access to the person actually building it, and faster decisions, with everything depending on one person's availability. **An agency** gives you process, specialists in parallel, and cover when someone leaves: paid for through overhead in the price. Neither is better. They're different products for different risk profiles, and the right answer depends on which risk you'd rather carry.",
       },
       {
         type: "p",
-        text: "One distinction first, because the site has a post on a similar-sounding question: this post is about **solo versus team**. [Remote developer or local agency](/blogs/remote-developer-vs-local-agency) is about **where they are**, which is a different axis entirely — you can hire a local freelancer or a remote agency. If you're at the earlier stage of not knowing what to ask anyone, start with [how to hire a web developer when you don't know how to code](/blogs/how-to-hire-a-web-developer).",
+        text: "One distinction first, because the site has a post on a similar-sounding question: this post is about **solo versus team**. [Remote developer or local agency](/blogs/remote-developer-vs-local-agency) is about **where they are**, which is a different axis entirely. You can hire a local freelancer or a remote agency. If you're at the earlier stage of not knowing what to ask anyone, start with [how to hire a web developer when you don't know how to code](/blogs/how-to-hire-a-web-developer).",
       },
       {
         type: "p",
-        text: "Not sure which fits your project? Tell me what you're building and how much internal time you have for it, and I'll tell you which way I'd go — free, before you spend anything. If it's an agency job, I'll say so. [Get in touch](/contact).",
+        text: "Not sure which fits your project? Tell me what you're building and how much internal time you have for it, and I'll tell you which way I'd go: free, before you spend anything. If it's an agency job, I'll say so. [Get in touch](/contact).",
       },
       { type: "h2", text: "What you're actually buying in each case" },
       {
@@ -7324,7 +7324,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "Deciding well means being honest about which of those you actually need. A business with a marketing manager who can run a project doesn't need a project manager. A business where the owner is the marketing department often genuinely does.",
+        text: "Deciding well means being honest about which of those you actually need. A business with a marketing manager who can run a project doesn't need a project manager. A business where the owner is the marketing department often does.",
       },
       { type: "h2", text: "Cost: why the same brief legitimately differs" },
       {
@@ -7333,7 +7333,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "One Auckland studio publishing its own comparison puts agency quotes at [$15,000–$30,000+ for projects lower-overhead providers deliver for $4,000–$8,000](https://kingtide.nz/blog/website-design-auckland-cost) — and attributes the difference to offices and account layers rather than capability.",
+        text: "One Auckland studio publishing its own comparison puts agency quotes at [$15,000–$30,000+ for projects lower-overhead providers deliver for $4,000–$8,000](https://kingtide.nz/blog/website-design-auckland-cost), and attributes the difference to offices and account layers rather than capability.",
       },
       {
         type: "p",
@@ -7353,7 +7353,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "That fourth row decides more projects than people expect. If you know your content and approvals will slip — and most businesses' do — an agency's project manager is a genuine service you're buying, not a middleman tax.",
+        text: "That fourth row decides more projects than people expect. If you know your content and approvals will slip, and most businesses' do, an agency's project manager is a genuine service you're buying, not a middleman tax.",
       },
       { type: "h2", text: "Risk: bus factor versus staff turnover" },
       {
@@ -7370,20 +7370,20 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "The mitigation that works for both is identical and it's the one people skip: **ownership in writing, and repository access from the start.** Get that and either risk becomes recoverable — [taking over a website from another developer](/blogs/take-over-existing-website-developer) is what it costs when you didn't.",
+        text: "The mitigation that works for both is identical and it's the one people skip: **ownership in writing, and repository access from the start.** Get that and either risk becomes recoverable, [taking over a website from another developer](/blogs/take-over-existing-website-developer) is what it costs when you didn't.",
       },
       { type: "h2", text: "Scale: when a project genuinely outgrows one person" },
       {
         type: "p",
-        text: "There's a real ceiling, and pretending otherwise would be dishonest. A solo developer is the right call up to roughly the point where the work stops being sequential — where design, build, testing and content genuinely need to happen in parallel to hit a date, or where the specialisms diverge too far.",
+        text: "There's a real ceiling, and pretending otherwise would be dishonest. A solo developer is the right call up to roughly the point where the work stops being sequential, where design, build, testing and content need to happen in parallel to hit a date, or where the specialisms diverge too far.",
       },
       {
         type: "list",
         items: [
-          "**A hard external deadline** — a funding round, a trade show, a regulatory date — that only parallel work can hit.",
+          "**A hard external deadline**: a funding round, a trade show, a regulatory date, that only parallel work can hit.",
           "**Genuinely separate specialisms** needed at once: brand design, motion, copywriting, paid media and development.",
           "**24/7 uptime obligations** where someone must be reachable outside one person's working hours.",
-          "**Procurement requirements** — some organisations simply cannot contract a sole trader, and that's a constraint rather than a judgement.",
+          "**Procurement requirements**: some organisations simply cannot contract a sole trader, and that's a constraint rather than a judgement.",
           "**Multi-year programmes** where continuity across staff changes matters more than any individual's skill.",
         ],
       },
@@ -7398,7 +7398,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "**Hire a freelancer or small studio** for marketing sites, mid-complexity applications, and anything where you'd rather talk to the builder than to a manager — and where you can hold up your end on content and approvals.",
+        text: "**Hire a freelancer or small studio** for marketing sites, mid-complexity applications, and anything where you'd rather talk to the builder than to a manager, and where you can hold up your end on content and approvals.",
       },
       {
         type: "p",
@@ -7407,15 +7407,15 @@ in writing so I can line the quotes up side by side.`,
       { type: "h2", text: "When you don't need to hire anyone" },
       {
         type: "p",
-        text: "If you need under about five pages, aren't selling online, have no logins or bookings, and want to edit text yourself, a site builder at $20–$50/month will serve you properly — and neither a freelancer nor an agency is the right purchase. [WordPress vs Wix vs a custom website](/blogs/wordpress-vs-wix-vs-custom-website) works through that honestly.",
+        text: "If you need under about five pages, aren't selling online, have no logins or bookings, and want to edit text yourself, a site builder at $20–$50/month will serve you properly, and neither a freelancer nor an agency is the right purchase. [WordPress vs Wix vs a custom website](/blogs/wordpress-vs-wix-vs-custom-website) works through that honestly.",
       },
       { type: "h2", text: "What to check either way" },
       {
         type: "list",
         items: [
-          "**Ownership** — code, domain in your name, hosting, design files, transferring on final payment. Non-negotiable in both models.",
+          "**Ownership**: code, domain in your name, hosting, design files, transferring on final payment. Non-negotiable in both models.",
           "**A written scope with exclusions.** Agencies are usually better at this. Ask freelancers for it explicitly.",
-          "**Live URLs you can open**, not screenshots — and with an agency, ask which of those the assigned team actually built.",
+          "**Live URLs you can open**, not screenshots, and with an agency, ask which of those the assigned team actually built.",
           "**Who does the work**, named. With an agency this is the question people forget; with a freelancer it's already answered.",
           "**A change-request rate**, so scope changes have a price rather than an argument.",
         ],
@@ -7427,7 +7427,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "Then send both types the same written brief and compare on scope. Most of the price gap explains itself the moment the exclusions are on paper — which is the subject of [why web development quotes differ so much](/blogs/why-web-development-quotes-differ).",
+        text: "Then send both types the same written brief and compare on scope. Most of the price gap explains itself the moment the exclusions are on paper, which is the subject of [why web development quotes differ so much](/blogs/why-web-development-quotes-differ).",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Should I hire a freelance web developer or an agency?" },
@@ -7451,21 +7451,21 @@ in writing so I can line the quotes up side by side.`,
       { type: "h3", text: "Will I work with the same people an agency showed me?" },
       {
         type: "p",
-        text: "Not necessarily, and it's worth asking outright. The senior who attended the sales meeting is often not the person assigned to your build, and staff change during long projects. Ask who specifically will do the work, what their experience is, and what happens if they leave mid-project — a good agency answers this without defensiveness.",
+        text: "Not necessarily, and it's worth asking outright. The senior who attended the sales meeting is often not the person assigned to your build, and staff change during long projects. Ask who specifically will do the work, what their experience is, and what happens if they leave mid-project: a good agency answers this without defensiveness.",
       },
       { type: "h3", text: "When does a project become too big for one developer?" },
       {
         type: "p",
-        text: "When the work stops being sequential — when design, build, content and testing must run in parallel to hit a fixed external date, when you need genuinely separate specialisms at the same time, when uptime obligations exceed one person's working hours, or when the programme runs long enough that continuity across staff changes matters more than any individual's skill.",
+        text: "When the work stops being sequential, when design, build, content and testing must run in parallel to hit a fixed external date, when you need separate specialisms at the same time, when uptime obligations exceed one person's working hours, or when the programme runs long enough that continuity across staff changes matters more than any individual's skill.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Write down the one thing that would most damage your project if it went wrong — a missed date, a stalled month, a person disappearing. That answer picks your model more reliably than any feature comparison.",
+        text: "Write down the one thing that would most damage your project if it went wrong: a missed date, a stalled month, a person disappearing. That answer picks your model more reliably than any feature comparison.",
       },
       {
         type: "p",
-        text: "If you'd like a second opinion, describe the project and I'll tell you honestly which way I'd go — including when that's an agency rather than me. [Get in touch](/contact), [see recent work](/projects), or [see what I build](/services).",
+        text: "If you'd like a second opinion, describe the project and I'll tell you honestly which way I'd go, including when that's an agency rather than me. [Get in touch](/contact), [see recent work](/projects), or [see what I build](/services).",
       },
     ],
   },
@@ -7483,7 +7483,7 @@ in writing so I can line the quotes up side by side.`,
     content: [
       {
         type: "p",
-        text: "From kickoff, a **small business marketing site typically takes 4–6 weeks**. **E-commerce and integration-heavy builds run 8–12 weeks**, and **custom applications 3–6 months**. The most common cause of overrun isn't development — it's waiting on the client's content, feedback and approvals. A timeline that doesn't name your obligations as well as the developer's will be missed.",
+        text: "From kickoff, a **small business marketing site typically takes 4–6 weeks**. **E-commerce and integration-heavy builds run 8–12 weeks**, and **custom applications 3–6 months**. The most common cause of overrun isn't development. It's waiting on the client's content, feedback and approvals. A timeline that doesn't name your obligations as well as the developer's will be missed.",
       },
       {
         type: "p",
@@ -7491,7 +7491,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "Been quoted a timeline you're unsure about? Tell me the scope and what you already have ready, and I'll tell you whether it's realistic — free, before you commit. If the timeline is fine, I'll say so. [Get in touch](/contact).",
+        text: "Been quoted a timeline you're unsure about? Tell me the scope and what you already have ready, and I'll tell you whether it's realistic: free, before you commit. If the timeline is fine, I'll say so. [Get in touch](/contact).",
       },
       { type: "h2", text: "Typical timelines by project type" },
       {
@@ -7508,7 +7508,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "These are working ranges for a competent solo developer or small studio, and they assume you're responsive. They stretch when approvals involve a committee, and they compress only slightly when you throw money at them — most web work doesn't parallelise as neatly as people hope.",
+        text: "These are working ranges for a competent solo developer or small studio, and they assume you're responsive. They stretch when approvals involve a committee, and they compress only slightly when you throw money at them. Most web work doesn't parallelise as neatly as people hope.",
       },
       { type: "h2", text: "What actually happens in each phase" },
       {
@@ -7517,14 +7517,14 @@ in writing so I can line the quotes up side by side.`,
           "**Discovery and scope (3–7 days).** Turning what you want into something specific enough to build and price. Skipping this is how projects end up in change requests.",
           "**Design (1–2 weeks).** Layouts and a visual direction, then a review round. Longer if it's a fully custom design rather than a design system applied to your brand.",
           "**Build (2–4 weeks for a marketing site).** The part people imagine is the whole project. It's usually less than half of it.",
-          "**Content population.** Almost always the bottleneck — see below.",
+          "**Content population.** Almost always the bottleneck: see below.",
           "**Testing and fixes (3–5 days).** Browsers, devices, forms, and the things that only break with real content in them.",
           "**Launch and handover (1–3 days).** DNS, redirects from the old URLs, analytics, and a walkthrough so you can run it.",
         ],
       },
       {
         type: "p",
-        text: "Note how much of that list isn't coding. When a quote's timeline looks short, the usual explanation is that it counted only the build phase — which is why timeline belongs in the quote as a line item with your obligations attached, per [what should be in a web development quote](/blogs/what-should-be-in-web-development-quote).",
+        text: "Note how much of that list isn't coding. When a quote's timeline looks short, the usual explanation is that it counted only the build phase, which is why timeline belongs in the quote as a line item with your obligations attached, per [what should be in a web development quote](/blogs/what-should-be-in-web-development-quote).",
       },
       { type: "h2", text: "Why projects run late — and why it's usually not the developer" },
       {
@@ -7533,11 +7533,11 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "**Content is the number one cause.** Writing twelve pages of copy about your own business is genuinely hard, it's nobody's actual job, and it always takes longer than the week everyone assumed. Meanwhile the build is finished and waiting, which is why a project can be \"almost done\" for a month.",
+        text: "**Content is the number one cause.** Writing twelve pages of copy about your own business is hard, it's nobody's actual job, and it always takes longer than the week everyone assumed. Meanwhile the build is finished and waiting, which is why a project can be \"almost done\" for a month.",
       },
       {
         type: "p",
-        text: "**Feedback rounds are the second.** A review that sits for ten days doesn't cost ten days — it often costs more, because the developer has moved to another project and has to pick yours back up.",
+        text: "**Feedback rounds are the second.** A review that sits for ten days doesn't cost ten days. It often costs more, because the developer has moved to another project and has to pick yours back up.",
       },
       {
         type: "p",
@@ -7567,13 +7567,13 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "**\"Two weeks\" for a custom build.** Either it's a template being sold as custom, or discovery, testing and handover have been quietly left out of the count. Ask what happens in each week — the answer resolves it immediately.",
+        text: "**\"Two weeks\" for a custom build.** Either it's a template being sold as custom, or discovery, testing and handover have been left out of the count. Ask what happens in each week: the answer resolves it immediately.",
       },
       { type: "h2", text: "How to keep the project on schedule" },
       {
         type: "list",
         items: [
-          "**Write the content before the build starts**, not during it. If you can't, say so up front so the schedule reflects reality instead of hope — and consider paying for copywriting, which is cheaper than a two-month stall.",
+          "**Write the content before the build starts**, not during it. If you can't, say so up front so the schedule reflects reality instead of hope, and consider paying for copywriting, which is cheaper than a two-month stall.",
           "**Name one decision-maker** with authority to approve. Gather other people's opinions before the round, not during it.",
           "**Consolidate feedback into one document per round.** Ten separate emails over a week is a week, not ten minutes.",
           "**Book the review slots in advance**, in your calendar, at kickoff. The rounds you scheduled are the ones that happen on time.",
@@ -7582,7 +7582,7 @@ in writing so I can line the quotes up side by side.`,
       { type: "h2", text: "When you don't need to hire anyone" },
       {
         type: "p",
-        text: "If your honest answer to \"when will the content be ready?\" is \"I have no idea\", then the fastest route to a live site may not be hiring a developer at all — it may be a site builder you fill in yourself over a few evenings. A developer can't move faster than your content, and paying someone to wait is the most expensive way to be slow.",
+        text: "If your honest answer to \"when will the content be ready?\" is \"I have no idea\", then the fastest route to a live site may not be hiring a developer at all. It may be a site builder you fill in yourself over a few evenings. A developer can't move faster than your content, and paying someone to wait is the most expensive way to be slow.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
@@ -7597,7 +7597,7 @@ in writing so I can line the quotes up side by side.`,
       { type: "h3", text: "How long does it take to build a small business website?" },
       {
         type: "p",
-        text: "Typically 4–6 weeks from kickoff for a 5–8 page site, assuming the content is ready and feedback comes back within a few days. Larger 10–15 page marketing sites run 6–10 weeks, e-commerce and integration-heavy builds 8–12 weeks, and custom applications 3–6 months. Kickoff means the day the developer has what they need — often weeks after you signed.",
+        text: "Typically 4–6 weeks from kickoff for a 5–8 page site, assuming the content is ready and feedback comes back within a few days. Larger 10–15 page marketing sites run 6–10 weeks, e-commerce and integration-heavy builds 8–12 weeks, and custom applications 3–6 months. Kickoff means the day the developer has what they need, often weeks after you signed.",
       },
       { type: "h3", text: "Why do website projects take longer than quoted?" },
       {
@@ -7607,7 +7607,7 @@ in writing so I can line the quotes up side by side.`,
       { type: "h3", text: "Is two weeks realistic for a custom website?" },
       {
         type: "p",
-        text: "Rarely. Two weeks usually means either a purchased template being presented as custom work, or a count that excludes discovery, testing, launch and handover. Ask what happens in each week — a developer who has actually run projects will walk you through discovery, design, build, content, testing and launch without hesitating.",
+        text: "Rarely. Two weeks usually means either a purchased template being presented as custom work, or a count that excludes discovery, testing, launch and handover. Ask what happens in each week: a developer who has actually run projects will walk you through discovery, design, build, content, testing and launch without hesitating.",
       },
       { type: "h3", text: "What makes a website project finish on time?" },
       {
@@ -7617,7 +7617,7 @@ in writing so I can line the quotes up side by side.`,
       { type: "h3", text: "Can I speed up a website build by paying more?" },
       {
         type: "p",
-        text: "Only slightly, and less than people expect. Web projects don't parallelise cleanly — adding people to design and build creates coordination work, and none of it removes the real constraint, which is usually your content and approvals. Paying for copywriting genuinely does speed things up, because it attacks the actual bottleneck.",
+        text: "Only slightly, and less than people expect. Web projects don't parallelise cleanly: adding people to design and build creates coordination work, and none of it removes the real constraint, which is usually your content and approvals. Paying for copywriting does speed things up, because it attacks the actual bottleneck.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -7626,7 +7626,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "If you'd like a realistic timeline for your scope, describe it and I'll give you one — including the parts that depend on you. [Get in touch](/contact), or [see what I build](/services).",
+        text: "If you'd like a realistic timeline for your scope, describe it and I'll give you one, including the parts that depend on you. [Get in touch](/contact), or [see what I build](/services).",
       },
     ],
   },
@@ -7654,7 +7654,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "Not sure what you actually need to prepare? Tell me what the site has to do and I'll send back a specific list for your project — free, before anything is booked. [Get in touch](/contact).",
+        text: "Not sure what you actually need to prepare? Tell me what the site has to do and I'll send back a specific list for your project: free, before anything is booked. [Get in touch](/contact).",
       },
       { type: "h2", text: "1. Content — the words and the photos" },
       {
@@ -7663,7 +7663,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "What's needed, per page: a heading, the body text, and any calls to action. Not polished — a plain document is fine. What matters is that it exists and says what you actually want to say.",
+        text: "What's needed, per page: a heading, the body text, and any calls to action. Not polished: a plain document is fine. It just has to exist and say what you actually want to say.",
       },
       {
         type: "p",
@@ -7671,28 +7671,28 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "For photos: real ones of your work, your premises and your team beat stock every time, and on a local business site they're often the difference between credible and generic. If you don't have them, decide early whether you're commissioning a shoot or buying stock — that decision itself is frequently what stalls.",
+        text: "For photos: real ones of your work, your premises and your team beat stock every time, and on a local business site they're often the difference between credible and generic. If you don't have them, decide early whether you're commissioning a shoot or buying stock. That decision itself is frequently what stalls.",
       },
       { type: "h2", text: "2. Brand assets" },
       {
         type: "list",
         items: [
-          "**Logo files** — vector if you have them (`.svg`, `.ai`, `.eps`). A logo pulled off your old website at 200px wide will look soft on a modern screen, and nobody can fix that afterwards.",
+          "**Logo files**: vector if you have them (`.svg`, `.ai`, `.eps`). A logo pulled off your old website at 200px wide will look soft on a modern screen, and nobody can fix that afterwards.",
           "**Fonts**, and the licence for them if they're not free. Web licences are separate from desktop licences, and this catches people out.",
-          "**Colour codes** — hex values, not \"our blue\". If you have brand guidelines, that document answers most design questions before they're asked.",
-          "**Anything printed** — signage, vehicle livery, business cards — so the site matches what your customers already recognise.",
+          "**Colour codes**: hex values, not \"our blue\". If you have brand guidelines, that document answers most design questions before they're asked.",
+          "**Anything printed**: signage, vehicle livery, business cards, so the site matches what your customers already recognise.",
         ],
       },
       { type: "h2", text: "3. Access" },
       {
         type: "p",
-        text: "Gather these early, because tracking down a login nobody has used since 2019 takes days, not minutes — and it's usually discovered in launch week.",
+        text: "Gather these early, because tracking down a login nobody has used since 2019 takes days, not minutes, and it's usually discovered in launch week.",
       },
       {
         type: "list",
         items: [
-          "**Domain registrar** — the account where the domain is registered, ideally in your business name. Check with a WHOIS lookup if you're unsure.",
-          "**Hosting** — control panel or cloud account, at owner level rather than a user seat.",
+          "**Domain registrar**: the account where the domain is registered, ideally in your business name. Check with a WHOIS lookup if you're unsure.",
+          "**Hosting**: control panel or cloud account, at owner level rather than a user seat.",
           "**Existing site admin**, if there is one, with an administrator-level account.",
           "**Analytics and Search Console**, so history carries across rather than restarting at zero.",
           "**Any third-party accounts** the site touches: email marketing, booking tools, payment gateway.",
@@ -7700,7 +7700,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "Add the developer as a user on accounts you own rather than handing over your own passwords — you can remove that access later without changing everything. If you can't produce some of these because a previous developer holds them, [taking over a website from another developer](/blogs/take-over-existing-website-developer) covers recovery.",
+        text: "Add the developer as a user on accounts you own rather than handing over your own passwords. You can remove that access later without changing everything. If you can't produce some of these because a previous developer holds them, [taking over a website from another developer](/blogs/take-over-existing-website-developer) covers recovery.",
       },
       { type: "h2", text: "4. Reference sites — and why you like them" },
       {
@@ -7713,7 +7713,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "Competitors count, but don't restrict yourself to your industry — the best reference is often a business nothing like yours that solved the same problem you have.",
+        text: "Competitors count, but don't restrict yourself to your industry: the best reference is often a business nothing like yours that solved the same problem you have.",
       },
       { type: "h2", text: "5. Must-haves versus nice-to-haves" },
       {
@@ -7722,7 +7722,7 @@ in writing so I can line the quotes up side by side.`,
       },
       {
         type: "p",
-        text: "This does two useful things. It gives the developer a scope they can price honestly, and it gives you a lever when the budget or the timeline gets tight — because the negotiation becomes about cutting the second list rather than arguing about the first. It's also the document that makes [comparing quotes](/blogs/how-to-compare-web-developer-quotes) possible, since everyone is pricing the same thing.",
+        text: "This does two useful things. It gives the developer a scope they can price honestly, and it gives you a lever when the budget or the timeline gets tight, because the negotiation becomes about cutting the second list rather than arguing about the first. It's also the document that makes [comparing quotes](/blogs/how-to-compare-web-developer-quotes) possible, since everyone is pricing the same thing.",
       },
       { type: "h2", text: "6. One named decision-maker" },
       {
@@ -7782,12 +7782,12 @@ PEOPLE
       { type: "h2", text: "When you don't need to hire anyone" },
       {
         type: "p",
-        text: "If working through that list makes it clear you have four pages of content, no bookings, no logins and nothing to sell online, then a site builder will genuinely serve you for a fraction of a custom build — and I'd tell you that rather than take the project. [WordPress vs Wix vs a custom website](/blogs/wordpress-vs-wix-vs-custom-website) covers where that line sits.",
+        text: "If working through that list makes it clear you have four pages of content, no bookings, no logins and nothing to sell online, then a site builder will serve you for a fraction of a custom build, and I'd tell you that rather than take the project. [WordPress vs Wix vs a custom website](/blogs/wordpress-vs-wix-vs-custom-website) covers where that line sits.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Do the content first and everything else follows. If you assemble only one item from this post before your kickoff call, make it the copy — it's the one nobody else can do for you, and it's the one that decides your launch date.",
+        text: "Do the content first and everything else follows. If you assemble only one item from this post before your kickoff call, make it the copy. It's the one nobody else can do for you, and it's the one that decides your launch date.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "What does a web developer need from me before starting?" },
@@ -7798,22 +7798,22 @@ PEOPLE
       { type: "h3", text: "Do I need to write the website content myself?" },
       {
         type: "p",
-        text: "Someone has to, and it's the most common reason projects run late. You can write it, hire a copywriter, or ask the developer whether they include it — but decide before the schedule is agreed rather than three weeks in. Paying for copywriting is usually cheaper than a two-month stall while a finished build waits for words.",
+        text: "Someone has to, and it's the most common reason projects run late. You can write it, hire a copywriter, or ask the developer whether they include it, but decide before the schedule is agreed rather than three weeks in. Paying for copywriting is usually cheaper than a two-month stall while a finished build waits for words.",
       },
       { type: "h3", text: "Do I need wireframes or a design before hiring a developer?" },
       {
         type: "p",
-        text: "No. Designing it is the work you're paying for, and a rough sketch is welcome but never expected. You also don't need to choose a framework, CMS or hosting — a developer who asks you to make those calls is handing you their job. What you do need is clarity about what the site must achieve in business terms.",
+        text: "No. Designing it is the work you're paying for, and a rough sketch is welcome but never expected. You also don't need to choose a framework, CMS or hosting: a developer who asks you to make those calls is handing you their job. What you do need is clarity about what the site must achieve in business terms.",
       },
       { type: "h3", text: "What access does a web developer need to my accounts?" },
       {
         type: "p",
-        text: "Domain registrar, hosting or server, existing site admin, analytics and Search Console, plus any third-party services the site touches. Add them as a user on accounts you own rather than sharing your own credentials, so access can be removed later without changing every password. Gather these early — hunting for a forgotten login is a launch-week problem.",
+        text: "Domain registrar, hosting or server, existing site admin, analytics and Search Console, plus any third-party services the site touches. Add them as a user on accounts you own rather than sharing your own credentials, so access can be removed later without changing every password. Gather these early: hunting for a forgotten login is a launch-week problem.",
       },
       { type: "h3", text: "How many example websites should I send a developer?" },
       {
         type: "p",
-        text: "Three to five you like and two you don't, each with one sentence explaining why. The reasons matter far more than the list — \"I like the phone number in the header and pricing on the homepage\" is a usable brief, while a bare set of URLs leaves the developer guessing and usually costs a revision round.",
+        text: "Three to five you like and two you don't, each with one sentence explaining why. The reasons matter far more than the list: \"I like the phone number in the header and pricing on the homepage\" is a usable brief, while a bare set of URLs leaves the developer guessing and usually costs a revision round.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -7841,7 +7841,7 @@ PEOPLE
     content: [
       {
         type: "p",
-        text: "Five checks, in order. **Get scope, ownership and change costs in writing** before anything starts. **Settle the language question early** — who translates, and who pays for it — because that is where Cyprus quotes diverge most. **Confirm you own the domain, hosting and code** on final payment. **Ask for live sites, not screenshots.** And treat clear written communication as worth more than a local address.",
+        text: "Five checks, in order. **Get scope, ownership and change costs in writing** before anything starts. **Settle the language question early**: who translates, and who pays for it, because that is where Cyprus quotes diverge most. **Confirm you own the domain, hosting and code** on final payment. **Ask for live sites, not screenshots.** And treat clear written communication as worth more than a local address.",
       },
       {
         type: "p",
@@ -7858,7 +7858,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Greek and Turkish are the Republic's two official languages, and English is widely used in business, tourism and higher education — roughly 80% of people in Cyprus speak it as a second language ([Languages of Cyprus](https://en.wikipedia.org/wiki/Languages_of_Cyprus)). So \"which languages does this site need?\" has a real answer that depends on who you sell to, not on what feels thorough.",
+        text: "Greek and Turkish are the Republic's two official languages, and English is widely used in business, tourism and higher education: roughly 80% of people in Cyprus speak it as a second language ([Languages of Cyprus](https://en.wikipedia.org/wiki/Languages_of_Cyprus)). So \"which languages does this site need?\" has a real answer that depends on who you sell to, not on what feels thorough.",
       },
       {
         type: "p",
@@ -7891,7 +7891,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "This matters more when you're hiring across a border, because enforcing anything internationally is slow and expensive — the protection is the written agreement and having accounts in your own name from day one, not the ability to pursue someone later. [Taking over a website from another developer](/blogs/take-over-existing-website-developer) is what it costs when this clause is missing.",
+        text: "This matters more when you're hiring across a border, because enforcing anything internationally is slow and expensive: the protection is the written agreement and having accounts in your own name from day one, not the ability to pursue someone later. [Taking over a website from another developer](/blogs/take-over-existing-website-developer) is what it costs when this clause is missing.",
       },
       { type: "h2", text: "Local developer or remote: what each actually buys" },
       {
@@ -7907,7 +7907,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Neither column is a winner. The mistake is choosing on proximity when the thing you actually needed was written clarity, or choosing on price when you genuinely needed someone who can write Greek marketing copy from scratch.",
+        text: "Neither column is a winner. The mistake is choosing on proximity when the thing you actually needed was written clarity, or choosing on price when you needed someone who can write Greek marketing copy from scratch.",
       },
       { type: "h2", text: "What \"EU-based\" does and doesn't mean" },
       {
@@ -7918,7 +7918,7 @@ PEOPLE
         type: "list",
         items: [
           "**Hosting location is a choice, not a consequence of who you hire.** A remote developer can deploy to EU regions on any major host. If you want data in the EU, put it in the scope as a requirement rather than assuming it.",
-          "**GDPR follows your customers, not your developer.** If you process personal data of people in the EU, the obligations are yours as the business, whoever built the site. Ask what the developer does about consent, forms and analytics — and get the rest from a lawyer.",
+          "**GDPR follows your customers, not your developer.** If you process personal data of people in the EU, the obligations are yours as the business, whoever built the site. Ask what the developer does about consent, forms and analytics, and get the rest from a lawyer.",
           "**Invoicing and VAT treatment differ** depending on where the supplier is established. That's an accountant question, and it's worth asking before you sign rather than at the first invoice.",
         ],
       },
@@ -7930,7 +7930,7 @@ PEOPLE
           "**100% payment up front** to someone you've never worked with. A third up front against milestones is normal.",
           "**Won't show live URLs** you can open yourself. Screenshots prove nothing.",
           "**Promises a Google ranking.** Nobody controls that, and offering it signals either dishonesty or inexperience.",
-          "**Registers your domain in their own name.** Non-negotiable — it's yours.",
+          "**Registers your domain in their own name.** Non-negotiable. It's yours.",
           "**Quotes a multilingual site without asking who writes the copy.** They haven't priced the expensive part.",
         ],
       },
@@ -7941,7 +7941,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "**Hire in Cyprus** if you need someone in the room — some businesses genuinely run better that way, and it isn't a weakness. Hire locally if you need Greek marketing copy written from scratch rather than translated, since that's a copywriting job in a language I don't work in. Hire locally if your organisation requires an in-country supplier, or if you know from experience that projects only move when you can walk over and ask.",
+        text: "**Hire in Cyprus** if you need someone in the room: some businesses run better that way, and it isn't a weakness. Hire locally if you need Greek marketing copy written from scratch rather than translated, since that's a copywriting job in a language I don't work in. Hire locally if your organisation requires an in-country supplier, or if you know from experience that projects only move when you can walk over and ask.",
       },
       {
         type: "p",
@@ -7956,7 +7956,7 @@ PEOPLE
       { type: "h3", text: "How do I find a good web developer in Cyprus?" },
       {
         type: "p",
-        text: "Ask for three live URLs you can open on your own phone, a written scope naming pages and exclusions, and an ownership clause covering the domain, code and hosting. Then settle the language question — which languages, who translates, who pays — because that moves a Cyprus quote more than almost anything else. Judge the written answers rather than the sales conversation.",
+        text: "Ask for three live URLs you can open on your own phone, a written scope naming pages and exclusions, and an ownership clause covering the domain, code and hosting. Then settle the language question (which languages, who translates, who pays) because that moves a Cyprus quote more than almost anything else. Judge the written answers rather than the sales conversation.",
       },
       { type: "h3", text: "Should I hire a Cyprus-based developer or work with someone remote?" },
       {
@@ -7966,7 +7966,7 @@ PEOPLE
       { type: "h3", text: "Does my Cyprus website need to be hosted in the EU?" },
       {
         type: "p",
-        text: "Not automatically — hosting region is a choice any developer can make on the major cloud providers, not something determined by where they're based. If EU hosting matters to you, write it into the scope as a requirement rather than assuming it. Whether it's legally necessary for your particular data is a question for a lawyer, not a developer.",
+        text: "Not automatically: hosting region is a choice any developer can make on the major cloud providers, not something determined by where they're based. If EU hosting matters to you, write it into the scope as a requirement rather than assuming it. Whether it's legally necessary for your particular data is a question for a lawyer, not a developer.",
       },
       { type: "h3", text: "Who owns the website when a Cyprus developer builds it?" },
       {
@@ -8037,12 +8037,12 @@ PEOPLE
       { type: "h3", text: "1. Languages" },
       {
         type: "p",
-        text: "The single biggest swing, and the one least likely to be itemised. Cyprus providers put the uplift at **roughly 20% on top of the project** for adding a second language ([Cyprus Digital Agency](https://cyprusdigitalagency.com/website-design-cost-in-cyprus-2026/)). That's a fair rule of thumb for a content site and it understates the case where prices, legal text or service descriptions genuinely differ per market.",
+        text: "The single biggest swing, and the one least likely to be itemised. Cyprus providers put the uplift at **roughly 20% on top of the project** for adding a second language ([Cyprus Digital Agency](https://cyprusdigitalagency.com/website-design-cost-in-cyprus-2026/)). That's a fair rule of thumb for a content site and it understates the case where prices, legal text or service descriptions differ per market.",
       },
       { type: "h3", text: "2. Who writes the copy" },
       {
         type: "p",
-        text: "If you supply the words, the project is cheaper and slower. If the developer or a copywriter supplies them, it's more expensive and faster. Neither is wrong — but this is the line most often left ambiguous, and an ambiguous line becomes an invoice. Decide it before you compare quotes.",
+        text: "If you supply the words, the project is cheaper and slower. If the developer or a copywriter supplies them, it's more expensive and faster. Neither is wrong, but this is the line most often left ambiguous, and an ambiguous line becomes an invoice. Decide it before you compare quotes.",
       },
       { type: "h3", text: "3. Agency or one developer" },
       {
@@ -8051,12 +8051,12 @@ PEOPLE
       },
       {
         type: "p",
-        text: "That spread between sources is not an error — it's the agency-versus-individual difference showing up as a price gap rather than a described one, which is precisely why [comparing on scope beats comparing on totals](/blogs/why-web-development-quotes-differ).",
+        text: "That spread between sources is not an error. It's the agency-versus-individual difference showing up as a price gap rather than a described one, which is precisely why [comparing on scope beats comparing on totals](/blogs/why-web-development-quotes-differ).",
       },
       { type: "h3", text: "4. Design depth, then integrations" },
       {
         type: "p",
-        text: "Template, semi-custom, or designed from scratch — three different products often sold under one phrase. After that, anything that has to talk to another system is priced by that system's API, not by your requirements.",
+        text: "Template, semi-custom, or designed from scratch: three different products often sold under one phrase. After that, anything that has to talk to another system is priced by that system's API, not by your requirements.",
       },
       { type: "h2", text: "The multilingual cost nobody quotes" },
       {
@@ -8066,10 +8066,10 @@ PEOPLE
       {
         type: "list",
         items: [
-          "**Translation** — either a human translator you pay, or machine output somebody has to review. This is a recurring cost, not a one-off.",
+          "**Translation**: either a human translator you pay, or machine output somebody has to review. This is a recurring cost, not a one-off.",
           "**Layout that survives longer text.** Translated strings routinely run longer than the English they replace, and a design that only ever saw English breaks in ways nobody notices until launch.",
           "**A language switcher** that remembers the visitor's choice and doesn't dump them back on the homepage when they use it.",
-          "**Separate SEO per language** — each language needs its own indexable URL, not a toggle on one page. Google's guidance on localised versions covers the markup ([Google Search Central](https://developers.google.com/search/docs/specialty/international/localized-versions)).",
+          "**Separate SEO per language**: each language needs its own indexable URL, not a toggle on one page. Google's guidance on localised versions covers the markup ([Google Search Central](https://developers.google.com/search/docs/specialty/international/localized-versions)).",
         ],
       },
       {
@@ -8096,7 +8096,7 @@ PEOPLE
       { type: "h2", text: "When the city does buy you something" },
       {
         type: "p",
-        text: "Not never — just not through price. A Limassol or Nicosia developer can sit in your office, can often write Greek marketing copy rather than commissioning it, and shares your jurisdiction if something goes wrong. Those are real goods. They're just not what the number at the bottom of the quote is measuring.",
+        text: "Not never, just not through price. A Limassol or Nicosia developer can sit in your office, can often write Greek marketing copy rather than commissioning it, and shares your jurisdiction if something goes wrong. Those are real goods. They're just not what the number at the bottom of the quote is measuring.",
       },
       {
         type: "p",
@@ -8110,13 +8110,13 @@ PEOPLE
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Stop comparing cities and start comparing scopes. Write one brief, name the languages, say explicitly who supplies the copy, and send it to everyone. The quotes that come back will differ for reasons you can actually evaluate — which is the whole point of getting three of them.",
+        text: "Stop comparing cities and start comparing scopes. Write one brief, name the languages, say explicitly who supplies the copy, and send it to everyone. The quotes that come back will differ for reasons you can actually evaluate, which is the whole point of getting three of them.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Is a website cheaper in Nicosia than Limassol?" },
       {
         type: "p",
-        text: "Not meaningfully. The cities are about an hour apart in a market of roughly a million people, sharing one talent pool and one cost base, so there's no structural reason for a price gap. Differences between two Cyprus quotes come from what each one includes — languages, copywriting, agency overhead, design depth — not from the address at the bottom of the invoice.",
+        text: "Not meaningfully. The cities are about an hour apart in a market of roughly a million people, sharing one talent pool and one cost base, so there's no structural reason for a price gap. Differences between two Cyprus quotes come from what each one includes (languages, copywriting, agency overhead, design depth) not from the address at the bottom of the invoice.",
       },
       { type: "h3", text: "How much does a website cost in Limassol?" },
       {
@@ -8131,12 +8131,12 @@ PEOPLE
       { type: "h3", text: "Why do two Cyprus website quotes differ so much?" },
       {
         type: "p",
-        text: "Usually because one is an agency and one is an individual, or because one priced translation and copywriting and the other assumed you'd supply them. Published Cyprus figures put freelance engagements at €500–€2,000/month against €3,500–€12,000+/month for full-service agency retainers — a gap that reflects structure rather than capability. Ask both to itemise what's excluded.",
+        text: "Usually because one is an agency and one is an individual, or because one priced translation and copywriting and the other assumed you'd supply them. Published Cyprus figures put freelance engagements at €500–€2,000/month against €3,500–€12,000+/month for full-service agency retainers: a gap that reflects structure rather than capability. Ask both to itemise what's excluded.",
       },
       { type: "h3", text: "What are the ongoing costs of a website in Cyprus?" },
       {
         type: "p",
-        text: "Published ranges are €80–€180/year for hosting and domain bundled, or €60–€200/year hosting plus €10–€20/year for the domain separately, with maintenance at €100–€500/month. On a bilingual site, budget for content updates happening twice — that's an ongoing time cost that rarely appears in any quote.",
+        text: "Published ranges are €80–€180/year for hosting and domain bundled, or €60–€200/year hosting plus €10–€20/year for the domain separately, with maintenance at €100–€500/month. On a bilingual site, budget for content updates happening twice. That's an ongoing time cost that rarely appears in any quote.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -8158,18 +8158,18 @@ PEOPLE
     excerpt:
       "Greek and English, or English alone? How to decide from who your customers are, and the ongoing cost of a second language that nobody quotes.",
     coverImage:
-      "https://images.unsplash.com/photo-1526857240824-4b9f9e0d1f4a?w=800&h=450&fit=crop",
+      "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=800&h=450&fit=crop",
     category: "Web Development",
     publishedAt: "2026-08-15",
     tags: ["Cyprus", "Web Development", "Small Business"],
     content: [
       {
         type: "p",
-        text: "**If your customers are local businesses or residents, Greek plus English is usually the baseline.** If you serve tourists or international clients, English alone may be enough. **Adding a language is not double the site** — it's translation, a layout that tolerates longer text, a language switcher, and separate SEO for each language. And the part that surprises people: **every content update then happens twice, forever.**",
+        text: "**If your customers are local businesses or residents, Greek plus English is usually the baseline.** If you serve tourists or international clients, English alone may be enough. **Adding a language is not double the site**: it's translation, a layout that tolerates longer text, a language switcher, and separate SEO for each language. And the part that surprises people: **every content update then happens twice, forever.**",
       },
       {
         type: "p",
-        text: "Greek and Turkish are the Republic's official languages, and English is widely used in business, tourism and higher education — around 80% of people in Cyprus speak it as a second language ([Languages of Cyprus](https://en.wikipedia.org/wiki/Languages_of_Cyprus)). That's why this isn't a simple yes: a large share of your potential customers can read an English-only site perfectly well, which makes the decision commercial rather than automatic.",
+        text: "Greek and Turkish are the Republic's official languages, and English is widely used in business, tourism and higher education: around 80% of people in Cyprus speak it as a second language ([Languages of Cyprus](https://en.wikipedia.org/wiki/Languages_of_Cyprus)). That's why this isn't a simple yes: a large share of your potential customers can read an English-only site perfectly well, which makes the decision commercial rather than automatic.",
       },
       {
         type: "p",
@@ -8183,8 +8183,8 @@ PEOPLE
       {
         type: "list",
         items: [
-          "**You sell to local residents and small businesses** — trades, clinics, accountants, retail. Greek is doing real work here, and English alongside it covers the rest. This is the clearest case for two.",
-          "**You sell to tourists, expatriates, or clients outside Cyprus** — hospitality, yacht services, international consulting, most software. English alone is often sufficient, and a half-maintained Greek version reads worse than none.",
+          "**You sell to local residents and small businesses**: trades, clinics, accountants, retail. Greek is doing real work here, and English alongside it covers the rest. This is the clearest case for two.",
+          "**You sell to tourists, expatriates, or clients outside Cyprus**: hospitality, yacht services, international consulting, most software. English alone is often sufficient, and a half-maintained Greek version reads worse than none.",
           "**You sell to both, but one is clearly bigger.** Build the bigger one properly first. A complete site in one language beats two half-finished ones, and you can add the second when the first is earning.",
         ],
       },
@@ -8205,7 +8205,7 @@ PEOPLE
       { type: "h3", text: "A layout that survives longer text" },
       {
         type: "p",
-        text: "Translated strings frequently run longer than the English they replace. Buttons that fitted, wrap. Headings that sat on one line, take two. A design that has only ever seen English breaks in small ways nobody catches until content goes in — which is why the second language is cheaper to plan for than to retrofit.",
+        text: "Translated strings frequently run longer than the English they replace. Buttons that fitted, wrap. Headings that sat on one line, take two. A design that has only ever seen English breaks in small ways nobody catches until content goes in, which is why the second language is cheaper to plan for than to retrofit.",
       },
       { type: "h3", text: "A language switcher that behaves" },
       {
@@ -8215,12 +8215,12 @@ PEOPLE
       { type: "h3", text: "Separate SEO per language" },
       {
         type: "p",
-        text: "This is the one most often got wrong. **Each language needs its own indexable URL** — a toggle that swaps text on a single page gives Google one page to index, not two, so the Greek version can't rank on its own. Google's guidance on localised versions covers the URL structures and the `hreflang` annotations that tell it which version to serve to whom ([Google Search Central](https://developers.google.com/search/docs/specialty/international/localized-versions)).",
+        text: "This is the one most often got wrong. **Each language needs its own indexable URL**: a toggle that swaps text on a single page gives Google one page to index, not two, so the Greek version can't rank on its own. Google's guidance on localised versions covers the URL structures and the `hreflang` annotations that tell it which version to serve to whom ([Google Search Central](https://developers.google.com/search/docs/specialty/international/localized-versions)).",
       },
       { type: "h2", text: "Machine translation: where it costs you credibility" },
       {
         type: "p",
-        text: "Machine translation is genuinely good now, and pretending otherwise would be dishonest. Where it still fails is exactly where it hurts most: your service descriptions, your value proposition, and anything with a legal or financial consequence.",
+        text: "Machine translation is good now, and pretending otherwise would be dishonest. Where it still fails is exactly where it hurts most: your service descriptions, your value proposition, and anything with a legal or financial consequence.",
       },
       {
         type: "p",
@@ -8229,11 +8229,11 @@ PEOPLE
       { type: "h2", text: "The ongoing cost is the real one" },
       {
         type: "p",
-        text: "Build cost is finite. Maintenance isn't. From launch, **every new service page, price change, blog post and seasonal update is two pieces of work.** That's the cost nobody quotes because it doesn't appear in the build price — it appears in your calendar, every month, indefinitely.",
+        text: "Build cost is finite. Maintenance isn't. From launch, **every new service page, price change, blog post and seasonal update is two pieces of work.** That's the cost nobody quotes because it doesn't appear in the build price. It appears in your calendar, every month, indefinitely.",
       },
       {
         type: "p",
-        text: "Cyprus providers put the build-side uplift at **roughly 20% on top of the project** for a second language ([Cyprus Digital Agency](https://cyprusdigitalagency.com/website-design-cost-in-cyprus-2026/)), and published maintenance runs **€100–€500/month** ([Uveler](https://uveler.com/blogs/marketing-agency-cost-cyprus/)). The 20% is the honest headline for a content site; it understates the case where prices, legal text or service terms genuinely differ per market. Fuller context in [what a website costs in Cyprus](/blogs/website-cost-cyprus-2026) and [does the city matter](/blogs/website-cost-limassol-nicosia).",
+        text: "Cyprus providers put the build-side uplift at **roughly 20% on top of the project** for a second language ([Cyprus Digital Agency](https://cyprusdigitalagency.com/website-design-cost-in-cyprus-2026/)), and published maintenance runs **€100–€500/month** ([Uveler](https://uveler.com/blogs/marketing-agency-cost-cyprus/)). The 20% is the honest headline for a content site; it understates the case where prices, legal text or service terms differ per market. Fuller context in [what a website costs in Cyprus](/blogs/website-cost-cyprus-2026) and [does the city matter](/blogs/website-cost-limassol-nicosia).",
       },
       { type: "h2", text: "When one language is the right answer" },
       {
@@ -8242,7 +8242,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "An abandoned Greek section with 2024 prices on it damages you more than an English-only site ever would. If you can't commit to maintaining it, don't build it — and add it later from a position of knowing it'll be used.",
+        text: "An abandoned Greek section with 2024 prices on it damages you more than an English-only site ever would. If you can't commit to maintaining it, don't build it, and add it later from a position of knowing it'll be used.",
       },
       { type: "h2", text: "When you should hire locally instead" },
       {
@@ -8252,13 +8252,13 @@ PEOPLE
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Build the language your customers actually use, completely. Then decide about the second one with real data — which pages they land on, which they leave, and whether anyone has asked. Structuring the site so a second language *can* be added cleanly costs very little at build time; adding one you don't need costs you every month afterwards.",
+        text: "Build the language your customers actually use, completely. Then decide about the second one with real data, which pages they land on, which they leave, and whether anyone has asked. Structuring the site so a second language *can* be added cleanly costs very little at build time; adding one you don't need costs you every month afterwards.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Does my Cyprus business website need to be in Greek?" },
       {
         type: "p",
-        text: "It depends on who buys from you. If your customers are local residents and small businesses, Greek alongside English is usually the baseline. If you serve tourists, expatriates or international clients, English alone is often enough — around 80% of people in Cyprus speak English as a second language. The deciding question is whether you can name customers you'd lose without it.",
+        text: "It depends on who buys from you. If your customers are local residents and small businesses, Greek alongside English is usually the baseline. If you serve tourists, expatriates or international clients, English alone is often enough: around 80% of people in Cyprus speak English as a second language. The deciding question is whether you can name customers you'd lose without it.",
       },
       { type: "h3", text: "How much does a bilingual website cost in Cyprus?" },
       {
@@ -8268,7 +8268,7 @@ PEOPLE
       { type: "h3", text: "Can I just use Google Translate on my website?" },
       {
         type: "p",
-        text: "For pages where being roughly right is acceptable, machine translation is genuinely good. For the pages that sell — service descriptions, your value proposition, anything with legal or financial consequence — unreviewed output reads as carelessness to a native speaker, which is the opposite of what a service business is selling. Machine translation reviewed by a fluent human is a reasonable middle path.",
+        text: "For pages where being roughly right is acceptable, machine translation is good. For the pages that sell (service descriptions, your value proposition, anything with legal or financial consequence) unreviewed output reads as carelessness to a native speaker, which is the opposite of what a service business is selling. Machine translation reviewed by a fluent human is a reasonable middle path.",
       },
       { type: "h3", text: "How does SEO work for a two-language website?" },
       {
@@ -8278,7 +8278,7 @@ PEOPLE
       { type: "h3", text: "Is it cheaper to add a second language later?" },
       {
         type: "p",
-        text: "No — retrofitting is usually more expensive than planning for it. Layouts built for one language break in small ways when translated text runs longer, and URL structure and SEO markup are cheaper to get right at the start than to migrate afterwards. Structuring for two languages at build time costs very little even if you only launch one.",
+        text: "No: retrofitting is usually more expensive than planning for it. Layouts built for one language break in small ways when translated text runs longer, and URL structure and SEO markup are cheaper to get right at the start than to migrate afterwards. Structuring for two languages at build time costs very little even if you only launch one.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -8311,7 +8311,7 @@ PEOPLE
     content: [
       {
         type: "p",
-        text: "**Agree scope, ownership, payment and communication in writing before anything starts.** **Written communication quality matters more than timezone overlap.** **Fixed price protects you more than hourly** when you can't look over someone's shoulder. **Put domain, hosting and repository access in your name from day one.** And if you genuinely need someone in the room, that's a real reason to hire in Cyprus rather than a preference to talk yourself out of.",
+        text: "**Agree scope, ownership, payment and communication in writing before anything starts.** **Written communication quality matters more than timezone overlap.** **Fixed price protects you more than hourly** when you can't look over someone's shoulder. **Put domain, hosting and repository access in your name from day one.** And if you need someone in the room, that's a real reason to hire in Cyprus rather than a preference to talk yourself out of.",
       },
       {
         type: "p",
@@ -8325,8 +8325,8 @@ PEOPLE
       {
         type: "list",
         items: [
-          "**No in-person meetings.** Video calls are not the same thing for everyone, and some businesses genuinely decide better around a table.",
-          "**A different legal jurisdiction.** If something goes badly wrong, pursuing it across borders is slow and expensive enough that, realistically, your written scope and your account ownership are the protection — not the courts.",
+          "**No in-person meetings.** Video calls are not the same thing for everyone, and some businesses decide better around a table.",
+          "**A different legal jurisdiction.** If something goes badly wrong, pursuing it across borders is slow and expensive enough that, realistically, your written scope and your account ownership are the protection, not the courts.",
           "**No local-language copywriting.** I work in English. Greek marketing copy needs a Greek writer, wherever the developer sits.",
           "**You carry more of the coordination.** No account manager is chasing you for content. If your feedback slips, the project slips, and nobody in your office will remind you.",
         ],
@@ -8338,7 +8338,7 @@ PEOPLE
       { type: "h2", text: "What you gain" },
       {
         type: "p",
-        text: "Direct access to the person writing the code, no agency layer translating your requirements into a brief and back again, and a lower cost base — published Cyprus figures put ongoing freelance engagements at **€500–€2,000/month** against **€3,500–€12,000+/month** for full-service agency retainers ([Uveler](https://uveler.com/blogs/marketing-agency-cost-cyprus/)).",
+        text: "Direct access to the person writing the code, no agency layer translating your requirements into a brief and back again, and a lower cost base: published Cyprus figures put ongoing freelance engagements at **€500–€2,000/month** against **€3,500–€12,000+/month** for full-service agency retainers ([Uveler](https://uveler.com/blogs/marketing-agency-cost-cyprus/)).",
       },
       {
         type: "p",
@@ -8347,7 +8347,7 @@ PEOPLE
       { type: "h2", text: "Timezone: Cyprus is one of the easy ones" },
       {
         type: "p",
-        text: "Cyprus runs on EET in winter and EEST in summer; Pakistan is UTC+5 year-round with no daylight saving. That puts me **two to three hours ahead of you depending on the season** — so a Cypriot 9am is my 11am or midday, and we share most of a normal working day.",
+        text: "Cyprus runs on EET in winter and EEST in summer; Pakistan is UTC+5 year-round with no daylight saving. That puts me **two to three hours ahead of you depending on the season**: so a Cypriot 9am is my 11am or midday, and we share most of a normal working day.",
       },
       {
         type: "p",
@@ -8356,11 +8356,11 @@ PEOPLE
       { type: "h2", text: "Payment, invoicing and VAT" },
       {
         type: "p",
-        text: "What to agree before the first invoice rather than after it: which currency the invoice is denominated in, which payment method, who bears the transfer fees, and which side carries exchange-rate movement between quote and payment. Those four lines prevent a genuinely annoying conversation later.",
+        text: "What to agree before the first invoice rather than after it: which currency the invoice is denominated in, which payment method, who bears the transfer fees, and which side carries exchange-rate movement between quote and payment. Those four lines prevent an annoying conversation later.",
       },
       {
         type: "p",
-        text: "On VAT and how a non-EU supplier's invoices should be treated in your books — that's an accountant's question, not a developer's, and it's worth asking yours before you sign rather than at year end. I'd be suspicious of any developer who answers it confidently on your behalf.",
+        text: "On VAT and how a non-EU supplier's invoices should be treated in your books. That's an accountant's question, not a developer's, and it's worth asking yours before you sign rather than at year end. I'd be suspicious of any developer who answers it confidently on your behalf.",
       },
       { type: "h2", text: "Ownership and contracts across borders" },
       {
@@ -8396,23 +8396,23 @@ PEOPLE
       { type: "h2", text: "When you should hire locally instead" },
       {
         type: "p",
-        text: "Hire in Cyprus if you need someone physically present, if you need Greek copy written rather than translated, if procurement requires an in-country supplier, or if you know your projects only move when you can walk over and ask. That last one isn't a character flaw — it's a real constraint, and remote work punishes it rather than fixing it.",
+        text: "Hire in Cyprus if you need someone physically present, if you need Greek copy written rather than translated, if procurement requires an in-country supplier, or if you know your projects only move when you can walk over and ask. That last one isn't a character flaw. It's a real constraint, and remote work punishes it rather than fixing it.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Test the written communication before you commit to anything. Send a short brief and read what comes back. If the reply is clear, asks the right questions, and names something that will be difficult, distance is a detail. If it's vague now — while they're trying hardest — it will not improve once the work starts.",
+        text: "Test the written communication before you commit to anything. Send a short brief and read what comes back. If the reply is clear, asks the right questions, and names something that will be difficult, distance is a detail. If it's vague now, while they're trying hardest, it will not improve once the work starts.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Does hiring a developer outside Cyprus actually work?" },
       {
         type: "p",
-        text: "Yes, when four things are agreed first: a written scope with exclusions, an ownership clause covering code, domain and hosting, the payment currency and method, and a named communication cadence. Distance doesn't cause project failures by itself — it removes the informal corrections that hide underlying problems when everyone shares an office.",
+        text: "Yes, when four things are agreed first: a written scope with exclusions, an ownership clause covering code, domain and hosting, the payment currency and method, and a named communication cadence. Distance doesn't cause project failures by itself. It removes the informal corrections that hide underlying problems when everyone shares an office.",
       },
       { type: "h3", text: "What's the time difference between Cyprus and a Pakistan-based developer?" },
       {
         type: "p",
-        text: "Two to three hours, depending on the season — Cyprus observes EET in winter and EEST in summer, while Pakistan stays on UTC+5 year-round. A Cypriot 9am is 11am or midday in Pakistan, so most of a normal working day overlaps. Of the markets I work with, Cyprus has the smallest timezone gap by a wide margin.",
+        text: "Two to three hours, depending on the season: Cyprus observes EET in winter and EEST in summer, while Pakistan stays on UTC+5 year-round. A Cypriot 9am is 11am or midday in Pakistan, so most of a normal working day overlaps. Of the markets I work with, Cyprus has the smallest timezone gap by a wide margin.",
       },
       { type: "h3", text: "How do I pay an overseas web developer from Cyprus?" },
       {
@@ -8422,12 +8422,12 @@ PEOPLE
       { type: "h3", text: "What happens if a remote developer disappears mid-project?" },
       {
         type: "p",
-        text: "It depends entirely on whether you hold the accounts. If the domain, hosting and repository are already in your name with the developer added as a user, you lose time and find someone else. If they hold everything, you have a recovery problem that crossing a border makes considerably worse — which is why account ownership from day one matters more than any contract clause you'd realistically enforce.",
+        text: "It depends entirely on whether you hold the accounts. If the domain, hosting and repository are already in your name with the developer added as a user, you lose time and find someone else. If they hold everything, you have a recovery problem that crossing a border makes considerably worse, which is why account ownership from day one matters more than any contract clause you'd realistically enforce.",
       },
       { type: "h3", text: "Should I pay a remote developer hourly or a fixed price?" },
       {
         type: "p",
-        text: "Fixed price, when the scope can be settled in writing beforehand. It caps your exposure and moves the estimating risk to the developer, which matters more when you can't observe the work day to day. Hourly suits genuinely exploratory work or an existing codebase nobody has read yet — but insist on an estimate, a not-to-exceed cap, and regular reporting of hours used.",
+        text: "Fixed price, when the scope can be settled in writing beforehand. It caps your exposure and moves the estimating risk to the developer, which matters more when you can't observe the work day to day. Hourly suits exploratory work or an existing codebase nobody has read yet, but insist on an estimate, a not-to-exceed cap, and regular reporting of hours used.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -8470,7 +8470,7 @@ PEOPLE
     content: [
       {
         type: "p",
-        text: "**One of three people updates a website after launch: you, through a CMS (free, if it's genuinely usable); your developer, billed hourly or on a monthly plan; or — most often — nobody.** Nobody tells you this at quote stage, and it's the thing that quietly decides whether your website stays useful or slowly goes stale.",
+        text: "**One of three people updates a website after launch: you, through a CMS (free, if it's usable); your developer, billed hourly or on a monthly plan; or, most often, nobody.** Nobody tells you this at quote stage, and it's the thing that decides whether your website stays useful or slowly goes stale.",
       },
       { type: "h2", text: "The short answer" },
       {
@@ -8480,9 +8480,9 @@ PEOPLE
       {
         type: "list",
         items: [
-          "**You update it** — the site has a CMS, you log in and change text, prices and images yourself. Free, but only if the CMS is genuinely usable.",
-          "**Your developer updates it** — you email or message, they make the change. Billed hourly or bundled into a monthly plan.",
-          "**Nobody updates it** — the most common outcome, and the reason so many small business sites still show 2023 prices.",
+          "**You update it**: the site has a CMS, you log in and change text, prices and images yourself. Free, but only if the CMS is usable.",
+          "**Your developer updates it**: you email or message, they make the change. Billed hourly or bundled into a monthly plan.",
+          "**Nobody updates it**: the most common outcome, and the reason so many small business sites still show 2023 prices.",
         ],
       },
       {
@@ -8504,7 +8504,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "The difference isn't the platform. It's whether the person who built it set up the editing experience deliberately, or just handed you the admin panel and left. Ask to see it before you sign — a five-minute screen share of someone editing a page tells you more than any promise in a quote.",
+        text: "The difference isn't the platform. It's whether the person who built it set up the editing experience deliberately, or just handed you the admin panel and left. Ask to see it before you sign: a five-minute screen share of someone editing a page tells you more than any promise in a quote.",
       },
       { type: "h2", text: "What you'll realistically need to change" },
       {
@@ -8523,7 +8523,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "That's a handful of edits a year. Which is exactly why the “nobody updates it” outcome happens — it never feels urgent enough to pay for, so it doesn't get done, and two years later your site describes a business you no longer run.",
+        text: "That's a handful of edits a year. Which is exactly why the “nobody updates it” outcome happens. It never feels urgent enough to pay for, so it doesn't get done, and two years later your site describes a business you no longer run.",
       },
       { type: "h2", text: "What needs a developer regardless" },
       {
@@ -8547,11 +8547,11 @@ PEOPLE
       { type: "h2", text: "Three arrangements, honestly compared" },
       {
         type: "p",
-        text: "**Self-service.** Cheapest, and right for most small service businesses — if the CMS is genuinely easy. You're trading a little of your time for full control. The risk is that you don't get around to it.",
+        text: "**Self-service.** Cheapest, and right for most small service businesses, if the CMS is easy. You're trading a little of your time for full control. The risk is that you don't get around to it.",
       },
       {
         type: "p",
-        text: "**Ad-hoc developer.** You message when you need something, they bill hourly. NZ providers publishing 2026 rates put small ad-hoc changes in the $80–$150 per hour band — the same figure quoted in [annual website maintenance costs in NZ](/blogs/annual-website-maintenance-costs-nz), where the sourcing sits. Fine for occasional work. It gets expensive if you need something monthly, and there's no guarantee they're free when you need them.",
+        text: "**Ad-hoc developer.** You message when you need something, they bill hourly. NZ providers publishing 2026 rates put small ad-hoc changes in the $80–$150 per hour band: the same figure quoted in [annual website maintenance costs in NZ](/blogs/annual-website-maintenance-costs-nz), where the sourcing sits. Fine for occasional work. It gets expensive if you need something monthly, and there's no guarantee they're free when you need them.",
       },
       {
         type: "p",
@@ -8560,23 +8560,23 @@ PEOPLE
       { type: "h2", text: "When you don't need anyone" },
       {
         type: "p",
-        text: "If your site is five pages, your prices are stable, you're not blogging, and the CMS lets you fix a typo without fear — you don't need an update arrangement at all. Change what you need, once or twice a year, and spend the money elsewhere. Anyone selling you a monthly plan for that site is selling you comfort, not necessity.",
+        text: "If your site is five pages, your prices are stable, you're not blogging, and the CMS lets you fix a typo without fear. You don't need an update arrangement at all. Change what you need, once or twice a year, and spend the money elsewhere. Anyone selling you a monthly plan for that site is selling you comfort, not necessity.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Before you accept a quote, ask three things. Can I edit my own content — show me? What do I pay for changes outside that? What happens if you're unavailable? Whoever answers those clearly is telling you they've thought about the two years after launch, not just the six weeks before it.",
+        text: "Before you accept a quote, ask three things. Can I edit my own content: show me? What do I pay for changes outside that? What happens if you're unavailable? Whoever answers those clearly is telling you they've thought about the two years after launch, not just the six weeks before it.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Can I update my website myself?" },
       {
         type: "p",
-        text: "If it was built with a CMS and set up properly, yes — text, images, prices and hours are usually straightforward. Structural changes, new features and anything that breaks still need a developer. The honest test is asking to watch someone make an edit before you sign.",
+        text: "If it was built with a CMS and set up properly, yes: text, images, prices and hours are usually straightforward. Structural changes, new features and anything that breaks still need a developer. The honest test is asking to watch someone make an edit before you sign.",
       },
       { type: "h3", text: "How much does it cost to have a developer update my website?" },
       {
         type: "p",
-        text: "NZ providers publishing 2026 rates put small changes in the $80–$150 per hour band, or bundled into a monthly plan. Ask which applies and what the minimum billing increment is — some charge in 15-minute blocks, some have a one-hour minimum. Figures are NZD and exclude GST.",
+        text: "NZ providers publishing 2026 rates put small changes in the $80–$150 per hour band, or bundled into a monthly plan. Ask which applies and what the minimum billing increment is: some charge in 15-minute blocks, some have a one-hour minimum. Figures are NZD and exclude GST.",
       },
       { type: "h3", text: "What happens if my developer stops responding?" },
       {
@@ -8586,12 +8586,12 @@ PEOPLE
       { type: "h3", text: "Do I need a maintenance plan just to update content?" },
       {
         type: "p",
-        text: "No. Content updates and maintenance are different things — maintenance is about hosting, backups, security and platform updates. You can have one without the other, and [whether you need a plan at all](/blogs/do-i-need-a-maintenance-plan) is a separate question.",
+        text: "No. Content updates and maintenance are different things: maintenance is about hosting, backups, security and platform updates. You can have one without the other, and [whether you need a plan at all](/blogs/do-i-need-a-maintenance-plan) is a separate question.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Find out what your current setup actually lets you do before you pay anyone to change it. Send me your site and I'll tell you what you can edit yourself and what needs a developer — and if the answer is that you can do all of it, that's the answer you'll get. [Get in touch](/contact), or [see recent work](/projects).",
+        text: "Find out what your current setup actually lets you do before you pay anyone to change it. Send me your site and I'll tell you what you can edit yourself and what needs a developer, and if the answer is that you can do all of it, that's the answer you'll get. [Get in touch](/contact), or [see recent work](/projects).",
       },
     ],
   },
@@ -8641,7 +8641,7 @@ PEOPLE
       {
         type: "list",
         items: [
-          "**Platform and plugin updates** — the security patches that stop known vulnerabilities being exploited",
+          "**Platform and plugin updates**: the security patches that stop known vulnerabilities being exploited",
           "**Backups**, taken regularly and tested",
           "**Uptime monitoring**, so someone knows the site is down before your customers tell you",
           "**Security scanning**",
@@ -8656,16 +8656,16 @@ PEOPLE
       { type: "h2", text: "Why plugin-based sites need it more" },
       {
         type: "p",
-        text: "This is the part that decides most cases. A WordPress site typically runs a dozen or more plugins, each written by someone else, each updated on its own schedule, each a potential way in when it goes unpatched. That's not a criticism of WordPress — it's the trade-off for its flexibility.",
+        text: "This is the part that decides most cases. A WordPress site typically runs a dozen or more plugins, each written by someone else, each updated on its own schedule, each a potential way in when it goes unpatched. That's not a criticism of WordPress. It's the trade-off for its flexibility.",
       },
       {
         type: "p",
-        text: "A site built without that plugin surface has far less to maintain. Fewer moving parts, fewer things to patch, less that silently breaks. So the honest rule: the more third-party pieces your site depends on, the more a plan is genuinely necessary rather than upsold.",
+        text: "A site built without that plugin surface has far less to maintain. Fewer moving parts, fewer things to patch, less that silently breaks. So the honest rule: the more third-party pieces your site depends on, the more a plan is necessary rather than upsold.",
       },
       { type: "h2", text: "What it costs" },
       {
         type: "p",
-        text: "NZ providers publishing 2026 pricing put maintenance plans in the $50–$300 per month band, depending on whether it's monitoring-only or includes actual work, and hosting at $20–$100 per month. Hosting is often bundled; sometimes it isn't, so ask. All figures NZD, excluding GST — the sourcing is in [annual website maintenance costs in NZ](/blogs/annual-website-maintenance-costs-nz).",
+        text: "NZ providers publishing 2026 pricing put maintenance plans in the $50–$300 per month band, depending on whether it's monitoring-only or includes actual work, and hosting at $20–$100 per month. Hosting is often bundled; sometimes it isn't, so ask. All figures NZD, excluding GST: the sourcing is in [annual website maintenance costs in NZ](/blogs/annual-website-maintenance-costs-nz).",
       },
       {
         type: "p",
@@ -8674,7 +8674,7 @@ PEOPLE
       { type: "h2", text: "When to skip it — genuinely" },
       {
         type: "p",
-        text: "If you have a small brochure site, no logins, no payments, no plugin sprawl, sitting on managed hosting that handles platform updates — a monthly plan is money you could spend on something that grows the business. Keep a backup, keep the SSL renewing automatically, and check the site loads once a month.",
+        text: "If you have a small brochure site, no logins, no payments, no plugin sprawl, sitting on managed hosting that handles platform updates: a monthly plan is money you could spend on something that grows the business. Keep a backup, keep the SSL renewing automatically, and check the site loads once a month.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
@@ -8685,7 +8685,7 @@ PEOPLE
       { type: "h3", text: "What happens if I don't maintain my website?" },
       {
         type: "p",
-        text: "Usually nothing, until suddenly something. Unpatched plugins are the most common route into a small business site, and the failure mode is a hacked site or a broken one — often noticed by a customer rather than by you. Static sites with no plugins carry far less of this risk.",
+        text: "Usually nothing, until suddenly something. Unpatched plugins are the most common route into a small business site, and the failure mode is a hacked site or a broken one, often noticed by a customer rather than by you. Static sites with no plugins carry far less of this risk.",
       },
       { type: "h3", text: "Is website maintenance really necessary for a small business?" },
       {
@@ -8700,12 +8700,12 @@ PEOPLE
       { type: "h3", text: "Can I do website maintenance myself?" },
       {
         type: "p",
-        text: "Some of it — running updates, checking the site loads, confirming backups exist. What's harder to do yourself is knowing when an update will break something, and having a way back when it does. [Keeping a website secure without a developer](/blogs/keep-website-secure-without-developer) covers the part you can handle.",
+        text: "Some of it: running updates, checking the site loads, confirming backups exist. What's harder to do yourself is knowing when an update will break something, and having a way back when it does. [Keeping a website secure without a developer](/blogs/keep-website-secure-without-developer) covers the part you can handle.",
       },
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Work out what your site is built on and what it would cost you to lose for a day. Those two answers decide this, not a sales page. Tell me both and I'll give you a straight answer — including “you don't need one”. [Get in touch](/contact), or look at [what a plan actually covers](/services/website-maintenance) if you've already decided you want one.",
+        text: "Work out what your site is built on and what it would cost you to lose for a day. Those two answers decide this, not a sales page. Tell me both and I'll give you a straight answer, including “you don't need one”. [Get in touch](/contact), or look at [what a plan actually covers](/services/website-maintenance) if you've already decided you want one.",
       },
     ],
   },
@@ -8714,7 +8714,7 @@ PEOPLE
     slug: "how-often-website-backup",
     title: "How Often Should a Website Be Backed Up?",
     excerpt:
-      "Daily for anything that changes or takes payments, weekly for a static brochure site. What matters more is where backups live and whether they work.",
+      "Daily for anything that changes or takes payments, weekly for a static brochure site. More important is where backups live and whether they work.",
     coverImage:
       "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&h=450&fit=crop",
     category: "Web Development",
@@ -8728,17 +8728,17 @@ PEOPLE
     content: [
       {
         type: "p",
-        text: "Short post, because the answer is short — and because the frequency question distracts from the two that actually matter.",
+        text: "Short post, because the answer is short, and because the frequency question distracts from the two that actually matter.",
       },
       { type: "h2", text: "The short answer" },
       {
         type: "list",
         items: [
-          "**Daily** — if the site takes orders, bookings, payments, or has user accounts. Losing a day means losing real transactions.",
-          "**Weekly** — for a brochure site that changes occasionally.",
-          "**Before every change** — always, regardless of schedule. Updates and edits are when things break.",
-          "**Kept somewhere other than the website's own server** — a backup sitting on the same server as the site isn't a backup.",
-          "**Tested at least once** — an untested backup is a hope, not a safeguard.",
+          "**Daily**: if the site takes orders, bookings, payments, or has user accounts. Losing a day means losing real transactions.",
+          "**Weekly**: for a brochure site that changes occasionally.",
+          "**Before every change**: always, regardless of schedule. Updates and edits are when things break.",
+          "**Kept somewhere other than the website's own server**: a backup sitting on the same server as the site isn't a backup.",
+          "**Tested at least once**: an untested backup is a hope, not a safeguard.",
         ],
       },
       {
@@ -8748,7 +8748,7 @@ PEOPLE
       { type: "h2", text: "The real question: how much work can you afford to lose?" },
       {
         type: "p",
-        text: "Backup frequency is just this question in disguise. If your site is backed up weekly and it fails on day six, you lose six days. For a brochure site, that's a couple of text edits — annoying. For a store, that's six days of orders — a different conversation entirely. So set the frequency by what accumulates, not by what feels responsible.",
+        text: "Backup frequency is just this question in disguise. If your site is backed up weekly and it fails on day six, you lose six days. For a brochure site, that's a couple of text edits: annoying. For a store, that's six days of orders: a different conversation entirely. So set the frequency by what accumulates, not by what feels responsible.",
       },
       { type: "h2", text: "Where backups live matters more than how often they run" },
       {
@@ -8765,12 +8765,12 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Off-server backups — a separate cloud location, or a different provider — cover all three. Ask your host where backups are stored. If the answer is “on the server”, that's worth fixing.",
+        text: "Off-server backups (a separate cloud location, or a different provider) cover all three. Ask your host where backups are stored. If the answer is “on the server”, that's worth fixing.",
       },
       { type: "h2", text: "The untested backup problem" },
       {
         type: "p",
-        text: "This is the failure people don't see coming. Backups run for two years, everyone assumes they're fine, then the day comes and the restore doesn't work — the database wasn't included, or the files are corrupt, or nobody knows the restore process.",
+        text: "This is the failure people don't see coming. Backups run for two years, everyone assumes they're fine, then the day comes and the restore doesn't work: the database wasn't included, or the files are corrupt, or nobody knows the restore process.",
       },
       {
         type: "p",
@@ -8784,15 +8784,15 @@ PEOPLE
       {
         type: "list",
         items: [
-          "**Your host** — many managed hosts run automatic backups. Check the retention period; some keep only a few days.",
-          "**Your maintenance plan** — if you have one, backups should be listed in it. If they aren't, they may not be happening.",
-          "**You** — if neither of the above, it's you, and it's probably not happening.",
+          "**Your host**: many managed hosts run automatic backups. Check the retention period; some keep only a few days.",
+          "**Your maintenance plan**: if you have one, backups should be listed in it. If they aren't, they may not be happening.",
+          "**You**: if neither of the above, it's you, and it's probably not happening.",
         ],
       },
       { type: "h2", text: "When you can be relaxed about it" },
       {
         type: "p",
-        text: "A five-page static site with no database, no forms storing data, and content you have copies of elsewhere is nearly self-backing — you could rebuild it from your own files. Weekly host backups are plenty. Don't pay for a daily backup service for a site that changes twice a year.",
+        text: "A five-page static site with no database, no forms storing data, and content you have copies of elsewhere is nearly self-backing. You could rebuild it from your own files. Weekly host backups are plenty. Don't pay for a daily backup service for a site that changes twice a year.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "How often should I back up my website?" },
@@ -8803,7 +8803,7 @@ PEOPLE
       { type: "h3", text: "Where should website backups be stored?" },
       {
         type: "p",
-        text: "Somewhere other than the site's own server — a separate cloud location or provider. Same-server backups don't survive a server failure or an account suspension.",
+        text: "Somewhere other than the site's own server: a separate cloud location or provider. Same-server backups don't survive a server failure or an account suspension.",
       },
       { type: "h3", text: "Does my hosting company back up my website?" },
       {
@@ -8818,7 +8818,7 @@ PEOPLE
       { type: "h3", text: "How long should backups be kept?" },
       {
         type: "p",
-        text: "Long enough to cover a problem you didn't notice immediately. Thirty days is a reasonable default — some issues aren't spotted for weeks, and a three-day retention window is useless by then.",
+        text: "Long enough to cover a problem you didn't notice immediately. Thirty days is a reasonable default: some issues aren't spotted for weeks, and a three-day retention window is useless by then.",
       },
       { type: "h2", text: "Where to start" },
       {
@@ -8855,24 +8855,24 @@ PEOPLE
       { type: "h2", text: "What you're actually renting" },
       {
         type: "p",
-        text: "Your website is a pile of files and, usually, a database. Those need to sit on a computer that's connected to the internet permanently, so that when someone types your address, something answers. That computer is the host. That's genuinely it — the rest is variations on how much of that computer is yours and who looks after it.",
+        text: "Your website is a pile of files and, usually, a database. Those need to sit on a computer that's connected to the internet permanently, so that when someone types your address, something answers. That computer is the host. That's it: the rest is variations on how much of that computer is yours and who looks after it.",
       },
       { type: "h2", text: "The four types, briefly" },
       {
         type: "p",
-        text: "**Shared hosting** — your site sits on a machine with many others. The cheapest tier, sitting at or below the floor of the band below. Fine for a small brochure site. The downside is neighbours: a busy site on the same machine can slow yours.",
+        text: "**Shared hosting**: your site sits on a machine with many others. The cheapest tier, sitting at or below the floor of the band below. Fine for a small brochure site. The downside is neighbours: a busy site on the same machine can slow yours.",
       },
       {
         type: "p",
-        text: "**Managed hosting** — shared or dedicated resources, but the host handles updates, security and backups. Usually the right answer for a small business that doesn't want to think about it.",
+        text: "**Managed hosting**: shared or dedicated resources, but the host handles updates, security and backups. Usually the right answer for a small business that doesn't want to think about it.",
       },
       {
         type: "p",
-        text: "**VPS or cloud** — a defined slice of a machine, yours alone. More control, more responsibility, and a price that scales with the resources you reserve rather than sitting in a fixed band. Right when the site outgrows shared hosting or needs specific configuration.",
+        text: "**VPS or cloud**: a defined slice of a machine, yours alone. More control, more responsibility, and a price that scales with the resources you reserve rather than sitting in a fixed band. Right when the site outgrows shared hosting or needs specific configuration.",
       },
       {
         type: "p",
-        text: "**Platform hosting** — Shopify, Squarespace and Wix include hosting in the subscription. Simplest, and you don't choose it separately; it comes with the platform.",
+        text: "**Platform hosting**: Shopify, Squarespace and Wix include hosting in the subscription. Simplest, and you don't choose it separately; it comes with the platform.",
       },
       {
         type: "p",
@@ -8898,16 +8898,16 @@ PEOPLE
       { type: "h2", text: "The ownership trap" },
       {
         type: "p",
-        text: "Plenty of developers host client sites under their own account and bill it on. It's convenient, and it's fine — until you want to leave, they stop responding, or they close the business. Then your site lives somewhere you can't reach.",
+        text: "Plenty of developers host client sites under their own account and bill it on. It's convenient, and it's fine, until you want to leave, they stop responding, or they close the business. Then your site lives somewhere you can't reach.",
       },
       {
         type: "p",
-        text: "Register the hosting account yourself, in your name, with your card, and give your developer access. That's the whole fix. It takes ten minutes at the start versus weeks of recovery later — [taking over a website from another developer](/blogs/take-over-existing-website-developer) is what the recovery looks like.",
+        text: "Register the hosting account yourself, in your name, with your card, and give your developer access. That's the whole fix. It takes ten minutes at the start versus weeks of recovery later: [taking over a website from another developer](/blogs/take-over-existing-website-developer) is what the recovery looks like.",
       },
       { type: "h2", text: "When you don't need to choose at all" },
       {
         type: "p",
-        text: "If you're on Shopify, Squarespace or Wix, hosting is bundled — there's nothing to pick and no benefit to overthinking it. And if your developer recommends a specific host for good technical reasons, that's often worth following, as long as the account is in your name.",
+        text: "If you're on Shopify, Squarespace or Wix, hosting is bundled. There's nothing to pick and no benefit to overthinking it. And if your developer recommends a specific host for good technical reasons, that's often worth following, as long as the account is in your name.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "What's the difference between a domain and hosting?" },
@@ -8938,7 +8938,7 @@ PEOPLE
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Log in to your hosting account today. If you can't, or it isn't in your name, fix that before you worry about which tier you're on — it's the difference between a bad month and a lost website. [Get in touch](/contact) if you want a second opinion on the setup you've got.",
+        text: "Log in to your hosting account today. If you can't, or it isn't in your name, fix that before you worry about which tier you're on. It's the difference between a bad month and a lost website. [Get in touch](/contact) if you want a second opinion on the setup you've got.",
       },
     ],
   },
@@ -8961,7 +8961,7 @@ PEOPLE
     content: [
       {
         type: "p",
-        text: "Most small business sites aren't targeted deliberately. They're found by automated scans looking for known, unpatched weaknesses — which is good news, because the fixes are boring and you can do most of them yourself.",
+        text: "Most small business sites aren't targeted deliberately. They're found by automated scans looking for known, unpatched weaknesses, which is good news, because the fixes are boring and you can do most of them yourself.",
       },
       { type: "h2", text: "The short answer" },
       {
@@ -8971,11 +8971,11 @@ PEOPLE
       {
         type: "list",
         items: [
-          "**Keep everything updated** — platform, plugins, themes. Unpatched software is how most sites get compromised.",
+          "**Keep everything updated**: platform, plugins, themes. Unpatched software is how most sites get compromised.",
           "**Use strong, unique passwords** and turn on two-factor authentication on hosting, CMS and domain accounts.",
-          "**Remove what you don't use** — every unused plugin, theme and old admin account is a door you're not watching.",
+          "**Remove what you don't use**: every unused plugin, theme and old admin account is a door you're not watching.",
           "**Keep the SSL certificate valid** so the site doesn't warn visitors away.",
-          "**Keep working, off-server backups** — the thing that turns a disaster into an afternoon.",
+          "**Keep working, off-server backups**: the thing that turns a disaster into an afternoon.",
           "**Limit who has admin access**, and remove people when they leave.",
         ],
       },
@@ -8990,7 +8990,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Your site isn't chosen. It's found. Which means the defence isn't cleverness — it's not being one of the unpatched ones. Set updates to automatic where your platform allows it, and where it doesn't, put a monthly reminder in your calendar. That single habit prevents most of what happens to small business sites.",
+        text: "Your site isn't chosen. It's found. Which means the defence isn't cleverness. It's not being one of the unpatched ones. Set updates to automatic where your platform allows it, and where it doesn't, put a monthly reminder in your calendar. That single habit prevents most of what happens to small business sites.",
       },
       { type: "h2", text: "The passwords conversation, briefly" },
       {
@@ -8999,12 +8999,12 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Three accounts matter most: hosting, CMS admin, and your domain registrar. Unique passwords on each, stored in a password manager, with two-factor authentication turned on. The registrar is the one people forget, and it's the account that controls everything else — lose it and you lose the address itself.",
+        text: "Three accounts matter most: hosting, CMS admin, and your domain registrar. Unique passwords on each, stored in a password manager, with two-factor authentication turned on. The registrar is the one people forget, and it's the account that controls everything else: lose it and you lose the address itself.",
       },
       { type: "h2", text: "Delete what you're not using" },
       {
         type: "p",
-        text: "Every plugin, theme and admin account you don't need is surface area. The old developer's admin login from two years ago. The three plugins you trialled and abandoned. The theme you switched away from but never removed — still installed, still unpatched, still exploitable. Deleting things is the cheapest security work there is.",
+        text: "Every plugin, theme and admin account you don't need is surface area. The old developer's admin login from two years ago. The three plugins you trialled and abandoned. The theme you switched away from but never removed: still installed, still unpatched, still exploitable. Deleting things is the cheapest security work there is.",
       },
       { type: "h2", text: "What actually needs someone technical" },
       {
@@ -9013,12 +9013,12 @@ PEOPLE
       },
       {
         type: "p",
-        text: "**Server-level configuration** — firewall rules, permissions, anything below the CMS. If it isn't a setting in your admin panel, it isn't your job.",
+        text: "**Server-level configuration**: firewall rules, permissions, anything below the CMS. If it isn't a setting in your admin panel, it isn't your job.",
       },
       { type: "h2", text: "When you're already fine" },
       {
         type: "p",
-        text: "If your site is a small static build with no CMS, no plugins, no logins and no database, sitting on managed hosting — there's very little to secure and very little to attack. Keep the SSL valid, keep the accounts locked down, and get on with running your business. Not every site needs a security posture.",
+        text: "If your site is a small static build with no CMS, no plugins, no logins and no database, sitting on managed hosting. There's very little to secure and very little to attack. Keep the SSL valid, keep the accounts locked down, and get on with running your business. Not every site needs a security posture.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
@@ -9034,17 +9034,17 @@ PEOPLE
       { type: "h3", text: "Do I need a security plugin?" },
       {
         type: "p",
-        text: "On a plugin-based platform they can help — but they don't substitute for updates, strong passwords and backups. A security plugin on an unpatched site is a lock on an open window.",
+        text: "On a plugin-based platform they can help, but they don't substitute for updates, strong passwords and backups. A security plugin on an unpatched site is a lock on an open window.",
       },
       { type: "h3", text: "What do I do if my website is already hacked?" },
       {
         type: "p",
-        text: "Get help. Cleaning a compromised site properly means finding the entry point, not just restoring a backup — restore without closing the hole and it happens again. [What to do when your website goes down](/blogs/website-down-what-to-do) covers the first hour.",
+        text: "Get help. Cleaning a compromised site properly means finding the entry point, not just restoring a backup: restore without closing the hole and it happens again. [What to do when your website goes down](/blogs/website-down-what-to-do) covers the first hour.",
       },
       { type: "h3", text: "Is WordPress less secure than a custom site?" },
       {
         type: "p",
-        text: "Not inherently — but it has far more third-party plugins, which means more code from more authors to keep patched. The risk is the maintenance burden, not the platform. [Whether you need a maintenance plan](/blogs/do-i-need-a-maintenance-plan) turns largely on this.",
+        text: "Not inherently, but it has far more third-party plugins, which means more code from more authors to keep patched. The risk is the maintenance burden, not the platform. [Whether you need a maintenance plan](/blogs/do-i-need-a-maintenance-plan) turns largely on this.",
       },
       { type: "h3", text: "How often should I check my website's security?" },
       {
@@ -9054,7 +9054,7 @@ PEOPLE
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "Do the ten-minute check this week rather than planning a bigger one you won't do. If you want a second pair of eyes, send me the address and I'll tell you what's visible from outside — including that there's nothing to worry about, if that's the case. [Get in touch](/contact).",
+        text: "Do the ten-minute check this week rather than planning a bigger one you won't do. If you want a second pair of eyes, send me the address and I'll tell you what's visible from outside, including that there's nothing to worry about, if that's the case. [Get in touch](/contact).",
       },
     ],
   },
@@ -9087,9 +9087,9 @@ PEOPLE
         type: "list",
         items: [
           "**Confirm it's actually down for everyone**, not just you. Use an “is it down” checker, or your phone on mobile data.",
-          "**Check your email** — for a suspended hosting account, an expired domain, or a failed payment. This causes more outages than anything technical.",
-          "**Check your hosting provider's status page** — if their infrastructure is down, it isn't your site and you can stop looking.",
-          "**Ask what changed** — an update, a plugin, an edit, a DNS change in the last 24 hours. Recent change is the most likely culprit.",
+          "**Check your email**: for a suspended hosting account, an expired domain, or a failed payment. This causes more outages than anything technical.",
+          "**Check your hosting provider's status page**: if their infrastructure is down, it isn't your site and you can stop looking.",
+          "**Ask what changed**: an update, a plugin, an edit, a DNS change in the last 24 hours. Recent change is the most likely culprit.",
           "**Contact your host, then your developer.**",
         ],
       },
@@ -9100,7 +9100,7 @@ PEOPLE
       { type: "h2", text: "The two that catch people out" },
       {
         type: "p",
-        text: "**An expired domain.** The renewal email went to an address you no longer check, or the card on file expired. The site vanishes with no warning and no error that explains itself. Check your registrar first — it's a five-minute fix and it's embarrassingly common.",
+        text: "**An expired domain.** The renewal email went to an address you no longer check, or the card on file expired. The site vanishes with no warning and no error that explains itself. Check your registrar first. It's a five-minute fix and it's embarrassingly common.",
       },
       {
         type: "p",
@@ -9114,12 +9114,12 @@ PEOPLE
       {
         type: "list",
         items: [
-          "**“This site can't be reached” or a DNS error** — usually domain or DNS, not the site itself",
-          "**500 error** — the server reached your site and something in it broke. Often a recent update or plugin",
-          "**403 forbidden** — permissions, or a security tool blocking access",
-          "**Account suspended page** — billing, almost always",
-          "**Site loads but looks broken** — usually not down at all; a CSS or asset issue, often after an update",
-          "**Security warning instead of the site** — an expired SSL certificate, or the site has been flagged",
+          "**“This site can't be reached” or a DNS error**: usually domain or DNS, not the site itself",
+          "**500 error**: the server reached your site and something in it broke. Often a recent update or plugin",
+          "**403 forbidden**: permissions, or a security tool blocking access",
+          "**Account suspended page**: billing, almost always",
+          "**Site loads but looks broken**: usually not down at all; a CSS or asset issue, often after an update",
+          "**Security warning instead of the site**: an expired SSL certificate, or the site has been flagged",
         ],
       },
       { type: "h2", text: "Who to call, in what order" },
@@ -9133,7 +9133,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "**Your domain registrar** if the domain has lapsed — sometimes a different company from your host, which is why people forget it exists.",
+        text: "**Your domain registrar** if the domain has lapsed, sometimes a different company from your host, which is why people forget it exists.",
       },
       {
         type: "p",
@@ -9145,7 +9145,7 @@ PEOPLE
         items: [
           "Turn on auto-renew for domain and hosting, with a card that isn't about to expire",
           "Point billing notices at an address you actually read",
-          "Set up uptime monitoring — free tools will email you when the site stops responding, so you find out before a customer does",
+          "Set up uptime monitoring: free tools will email you when the site stops responding, so you find out before a customer does",
           "Note what caused it. Outages repeat when nobody writes down why.",
         ],
       },
@@ -9183,7 +9183,7 @@ PEOPLE
       { type: "h2", text: "Where to start" },
       {
         type: "p",
-        text: "If the site is down right now, check your email and your registrar before anything else — that's where most of these end. If you've done that and it's still dark, send me the address and what you've already checked. [Get in touch](/contact).",
+        text: "If the site is down right now, check your email and your registrar before anything else. That's where most of these end. If you've done that and it's still dark, send me the address and what you've already checked. [Get in touch](/contact).",
       },
     ],
   },

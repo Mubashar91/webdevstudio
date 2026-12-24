@@ -1,9 +1,10 @@
 import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
-import { Blogs as BlogsSection } from "@/components/Blogs";
+import { BlogArchive } from "@/components/BlogArchive";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 import { useSEO } from "@/hooks/use-seo";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { breadcrumbNodeFor, canonicalPath, pageGraph, routeMeta } from "@/lib/seo";
 import { POSTS_BY_NEWEST } from "@/data/blog-index";
 
@@ -22,8 +23,8 @@ const Blogs = () => {
         description: "Articles on React, TypeScript, and MERN stack development.",
         url: canonicalPath("/blogs"),
         publisher: { "@id": `${canonicalPath("/")}#organization` },
-        // Same order the page renders in, so the graph and the visible list
-        // describe the same sequence.
+        // Newest first, like the visible list (which also pulls one featured
+        // post out to the top).
         blogPost: POSTS_BY_NEWEST.map((post) => ({
           "@type": "BlogPosting",
           "@id": `${canonicalPath(`/blogs/${post.slug}`)}#article`,
@@ -56,8 +57,9 @@ const Blogs = () => {
           highlight="Hiring Guides"
           description="Practical guides on website costs, hiring a developer, and getting more from your business website."
           breadcrumbs={[{ label: "Blog" }]}
+          containerClassName={NAV_ALIGNED}
         />
-        <BlogsSection compactHeader aboveFold />
+        <BlogArchive />
         <CTA />
       </main>
       <Footer />

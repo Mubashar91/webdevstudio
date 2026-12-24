@@ -45,6 +45,37 @@ export const POSTS_BY_NEWEST: BlogMeta[] = [...BLOG_INDEX].sort(
   (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
 );
 
+/**
+ * The filters on /blogs. A post's own `category` is what its badge shows;
+ * a topic groups categories too small to be worth a filter of their own.
+ *
+ * A category missing from every topic still appears under "All", but under no
+ * filter, so add new categories here.
+ */
+export const BLOG_TOPICS: { id: string; label: string; categories: string[] }[] = [
+  { id: "pricing", label: "Pricing", categories: ["Pricing"] },
+  { id: "hiring", label: "Hiring", categories: ["Hiring"] },
+  { id: "web-development", label: "Web Development", categories: ["Web Development"] },
+  { id: "business", label: "Business", categories: ["Business", "SEO"] },
+  { id: "technical", label: "Technical", categories: ["React", "TypeScript", "MERN"] },
+];
+
+/** Posts written for developers rather than for business owners. */
+export function isTechnicalPost(post: Pick<BlogPost, "category">): boolean {
+  return BLOG_TOPICS.some(
+    (topic) => topic.id === "technical" && topic.categories.includes(post.category)
+  );
+}
+
+/**
+ * The large post that opens /blogs. Chosen by hand because the newest post is
+ * often a narrow one; change the slug to feature another. Falls back to the
+ * newest post if the slug no longer exists.
+ */
+const FEATURED_SLUG = "business-website-cost-2026";
+export const FEATURED_POST: BlogMeta =
+  POSTS_BY_NEWEST.find((post) => post.slug === FEATURED_SLUG) ?? POSTS_BY_NEWEST[0];
+
 export function findBlogMeta(slug: string): BlogMeta | undefined {
   return BLOG_INDEX.find((post) => post.slug === slug);
 }

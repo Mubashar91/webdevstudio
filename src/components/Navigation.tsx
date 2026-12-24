@@ -14,6 +14,15 @@ const navLinks = [
 ];
 const contactPath = "/contact";
 
+/**
+ * "page" on the link's own page, "true" on a page beneath it, so an article
+ * keeps Blog highlighted without claiming to be the blog listing.
+ */
+const currentState = (pathname: string, to: string) => {
+  if (pathname === to) return "page";
+  return to !== "/" && pathname.startsWith(`${to}/`) ? "true" : undefined;
+};
+
 export const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -66,10 +75,10 @@ export const Navigation = () => {
                 <Link
                   key={to}
                   to={to}
-                  aria-current={pathname === to ? "page" : undefined}
+                  aria-current={currentState(pathname, to)}
                   className={`flex min-h-10 items-center rounded-sm px-2.5 text-sm font-semibold transition-colors lg:px-3
                     ${onHero ? "focus-visible:ring-offset-surface-deep" : ""}
-                    ${pathname === to ? `${activeColor} underline decoration-2 underline-offset-8` : inactiveColor}`}
+                    ${currentState(pathname, to) ? `${activeColor} underline decoration-2 underline-offset-8` : inactiveColor}`}
                 >
                   {label}
                 </Link>
@@ -106,10 +115,10 @@ export const Navigation = () => {
                   <Link
                     key={to}
                     to={to}
-                    aria-current={pathname === to ? "page" : undefined}
+                    aria-current={currentState(pathname, to)}
                     onClick={() => setOpen(false)}
                     className={`flex min-h-11 items-center rounded-lg px-4 text-sm font-semibold transition-colors
-                      ${pathname === to ? "bg-primary/10 text-primary" : "hover:bg-muted hover:text-primary"}`}
+                      ${currentState(pathname, to) ? "bg-primary/10 text-primary" : "hover:bg-muted hover:text-primary"}`}
                   >
                     {label}
                   </Link>
