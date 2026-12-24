@@ -10,6 +10,7 @@ import { Services as ServicesSection } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { Pricing } from "@/components/Pricing";
 import { CYPRUS_EUR_FROM, SERVICE_PACKAGES } from "@/lib/site.config.mjs";
 import { mkNailsBeauty } from "@/data/case-studies/mk-nails-beauty";
@@ -113,7 +114,7 @@ const WebDevelopmentCyprus = () => {
           footnote="Working remotely from Pakistan, with a 2–3 hour time difference from Cyprus."
         />
         <section aria-labelledby="cyprus-offer" className="py-12 md:py-16 border-b border-border/40">
-          <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+          <div className={`${NAV_ALIGNED} grid lg:grid-cols-2 gap-10 lg:gap-14 items-start`}>
             <div>
               <p className="text-sm font-semibold text-primary mb-3">A website for your Cyprus business</p>
               <h2 id="cyprus-offer" className="text-2xl md:text-3xl font-bold mb-4">

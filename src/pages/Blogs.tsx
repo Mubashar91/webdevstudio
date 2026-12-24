@@ -4,7 +4,6 @@ import { BlogArchive } from "@/components/BlogArchive";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
 import { useSEO } from "@/hooks/use-seo";
-import { NAV_ALIGNED } from "@/lib/layout";
 import { breadcrumbNodeFor, canonicalPath, pageGraph, routeMeta } from "@/lib/seo";
 import { POSTS_BY_NEWEST } from "@/data/blog-index";
 
@@ -57,7 +56,6 @@ const Blogs = () => {
           highlight="Hiring Guides"
           description="Practical guides on website costs, hiring a developer, and getting more from your business website."
           breadcrumbs={[{ label: "Blog" }]}
-          containerClassName={NAV_ALIGNED}
         />
         <BlogArchive />
         <CTA />

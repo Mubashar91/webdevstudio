@@ -698,7 +698,7 @@ export const ROUTES = [
     // likely name searches, so the name leads and the title says what he does.
     title: "Muhammad Mubashar Shahzad — Web Developer for NZ & Cyprus",
     description:
-      "Muhammad Mubashar Shahzad runs WebDevStudio: 5+ years building websites and web apps for small businesses in New Zealand and Cyprus. Fixed prices, remote, direct contact.",
+      "Muhammad Mubashar Shahzad runs WebDevStudio: fixed-price websites and web apps for small businesses in New Zealand and Cyprus. 5+ years building for the web.",
   },
   {
     path: "/blogs",

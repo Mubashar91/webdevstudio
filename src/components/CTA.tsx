@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, MessageSquare, Sparkles, CheckCircle2, Clock, RefreshCw, Zap, DollarSign } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { contactAbout } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
 
 /**
  * "Unlimited revisions" was removed from both lists on 2026-08-11.
@@ -38,13 +40,13 @@ export const CTA = () => {
 
   return (
     <section className="relative overflow-hidden bg-surface-deep py-32">
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
-        <div className={`max-w-6xl mx-auto transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
-          <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
+        <div className={`transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
+          <div className="flex flex-col lg:flex-row items-center gap-16 xl:gap-24">
 
             {/* Left */}
             <div className="flex-1 text-center lg:text-left">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 text-white leading-[1.06] tracking-tight">
+              <h2 className="text-balance text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 text-white leading-[1.06] tracking-tight">
                 Ready to Build <span className="text-white/85">Something Great?</span>
               </h2>
 
@@ -69,7 +71,7 @@ export const CTA = () => {
                   size="lg"
                   className="h-14 gap-2.5 rounded-lg bg-deep-accent px-8 font-bold text-slate-950 shadow-none hover:bg-deep-accent/90 focus-visible:ring-offset-surface-deep"
                 >
-                  <Link to="/contact">
+                  <Link to="/contact" state={contactAbout("call")}>
                     <Calendar aria-hidden="true" className="size-5" />
                     Schedule a Call
                   </Link>

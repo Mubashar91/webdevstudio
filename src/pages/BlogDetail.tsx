@@ -15,8 +15,9 @@ import {
   withBrand,
 } from "@/lib/seo";
 import { faqsOf, findBlogPost, readTimeOf, relatedPosts, wordCountOf } from "@/data/blogs";
-import { isTechnicalPost } from "@/data/blog-index";
+import { closingOfferFor, enquiryForLink, type ClosingOffer } from "@/data/closing-offers";
 import { headingIds } from "@/lib/article-headings";
+import { contactAbout } from "@/lib/enquiry";
 import { NAV_ALIGNED } from "@/lib/layout";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 // schemaImage for <head> (og:image, BlogPosting.image) and optimizedImage for
@@ -39,7 +40,7 @@ const INLINE = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
 const INLINE_LINK =
   "text-primary font-medium underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
 
-function renderInline(text: string): ReactNode[] {
+function renderInline(text: string, offer: ClosingOffer): ReactNode[] {
   return text.split(INLINE).filter(Boolean).map((part, i) => {
     const bold = /^\*\*([^*]+)\*\*$/.exec(part);
     if (bold) {
@@ -56,7 +57,12 @@ function renderInline(text: string): ReactNode[] {
       // Internal paths go through the router so navigation stays client-side;
       // anything else is treated as external and opened safely.
       return href.startsWith("/") ? (
-        <Link key={i} to={href} className={INLINE_LINK}>
+        <Link
+          key={i}
+          to={href}
+          state={href === "/contact" ? contactAbout(enquiryForLink(label, offer)) : undefined}
+          className={INLINE_LINK}
+        >
           {label}
         </Link>
       ) : (
@@ -78,24 +84,6 @@ function renderInline(text: string): ReactNode[] {
 
 /** Hides the cover on phones without downloading it there. */
 const EMPTY_IMAGE = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-
-/**
- * Closing offer. Most posts are read by business owners deciding what a site
- * should cost; the three code tutorials are read by developers, and a "quote
- * for your website" makes no sense at the end of those.
- */
-const CLOSING_OFFER = {
-  business: {
-    heading: "Want a fixed quote for your website?",
-    text: "Tell me what you need. You get a fixed scope and a written quote before any work starts.",
-    button: "Get a fixed quote",
-  },
-  technical: {
-    heading: "Working on a React or MERN project?",
-    text: "Tell me what you're building. You get a fixed scope and a written quote before any work starts.",
-    button: "Get in touch",
-  },
-};
 
 const BlogDetail = () => {
   const { slug } = useParams();
@@ -196,7 +184,7 @@ const BlogDetail = () => {
     );
   }
 
-  const offer = CLOSING_OFFER[isTechnicalPost(post) ? "technical" : "business"];
+  const offer = closingOfferFor(post);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -304,7 +292,9 @@ const BlogDetail = () => {
                     {post.serviceCta.text}
                   </p>
                   <Button asChild className="h-11 rounded-xl font-bold flex-shrink-0">
-                    <Link to={post.serviceCta.href}>{post.serviceCta.label}</Link>
+                    <Link to={post.serviceCta.href} state={contactAbout(post.serviceCta.enquiry)}>
+                      {post.serviceCta.label}
+                    </Link>
                   </Button>
                 </div>
               )}
@@ -338,7 +328,7 @@ const BlogDetail = () => {
                     case "p":
                       return (
                         <p key={i} className="text-base md:text-lg md:leading-relaxed text-foreground/90 leading-relaxed mb-5">
-                          {renderInline(block.text)}
+                          {renderInline(block.text, offer)}
                         </p>
                       );
                     case "list":
@@ -350,7 +340,7 @@ const BlogDetail = () => {
                                 aria-hidden="true"
                                 className="mt-2.5 md:mt-3 h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0"
                               />
-                              <span>{renderInline(item)}</span>
+                              <span>{renderInline(item, offer)}</span>
                             </li>
                           ))}
                         </ul>
@@ -403,7 +393,7 @@ const BlogDetail = () => {
                                               : "text-foreground/90"
                                           }`}
                                       >
-                                        {renderInline(cell)}
+                                        {renderInline(cell, offer)}
                                       </td>
                                     ))}
                                   </tr>
@@ -438,23 +428,29 @@ const BlogDetail = () => {
                 })}
               </div>
 
-              {/* The closing offer, with the links from every article to the
-                  commercial pages that an audit found missing. No prices here: this
-                  renders on every post, and a USD figure would break the EUR-only
-                  Cyprus articles. /services is the single source of truth. */}
+              {/* The closing offer, matched to the article (see closing-offers.ts),
+                  with the links from every article to the commercial pages that an
+                  audit found missing. */}
               <section className="mt-14 rounded-2xl bg-primary/[0.06] p-6 md:p-8">
                 <h2 className="mb-2 text-balance text-2xl font-extrabold">{offer.heading}</h2>
-                <p className="mb-6 text-foreground/90 leading-relaxed">{offer.text}</p>
-                <div className="flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center">
+                <p className="mb-6 text-foreground/90 leading-relaxed">
+                  {offer.text} I reply within 24 hours.
+                </p>
+                <div className="flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <Button asChild className="h-11 rounded-xl font-bold">
-                    <Link to="/contact">{offer.button}</Link>
+                    <Link to="/contact" state={contactAbout(offer.enquiry)}>
+                      {offer.button}
+                    </Link>
                   </Button>
-                  <Link to="/services" className={`inline-flex min-h-11 items-center text-sm ${INLINE_LINK}`}>
-                    See services and pricing
-                  </Link>
-                  <Link to="/projects" className={`inline-flex min-h-11 items-center text-sm ${INLINE_LINK}`}>
-                    See recent work
-                  </Link>
+                  {offer.links.map(({ label, to }) => (
+                    <Link
+                      key={to}
+                      to={to}
+                      className={`inline-flex min-h-11 items-center text-sm ${INLINE_LINK}`}
+                    >
+                      {label}
+                    </Link>
+                  ))}
                 </div>
               </section>
 

@@ -1,4 +1,5 @@
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 
 const techs = [
   { name: "React",      icon: "⚛️",  cat: "Frontend" },
@@ -22,7 +23,7 @@ export const TechStack = () => {
     <section className="py-24 md:py-32 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/2 to-transparent pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
         {/* Header */}
         <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <p className="text-xs md:text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground mb-3">

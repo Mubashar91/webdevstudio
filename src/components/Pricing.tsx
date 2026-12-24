@@ -6,6 +6,15 @@ import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import { SERVICE_PACKAGES } from "@/lib/seo";
 import { MAINTENANCE_PLANS } from "@/lib/site.config.mjs";
 import { STATIC_PROJECTS } from "@/data/projects";
+import { contactAbout, type Enquiry } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
+
+/** What the contact form opens on for each package. */
+const PACKAGE_ENQUIRY: Record<string, Enquiry> = {
+  landing: "website",
+  webapp: "webApp",
+  retainer: "maintenance",
+};
 
 /** Resolves a package's `proofSlug` against real case-study data — see the
  *  matching helper in components/Services.tsx for why this throws. */
@@ -64,7 +73,7 @@ export const Pricing = ({
       <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
       <div className="absolute top-0 right-1/4 w-[520px] h-[520px] bg-primary/4 rounded-full blur-[130px] pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
         {!compactHeader && (
           <div className={`text-center mb-14 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <div className="section-label mb-5">
@@ -115,7 +124,7 @@ export const Pricing = ({
           </tbody>
         </table>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-6">
           {SERVICE_PACKAGES.map((pkg, i) => (
             <div
               key={pkg.id}
@@ -195,7 +204,7 @@ export const Pricing = ({
                 className={`w-full h-11 font-bold rounded-xl gap-2 group mt-auto
                   ${pkg.featured ? "shadow-glow-sm" : ""}`}
               >
-                <Link to="/contact">
+                <Link to="/contact" state={contactAbout(PACKAGE_ENQUIRY[pkg.id])}>
                   Get a quote
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Link>

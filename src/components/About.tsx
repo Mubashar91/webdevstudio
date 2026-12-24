@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Briefcase, GraduationCap, Mail, Phone, MapPin, CheckCircle2, User, Calendar } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { CONTACT_EMAIL, TELEPHONE } from "@/lib/site.config.mjs";
 
 /**
@@ -77,7 +78,7 @@ export const About = ({ aboveFold = false }: AboutProps) => {
       <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-primary/6 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/6 rounded-full blur-[140px] pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
 
         {/* Header */}
         <div className={`text-center mb-20 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>

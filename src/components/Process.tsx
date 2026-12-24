@@ -1,5 +1,6 @@
 import { MessageSquare, Pencil, Code, Rocket, ArrowRight } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 
 // Two-tone accent system — alternates the site's primary and accent colors
 // instead of a different hue per step, to keep the palette disciplined.
@@ -52,7 +53,7 @@ export const Process = () => {
       <div className="absolute inset-0 dot-grid opacity-[0.15] pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-primary/4 rounded-full blur-[120px] pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
 
         {/* Header */}
         <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>

@@ -48,7 +48,10 @@ function validate(body) {
 
   if (name.length < 2 || name.length > 100) errors.push("name");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) errors.push("email");
-  if (description.length < 10 || description.length > 5000) errors.push("description");
+  // The free checks ask for "just your website address", and acme.nz is seven
+  // characters; the free quote review asks people to paste a whole quote.
+  // Contact.tsx gives the browser the same limits.
+  if (description.length < 4 || description.length > 20000) errors.push("description");
 
   return {
     errors,

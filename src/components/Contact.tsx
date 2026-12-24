@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,8 @@ import { Mail, MapPin, Phone, Send, MessageSquare, Clock, CheckCircle2 } from "l
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import { buildEnquiryMailto, submitRequirement } from "@/lib/api";
 import { trackEvent } from "@/lib/boot";
+import { ENQUIRIES, requestedEnquiry, type Enquiry } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { CONTACT_EMAIL, TELEPHONE } from "@/lib/site.config.mjs";
 
 const contactInfo = [
@@ -15,6 +18,18 @@ const contactInfo = [
   { icon: MapPin, label: "Location", value: "Mian Channu, Pakistan",        href: null,                                 iconBg: "bg-emerald-500/12", iconColor: "text-emerald-500", hoverBorder: "hover:border-emerald-500/40" },
   { icon: Clock,  label: "Response", value: "Within 24 hours",              href: null,                                 iconBg: "bg-amber-500/12",   iconColor: "text-amber-500",   hoverBorder: "hover:border-amber-500/40" },
 ];
+
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  enquiry: "website" as Enquiry,
+  description: "",
+  budget: "",
+  timeline: "",
+};
+
+/** Keep in step with validate() in api/contact.js, which has the final say. */
+const DETAILS_LENGTH = { min: 4, max: 20000 };
 
 interface ContactProps {
   compactHeader?: boolean;
@@ -28,14 +43,24 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
     threshold: 0.05,
     initialVisible: aboveFold,
   });
-  const [form, setForm] = useState({ name: "", email: "", projectType: "New website", description: "", budget: "", timeline: "" });
+  const [form, setForm] = useState(EMPTY_FORM);
   /** Honeypot value — always empty for real users. See the hidden field below. */
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState("");
 
+  // Opens on what the visitor clicked: "Get a free health check" lands on
+  // "Free website check". An effect, not the initial value, because the router
+  // keeps this state across a reload while the prerendered page always has the
+  // first choice selected, and hydration doesn't correct a <select>.
+  const requested = requestedEnquiry(useLocation().state);
+  useEffect(() => {
+    if (requested) setForm((current) => ({ ...current, enquiry: requested }));
+  }, [requested]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const projectType = ENQUIRIES[form.enquiry].label;
     try {
       setSubmitting(true);
       setResult("");
@@ -50,7 +75,7 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
       await submitRequirement({
         name: form.name,
         email: form.email,
-        projectType: form.projectType,
+        projectType,
         description: form.description,
         budget: form.budget || undefined,
         timeline: form.timeline || undefined,
@@ -62,25 +87,28 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
       // Mark `generate_lead` as a key event in GA4 → Admin → Events.
       trackEvent("generate_lead", {
         method: "form",
-        project_type: form.projectType,
+        project_type: projectType,
         has_budget: Boolean(form.budget),
         has_timeline: Boolean(form.timeline),
       });
 
       setResult("Thanks! Your message was sent successfully.");
       toast({ title: "Message sent!", description: "Thank you! I'll get back to you within 24 hours." });
-      setForm({ name: "", email: "", projectType: "New website", description: "", budget: "", timeline: "" });
+      setForm(EMPTY_FORM);
     } catch {
       // Tracked with a different `method` so a spike in mailto fallbacks shows
       // up as an endpoint problem rather than blending into healthy conversions.
-      trackEvent("generate_lead", { method: "mailto_fallback", project_type: form.projectType });
-      setResult("Something went wrong. I’ve opened your email app so you can send it directly.");
+      trackEvent("generate_lead", { method: "mailto_fallback", project_type: projectType });
+      // A mailto link does nothing when no email app is set up, or when the
+      // message is too long for one, so say where to send it by hand. The form
+      // isn't cleared here, so there is something to copy.
+      setResult(`Something went wrong. I’ve opened your email app so you can send it directly. If nothing opened, copy your message from the form and send it to ${CONTACT_EMAIL}.`);
       // Never drop a lead: hand the enquiry to the visitor's mail client
       // prefilled, rather than showing a dead-end error.
       window.location.href = buildEnquiryMailto({
         name: form.name,
         email: form.email,
-        projectType: form.projectType,
+        projectType,
         description: form.description,
         budget: form.budget || undefined,
         timeline: form.timeline || undefined,
@@ -107,7 +135,7 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
       <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/4 rounded-full blur-[140px] pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
 
         {/* Header */}
         {compactHeader && (
@@ -133,7 +161,7 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
           </div>
         )}
 
-        <div className="grid lg:grid-cols-5 gap-8 max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-5 gap-8">
 
           {/* Form */}
           <div className={`lg:col-span-3 transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
@@ -172,44 +200,30 @@ export const Contact = ({ compactHeader = false, aboveFold = false }: ContactPro
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="projectType" className="text-sm font-bold text-foreground/75">Project Type</label>
+                  <label htmlFor="projectType" className="text-sm font-bold text-foreground/75">What do you need?</label>
                   <select
                     id="projectType"
-                    value={form.projectType}
-                    onChange={e => setForm({ ...form, projectType: e.target.value })}
+                    value={form.enquiry}
+                    onChange={e => setForm({ ...form, enquiry: e.target.value as Enquiry })}
                     className={`${fieldClass} h-11 w-full border px-3 focus:outline-none focus:ring-1 focus:ring-primary`}
                   >
-                    {/* Named by what the buyer wants, not by the stack that
-                        delivers it. "MERN Application / Node.js Backend /
-                        React Frontend" asks a non-technical business owner to
-                        self-diagnose in a vocabulary they don't have, and the
-                        honest answer for most of them was none of the four.
-                        The value is free-form and goes straight into the
-                        enquiry email subject, so plain language reads better
-                        on both ends. "Not sure yet" is deliberate: it's the
-                        true answer for a first enquiry and removes the reason
-                        to abandon the form. */}
-                    {[
-                      "New website",
-                      "Web app or custom system",
-                      "Fix or improve an existing site",
-                      "Ongoing maintenance",
-                      "Not sure yet",
-                    ].map((label) => (
-                      <option key={label} value={label}>{label}</option>
+                    {Object.entries(ENQUIRIES).map(([key, { label }]) => (
+                      <option key={key} value={key}>{label}</option>
                     ))}
                   </select>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="description" className="text-sm font-bold text-foreground/75">Project Details</label>
+                  <label htmlFor="description" className="text-sm font-bold text-foreground/75">Details</label>
                   <Textarea
                     id="description"
                     value={form.description}
                     onChange={e => setForm({ ...form, description: e.target.value })}
-                    placeholder="Tell me about your project, goals, and requirements..."
+                    placeholder={ENQUIRIES[form.enquiry].prompt}
                     rows={5}
                     required
+                    minLength={DETAILS_LENGTH.min}
+                    maxLength={DETAILS_LENGTH.max}
                     className={`${fieldClass} resize-none`}
                   />
                 </div>

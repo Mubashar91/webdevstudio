@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs, type Crumb as Breadcrumb } from "@/components/Breadcrumbs";
+import { contactAbout, type Enquiry } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
 
 /**
  * Above-the-fold call to action.
@@ -19,6 +21,8 @@ import { Breadcrumbs, type Crumb as Breadcrumb } from "@/components/Breadcrumbs"
 interface PageHeaderCta {
   label: string;
   to: string;
+  /** For "/contact": what the form opens on. */
+  enquiry?: Enquiry;
   /** Short objection-defusing line beside the button. */
   note?: ReactNode;
 }
@@ -36,8 +40,6 @@ interface PageHeaderProps {
    */
   footnote?: ReactNode;
   cta?: PageHeaderCta;
-  /** Horizontal container. Must match the one the page's content uses. */
-  containerClassName?: string;
 }
 
 export const PageHeader = ({
@@ -47,13 +49,12 @@ export const PageHeader = ({
   breadcrumbs,
   footnote,
   cta,
-  containerClassName = "container mx-auto px-6",
 }: PageHeaderProps) => (
   <header className="relative overflow-hidden border-b border-border/40 bg-surface-alt">
     <div className="absolute inset-0 line-grid opacity-[0.35] pointer-events-none" />
     <div className="absolute -top-24 right-0 w-[480px] h-[480px] bg-primary/8 rounded-full blur-[120px] pointer-events-none" />
 
-    <div className={`${containerClassName} py-14 md:py-16 relative z-10`}>
+    <div className={`${NAV_ALIGNED} py-14 md:py-16 relative z-10`}>
       <Breadcrumbs items={breadcrumbs} className="mb-6" />
 
       <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 max-w-3xl">
@@ -82,7 +83,7 @@ export const PageHeader = ({
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </a>
             ) : (
-              <Link to={cta.to}>
+              <Link to={cta.to} state={contactAbout(cta.enquiry)}>
                 {cta.label}
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Link>

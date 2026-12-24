@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { BlogCard } from "@/components/BlogCard";
 import { Button } from "@/components/ui/button";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { POSTS_BY_NEWEST } from "@/data/blog-index";
 
 /** Homepage teaser. The full listing on /blogs is BlogArchive. */
@@ -17,7 +18,7 @@ export const Blogs = () => {
       <div className="absolute inset-0 bg-surface-alt pointer-events-none" />
       <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
           <div
             className={`text-center mb-16 transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"

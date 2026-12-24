@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { LucideIcon, HelpCircle } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import {
   Accordion,
   AccordionContent,
@@ -60,7 +61,7 @@ export const LocationHighlights = ({
         <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
         <div
           ref={valuesRef}
-          className={`container mx-auto px-6 relative z-10 transition-all duration-700 ${
+          className={`${NAV_ALIGNED} relative z-10 transition-all duration-700 ${
             valuesVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >

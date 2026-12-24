@@ -3,6 +3,8 @@ import { BarChart3, Code, Database, FileText, Globe, Zap, ArrowRight, Wrench, Ch
 import type { LucideIcon } from "lucide-react";
 import { MAINTENANCE_PLANS } from "@/lib/site.config.mjs";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { contactAbout } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { Link } from "react-router-dom";
 import { STATIC_PROJECTS } from "@/data/projects";
 
@@ -175,7 +177,7 @@ export const Services = ({
       <div className="absolute inset-0 dot-grid opacity-[0.15] pointer-events-none" />
       <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-primary/6 rounded-full blur-[160px] pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
 
         {/* Header */}
         {compactHeader && (
@@ -295,7 +297,7 @@ export const Services = ({
               size="lg"
               className="group h-13 flex-shrink-0 rounded-lg bg-deep-accent px-8 font-bold text-slate-950 shadow-none hover:bg-deep-accent/90 focus-visible:ring-offset-surface-deep"
             >
-              <Link to="/contact">
+              <Link to="/contact" state={contactAbout("webApp")}>
                 Start a Project
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1.5 transition-transform duration-200" />
               </Link>

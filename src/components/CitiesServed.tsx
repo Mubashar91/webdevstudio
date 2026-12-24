@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { contactAbout } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
 
 export interface CitiesServedProps {
   /** Eyebrow label above the heading, e.g. "Coverage" */
@@ -62,7 +64,7 @@ export const CitiesServed = ({
 
       <div
         ref={ref}
-        className={`container mx-auto px-6 relative z-10 transition-all duration-700 ${
+        className={`${NAV_ALIGNED} relative z-10 transition-all duration-700 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
@@ -117,7 +119,7 @@ export const CitiesServed = ({
           size="lg"
           className="mt-8 h-12 px-7 font-bold gap-2 rounded-2xl shadow-glow-sm group"
         >
-          <Link to={ctaHref}>
+          <Link to={ctaHref} state={contactAbout("call")}>
             {ctaLabel}
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Link>

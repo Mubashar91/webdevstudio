@@ -1,10 +1,10 @@
 /**
- * Page container whose edges line up with the logo and Contact button in
- * Navigation at every width.
+ * The page container. Navigation, page headers, full-width sections and the
+ * footer all use it, so their edges line up with the logo and the Contact
+ * button at every width. 85rem is a 1280px column plus 2 × 2.5rem of padding.
  *
- * Navigation nests a 1280px column inside a padded `container`, while most
- * sections use `container px-6` on its own, which starts 36px further left on
- * a wide screen. This is the same 1280px column plus the same padding, as one
- * element: 80rem + 2 × 2.5rem = 85rem.
+ * Reading columns (`container px-6 max-w-3xl`) are narrower on purpose and
+ * centre themselves. They share the px-6 below lg, where both fill the screen,
+ * so text and headings still start on the same line on phones and tablets.
  */
-export const NAV_ALIGNED = "mx-auto w-full max-w-[85rem] px-6 sm:px-8 lg:px-10";
+export const NAV_ALIGNED = "mx-auto w-full max-w-[85rem] px-6 lg:px-10";

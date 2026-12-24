@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { mkNailsBeauty } from "@/data/case-studies/mk-nails-beauty";
 import { projectPath } from "@/data/projects";
+import { contactAbout } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { FOUNDER_NAME } from "@/lib/site.config.mjs";
 
 const cityLinks = [
@@ -16,7 +18,7 @@ const regionLinkClass =
 
 export const Hero = () => (
   <section id="hero" aria-labelledby="hero-heading" className="bg-surface-deep text-white">
-    <div className="container mx-auto px-6 pb-4 pt-28 sm:px-8 sm:pt-32 lg:px-10 lg:pt-36">
+    <div className={`${NAV_ALIGNED} pb-4 pt-28 sm:pt-32 lg:pt-36`}>
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
           <div>
@@ -53,7 +55,7 @@ export const Hero = () => (
                 size="lg"
                 className="rounded-lg bg-deep-accent px-4 text-sm font-bold text-slate-950 shadow-none hover:bg-deep-accent/90 focus-visible:ring-offset-surface-deep sm:px-5"
               >
-                <Link to="/contact">
+                <Link to="/contact" state={contactAbout("call")}>
                   Book a free 30-min call
                   <ArrowRight aria-hidden="true" />
                 </Link>

@@ -4,6 +4,7 @@ import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
+import { contactAbout } from "@/lib/enquiry";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import {
@@ -79,6 +80,7 @@ const DashboardsInternalTools = () => {
           cta={{
             label: "Get a fixed quote",
             to: "/contact",
+            enquiry: "webApp",
             note: "Free 30-min call · scope agreed upfront",
           }}
         />
@@ -323,7 +325,7 @@ const DashboardsInternalTools = () => {
               Tell me what your team needs to see and what they do with it. You'll get a realistic scope and fixed price before anything starts.
             </p>
             <Button asChild size="lg" className="h-12 px-10 rounded-2xl font-bold">
-              <Link to="/contact">Get a fixed quote</Link>
+              <Link to="/contact" state={contactAbout("webApp")}>Get a fixed quote</Link>
             </Button>
             <div className="mt-8 pt-8 border-t border-border/40">
               <p className="text-sm text-muted-foreground">

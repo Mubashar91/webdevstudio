@@ -1,6 +1,7 @@
 import { ArrowRight, Award, BookOpen, CalendarClock, GitBranch } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { useState, useEffect } from "react";
 import { BLOG_INDEX } from "@/data/blog-index";
 import { STATIC_PROJECTS } from "@/data/projects";
@@ -123,7 +124,7 @@ export const Stats = () => {
     <section className="py-24 relative overflow-hidden" aria-label="Professional statistics">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/4 via-transparent to-accent/4 pointer-events-none animate-gradient" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 max-w-5xl mx-auto">
           {items.map((item, i) => {
             const tone = tones[i % tones.length];

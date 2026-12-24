@@ -4,6 +4,7 @@ import { Code2, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { SkipLink } from "./SkipLink";
 import { Button } from "./ui/button";
+import { NAV_ALIGNED } from "@/lib/layout";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -58,8 +59,8 @@ export const Navigation = () => {
         aria-label="Main navigation"
         className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${surface}`}
       >
-        <div className="container mx-auto px-6 sm:px-8 lg:px-10">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 py-3.5">
+        <div className={NAV_ALIGNED}>
+          <div className="flex items-center justify-between gap-3 py-3.5">
             <Link
               to="/"
               className={`flex shrink-0 items-center gap-2.5 rounded-md font-bold tracking-tight ${onHero ? "focus-visible:ring-offset-surface-deep" : ""}`}

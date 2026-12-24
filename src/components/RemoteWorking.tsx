@@ -40,7 +40,7 @@ const points = [
 
 export const RemoteWorking = () => (
   <section aria-labelledby="remote-working" className="py-20 border-t border-border/40">
-    <div className="container mx-auto px-6 max-w-5xl">
+    <div className="mx-auto box-content max-w-5xl px-6 lg:px-10">
       <div className="max-w-2xl mb-10">
         <h2 id="remote-working" className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
           How working remotely with me runs

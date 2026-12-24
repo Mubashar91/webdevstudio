@@ -58,14 +58,14 @@ export const BlogCard = ({ post, className = "", style }: BlogCardProps) => (
     <div className="flex flex-col flex-1 p-6">
       <PostMeta post={post} />
 
-      <h3 className="text-base font-bold mb-2 group-hover:text-primary transition-colors leading-snug">
+      <h3 className="text-balance text-lg font-bold leading-snug mb-2 group-hover:text-primary transition-colors xl:text-xl xl:leading-snug">
         <Link to={`/blogs/${post.slug}`}>{post.title}</Link>
       </h3>
-      <p className="text-muted-foreground text-sm mb-5 line-clamp-3 leading-relaxed flex-1">
+      <p className="text-muted-foreground text-sm mb-5 line-clamp-3 leading-relaxed">
         {post.excerpt}
       </p>
 
-      <Button size="sm" variant="ghost" className="w-fit h-11 md:h-9 text-xs font-bold gap-1.5 rounded-xl" asChild>
+      <Button size="sm" variant="ghost" className="mt-auto w-fit h-11 md:h-9 text-xs font-bold gap-1.5 rounded-xl" asChild>
         <Link to={`/blogs/${post.slug}`}>
           Read article
           <ArrowRight className="h-3.5 w-3.5" />

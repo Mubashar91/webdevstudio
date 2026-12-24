@@ -106,6 +106,7 @@ const WebDeveloperNicosia = () => {
             // Matches the "free 30-min call" in the meta description.
             label: "Book a free 30-min call",
             to: "/contact",
+            enquiry: "call",
             note: "Fixed price agreed before any work starts",
           }}
           footnote={

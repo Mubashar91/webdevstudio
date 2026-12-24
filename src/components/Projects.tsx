@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, ArrowRight, Layers, FolderOpen } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { CARD_IMAGE, optimizedImage } from "@/lib/images";
 import {
   API_BASE_URL,
@@ -81,7 +82,7 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
       <div className="absolute inset-0 dot-grid opacity-[0.15] pointer-events-none" />
       <div className="absolute -top-64 left-1/3 w-[800px] h-[800px] bg-primary/8 rounded-full blur-[160px] pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
         {compactHeader && (
           /* Keeps the heading outline intact when the visible section
              heading is hidden — the card <h3>s would otherwise follow
@@ -216,11 +217,11 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
                     <h3 className="text-base font-bold mb-2 group-hover:text-primary transition-colors leading-snug">
                       <Link to={detailPath}>{project.title}</Link>
                     </h3>
-                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2 leading-relaxed flex-1">
+                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2 leading-relaxed">
                       {project.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5 mb-5">
+                    <div className="mt-auto flex flex-wrap gap-1.5 mb-5">
                       {project.technologies.slice(0, 4).map((tech) => (
                         <span
                           key={tech}

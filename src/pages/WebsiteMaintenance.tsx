@@ -4,6 +4,8 @@ import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
+import { contactAbout } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import {
@@ -81,6 +83,7 @@ const WebsiteMaintenance = () => {
           cta={{
             label: "Get a free health check",
             to: "/contact",
+            enquiry: "check",
             note: "No charge · No obligation to buy a plan",
           }}
         />
@@ -119,7 +122,7 @@ const WebsiteMaintenance = () => {
                     what it takes to fix it — usually within a few hours.
                   </p>
                   <Button asChild className="h-11 rounded-xl font-bold">
-                    <Link to="/contact">Get help now</Link>
+                    <Link to="/contact" state={contactAbout("improve")}>Get help now</Link>
                   </Button>
                 </div>
               </div>
@@ -153,7 +156,7 @@ const WebsiteMaintenance = () => {
         </section>
 
         <section className="py-16 md:py-24">
-          <div className="container mx-auto px-6">
+          <div className={NAV_ALIGNED}>
             <div className="max-w-3xl mb-12">
               <h2 className="text-2xl md:text-3xl font-extrabold mb-4 tracking-tight">
                 Plans
@@ -209,7 +212,7 @@ const WebsiteMaintenance = () => {
                     variant={plan.featured ? "default" : "outline"}
                     className="w-full h-11 rounded-xl font-bold"
                   >
-                    <Link to="/contact">Start with {plan.name}</Link>
+                    <Link to="/contact" state={contactAbout("maintenance")}>Start with {plan.name}</Link>
                   </Button>
                 </div>
               ))}
@@ -402,7 +405,7 @@ const WebsiteMaintenance = () => {
               safe. No charge, and no obligation to buy a plan.
             </p>
             <Button asChild size="lg" className="h-12 px-10 rounded-2xl font-bold">
-              <Link to="/contact">Get a free health check</Link>
+              <Link to="/contact" state={contactAbout("check")}>Get a free health check</Link>
             </Button>
           </div>
         </section>

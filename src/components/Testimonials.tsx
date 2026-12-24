@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, MapPin, Quote } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { initialsOf, publishedTestimonials, type Testimonial } from "@/data/testimonials";
 
 /**
@@ -212,7 +213,7 @@ export const Testimonials = ({ prioritiseLocation }: TestimonialsProps = {}) => 
       <div className="pointer-events-none absolute inset-0 bg-surface-alt" />
       <div className="pointer-events-none absolute inset-0 dot-grid opacity-[0.12]" />
 
-      <div ref={ref} className="container relative z-10 mx-auto px-6">
+      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
         <div {...reveal(0)}>
           <div className="mx-auto mb-14 max-w-2xl text-center">
             <div className="section-label mb-5">

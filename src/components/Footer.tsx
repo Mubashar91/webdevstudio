@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Code2, Github, Linkedin, Mail, Heart, ArrowUpRight, MapPin, Phone, ExternalLink } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { CONTACT_EMAIL, TELEPHONE } from "@/lib/site.config.mjs";
 
 const navLinks = [
@@ -28,7 +29,7 @@ export const Footer = () => {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[200px]
         bg-primary/3 rounded-full blur-[100px] pointer-events-none" />
 
-      <div ref={ref} className="container mx-auto px-6 pt-16 pb-8 relative z-10">
+      <div ref={ref} className={`${NAV_ALIGNED} pt-16 pb-8 relative z-10`}>
 
         {/* Top section */}
         <div className="grid md:grid-cols-12 gap-10 mb-14">

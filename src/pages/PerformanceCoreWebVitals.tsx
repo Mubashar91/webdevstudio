@@ -4,6 +4,7 @@ import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
+import { contactAbout } from "@/lib/enquiry";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import {
@@ -79,6 +80,7 @@ const PerformanceCoreWebVitals = () => {
           cta={{
             label: "Get a free speed check",
             to: "/contact",
+            enquiry: "check",
             note: "No charge · No obligation to buy",
           }}
         />
@@ -306,7 +308,7 @@ const PerformanceCoreWebVitals = () => {
               Send me your URL and I'll tell you what's actually slow and roughly what it'd take to fix. No charge.
             </p>
             <Button asChild size="lg" className="h-12 px-10 rounded-2xl font-bold">
-              <Link to="/contact">Get a free speed check</Link>
+              <Link to="/contact" state={contactAbout("check")}>Get a free speed check</Link>
             </Button>
             <div className="mt-8 pt-8 border-t border-border/40">
               <p className="text-sm text-muted-foreground">

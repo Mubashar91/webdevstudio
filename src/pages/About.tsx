@@ -8,6 +8,7 @@ import { Skills } from "@/components/Skills";
 import { TechStack } from "@/components/TechStack";
 import { CTA } from "@/components/CTA";
 import { Footer } from "@/components/Footer";
+import { NAV_ALIGNED } from "@/lib/layout";
 import { useSEO } from "@/hooks/use-seo";
 import { breadcrumbNodeFor, canonicalPath, pageGraph, routeMeta } from "@/lib/seo";
 
@@ -41,7 +42,7 @@ const About = () => {
       <main id="main-content" className="pt-20">
         {/* This page emits BreadcrumbList JSON-LD but had no visible trail to
             match it — it's the only main page not built on PageHeader. */}
-        <div className="container mx-auto px-6 pt-8">
+        <div className={`${NAV_ALIGNED} pt-8`}>
           <Breadcrumbs items={[{ label: "About" }]} />
         </div>
 

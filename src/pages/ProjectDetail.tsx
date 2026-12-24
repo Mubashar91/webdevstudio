@@ -30,6 +30,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { CARD_IMAGE, optimizedImage, schemaImage } from "@/lib/images";
+import { contactAbout } from "@/lib/enquiry";
+import { NAV_ALIGNED } from "@/lib/layout";
 import {
   ArrowLeft,
   Github,
@@ -295,7 +297,7 @@ const ProjectDetail = () => {
             <div className="absolute -bottom-40 right-1/4 w-80 h-80 bg-accent/15 dark:bg-accent/10 rounded-full blur-3xl" />
           </div>
 
-          <div className="container mx-auto px-6 relative z-10">
+          <div className={`${NAV_ALIGNED} relative z-10`}>
             {/* These pages emit BreadcrumbList JSON-LD, but "Back to Projects"
                 is a control, not a trail — it tells you nothing about where
                 this page sits. Google wants the visible navigation to match
@@ -471,7 +473,7 @@ const ProjectDetail = () => {
           <>
             <Separator />
             <section className="py-12 bg-surface-alt">
-              <div className="container mx-auto px-6 max-w-5xl">
+              <div className="mx-auto box-content max-w-5xl px-6 lg:px-10">
                 <h2 className="text-2xl font-bold mb-8 flex items-center gap-3">
                   <ImageIcon className="h-6 w-6 text-primary" />
                   Screenshots
@@ -596,7 +598,7 @@ const ProjectDetail = () => {
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Button asChild size="lg">
-                <Link to="/contact">Book a free 30-min call</Link>
+                <Link to="/contact" state={contactAbout("call")}>Book a free 30-min call</Link>
               </Button>
               <Button variant="outline" size="lg" asChild>
                 <Link to="/projects">See all projects</Link>

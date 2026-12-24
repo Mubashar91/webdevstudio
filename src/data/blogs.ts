@@ -1,3 +1,5 @@
+import type { Enquiry } from "../lib/enquiry";
+
 /**
  * Blog content.
  *
@@ -72,6 +74,8 @@ export interface BlogPost {
     text: string;
     label: string;
     href: string;
+    /** When href is "/contact": what the form opens on. */
+    enquiry?: Enquiry;
   };
 }
 
@@ -1341,7 +1345,7 @@ const Job = new Schema({
       },
       {
         type: "p",
-        text: "If a price seems dramatically low, the usual explanation is a cheap template, which will look fine on launch day and become a constraint within a year.",
+        text: "If a price seems dramatically low, the usual explanation is a cheap template, which will look fine on launch day and become a constraint within a year. To judge the person behind the quote, see [what to look for in a web developer in Cyprus](/blogs/web-developer-cyprus-what-to-look-for).",
       },
       { type: "h2", text: "How long does a website take?" },
       {
@@ -6419,7 +6423,7 @@ updates:
       },
       {
         type: "p",
-        text: "More detail in [what a website costs in Cyprus](/blogs/website-cost-cyprus-2026).",
+        text: "More detail in [what a website costs in Cyprus](/blogs/website-cost-cyprus-2026). For choosing who builds it, see [what to look for in a web developer in Cyprus](/blogs/web-developer-cyprus-what-to-look-for).",
       },
       { type: "h2", text: "What actually moves the number" },
       {
@@ -6840,7 +6844,7 @@ compare quotes side by side.`,
       { type: "h3", text: "Cyprus — the easy case" },
       {
         type: "p",
-        text: "Cyprus is 2–3 hours behind Pakistan depending on the season. A Cypriot 9am is my 11am or midday, so we share most of a working day. For practical purposes there's no timezone problem here at all.",
+        text: "Cyprus is 2–3 hours behind Pakistan depending on the season. A Cypriot 9am is my 11am or midday, so we share most of a working day. For practical purposes there's no timezone problem here at all. [Hiring a remote developer from Cyprus](/blogs/hiring-remote-developer-cyprus) covers the rest: payment, VAT, contracts and ownership.",
       },
       { type: "h2", text: "What to set up before work starts" },
       { type: "h3", text: "1. A written scope" },
@@ -7907,7 +7911,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "Neither column is a winner. The mistake is choosing on proximity when the thing you actually needed was written clarity, or choosing on price when you needed someone who can write Greek marketing copy from scratch.",
+        text: "Neither column is a winner. The mistake is choosing on proximity when the thing you actually needed was written clarity, or choosing on price when you needed someone who can write Greek marketing copy from scratch. If remote is the way you're leaning, [hiring a remote developer from Cyprus](/blogs/hiring-remote-developer-cyprus) goes through payment, VAT and contracts.",
       },
       { type: "h2", text: "What \"EU-based\" does and doesn't mean" },
       {
@@ -8100,7 +8104,7 @@ PEOPLE
       },
       {
         type: "p",
-        text: "If in-person work is how your business actually runs, buy that deliberately and accept the cost. What I'd avoid is paying a premium for a local address you never use.",
+        text: "If in-person work is how your business actually runs, buy that deliberately and accept the cost. What I'd avoid is paying a premium for a local address you never use. [Hiring a remote developer from Cyprus](/blogs/hiring-remote-developer-cyprus) sets out what you give up and what you gain.",
       },
       { type: "h2", text: "When you should hire locally instead" },
       {
@@ -8110,7 +8114,7 @@ PEOPLE
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Stop comparing cities and start comparing scopes. Write one brief, name the languages, say explicitly who supplies the copy, and send it to everyone. The quotes that come back will differ for reasons you can actually evaluate, which is the whole point of getting three of them.",
+        text: "Stop comparing cities and start comparing scopes. Write one brief, name the languages, say explicitly who supplies the copy, and send it to everyone. The quotes that come back will differ for reasons you can actually evaluate, which is the whole point of getting three of them. [What to look for in a Cyprus web developer](/blogs/web-developer-cyprus-what-to-look-for) covers what to ask each one.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Is a website cheaper in Nicosia than Limassol?" },
@@ -8247,7 +8251,7 @@ PEOPLE
       { type: "h2", text: "When you should hire locally instead" },
       {
         type: "p",
-        text: "If a Greek or Russian version needs original marketing copy, budget for a fluent copywriter. Give that writer the approved service details and page structure before the layout is final.",
+        text: "If a Greek or Russian version needs original marketing copy, budget for a fluent copywriter. Give that writer the approved service details and page structure before the layout is final. For the build itself, [hiring a remote developer from Cyprus](/blogs/hiring-remote-developer-cyprus) weighs up local against remote.",
       },
       { type: "h2", text: "What I'd recommend" },
       {
@@ -8401,7 +8405,7 @@ PEOPLE
       { type: "h2", text: "What I'd recommend" },
       {
         type: "p",
-        text: "Test the written communication before you commit to anything. Send a short brief and read what comes back. If the reply is clear, asks the right questions, and names something that will be difficult, distance is a detail. If it's vague now, while they're trying hardest, it will not improve once the work starts.",
+        text: "Test the written communication before you commit to anything. Send a short brief and read what comes back. If the reply is clear, asks the right questions, and names something that will be difficult, distance is a detail. If it's vague now, while they're trying hardest, it will not improve once the work starts. [What to look for in a Cyprus web developer](/blogs/web-developer-cyprus-what-to-look-for) has the full checklist.",
       },
       { type: "h2", text: "Frequently asked questions" },
       { type: "h3", text: "Does hiring a developer outside Cyprus actually work?" },
@@ -9076,6 +9080,7 @@ PEOPLE
       text: "Site down right now? Send me the URL and what you're seeing. I'll tell you what's happened — usually within a few hours, no charge for the look.",
       label: "Get help now",
       href: "/contact",
+      enquiry: "improve",
     },
     content: [
       {
