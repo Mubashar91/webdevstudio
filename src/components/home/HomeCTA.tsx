@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { contactAbout } from "@/lib/enquiry";
 import { NAV_ALIGNED } from "@/lib/layout";
-import { HEADING } from "./styles";
+import { HEADING, WHITE_BUTTON } from "./styles";
 
 /** The other pages close on components/CTA.tsx. Keep the promises the same. */
 export const HomeCTA = () => (
@@ -19,11 +19,7 @@ export const HomeCTA = () => (
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button
-            asChild
-            size="lg"
-            className="bg-white px-5 text-sm font-bold text-primary shadow-none hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-primary dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90 dark:focus-visible:ring-primary dark:focus-visible:ring-offset-card sm:px-6 sm:text-base"
-          >
+          <Button asChild size="lg" className={WHITE_BUTTON}>
             <Link to="/contact" state={contactAbout("call")}>
               Book a free 30-min call
             </Link>

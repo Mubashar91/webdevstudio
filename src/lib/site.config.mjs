@@ -144,10 +144,6 @@ export const MAINTENANCE_HOURLY = 60;
  * the page's Service schema. Schema prices that contradict the visible page
  * are a structured-data violation, and the only reliable way to prevent that
  * is to have one source.
- *
- * `includedHours` is null on Essential deliberately — it has no included
- * changes, and rendering "0 hours included" invites the reader to price it
- * against the tiers that do rather than reading what it actually is.
  */
 export const MAINTENANCE_PLANS = [
   {
@@ -156,16 +152,6 @@ export const MAINTENANCE_PLANS = [
     price: 39,
     tagline: "For brochure sites that don't change often.",
     featured: false,
-    includedHours: null,
-    responseTime: null,
-    includes: [
-      "Monthly updates applied via staging",
-      "Daily off-site backups, 30-day retention",
-      "Uptime monitoring and SSL renewal",
-      "Security and malware scanning",
-      "Monthly report of work done",
-      `Content changes billed at $${MAINTENANCE_HOURLY}/hour`,
-    ],
   },
   {
     id: "standard",
@@ -173,14 +159,6 @@ export const MAINTENANCE_PLANS = [
     price: 79,
     tagline: "For business sites that change and matter.",
     featured: true,
-    includedHours: 1,
-    responseTime: "within 2 business days",
-    includes: [
-      "Everything in Essential",
-      "1 hour of content changes included each month",
-      "Quarterly Core Web Vitals check",
-      "Response within 2 business days",
-    ],
   },
   {
     id: "priority",
@@ -188,15 +166,37 @@ export const MAINTENANCE_PLANS = [
     price: 149,
     tagline: "For sites taking bookings, orders or payments.",
     featured: false,
-    includedHours: 2,
-    responseTime: "next business day",
-    includes: [
-      "Everything in Standard",
-      "2 hours of content changes included each month",
-      "Response by the next business day",
-      "Staging environment maintained for testing changes",
+  },
+];
+
+/**
+ * The rows of the plans table. `plans` has one value for each of
+ * MAINTENANCE_PLANS, in that order: true is included, false is not, and text
+ * is shown as written.
+ *
+ * Content changes on Essential say what they cost, not "0 hours included",
+ * which invites the reader to price it against the tiers that do include them.
+ */
+export const MAINTENANCE_FEATURES = [
+  {
+    name: "Content changes",
+    plans: [
+      `Billed at $${MAINTENANCE_HOURLY}/hour`,
+      "1 hour included each month",
+      "2 hours included each month",
     ],
   },
+  {
+    name: "Response",
+    plans: ["No set time", "Within 2 business days", "By the next business day"],
+  },
+  { name: "Monthly updates applied via staging", plans: [true, true, true] },
+  { name: "Daily off-site backups, 30-day retention", plans: [true, true, true] },
+  { name: "Uptime monitoring and SSL renewal", plans: [true, true, true] },
+  { name: "Security and malware scanning", plans: [true, true, true] },
+  { name: "Monthly report of work done", plans: [true, true, true] },
+  { name: "Quarterly Core Web Vitals check", plans: [false, true, true] },
+  { name: "Staging environment maintained for testing changes", plans: [false, false, true] },
 ];
 
 /**
@@ -636,7 +636,7 @@ export const ROUTES = [
     path: "/services/website-maintenance",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-08-16",
+    lastmod: "2026-12-25",
     title: "Website Maintenance NZ — Fixed Monthly Plans | WebDevStudio",
     description:
       "Monthly website maintenance for NZ businesses — updates, backups, security and uptime monitoring. Fixed price, no lock-in contract, cancel anytime.",
