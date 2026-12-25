@@ -12,6 +12,8 @@ export interface CitiesServedProps {
   heading: string;
   /** One or two sentences under the heading */
   intro: string;
+  /** Second paragraph, for work the reader can go and look at */
+  proof?: string;
   /** City names in the order you want them read */
   cities: string[];
   /**
@@ -47,6 +49,7 @@ export const CitiesServed = ({
   eyebrow = "Coverage",
   heading,
   intro,
+  proof,
   cities,
   cityLinks,
   note,
@@ -83,6 +86,12 @@ export const CitiesServed = ({
         <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-2xl">
           {intro}
         </p>
+
+        {proof && (
+          <p className="mt-4 text-muted-foreground text-base md:text-lg leading-relaxed max-w-2xl">
+            {proof}
+          </p>
+        )}
 
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {cities.map((city) => {

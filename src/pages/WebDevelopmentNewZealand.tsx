@@ -102,7 +102,7 @@ const WebDevelopmentNewZealand = () => {
       <Navigation />
       <main id="main-content" className="pt-20">
         <PageHeader
-          title="Websites & Web Apps for"
+          title="Web Developer for"
           highlight="New Zealand Businesses"
           description="Fixed-price business websites and custom web applications, delivered remotely with NZD invoicing, scheduled morning calls, and written progress updates."
           breadcrumbs={[{ label: "New Zealand" }]}
@@ -110,6 +110,9 @@ const WebDevelopmentNewZealand = () => {
         <LocationHighlights
           aboveFold
           countryName="New Zealand"
+          title="Hire a freelance web developer"
+          highlight="for your NZ business"
+          intro="I'm a freelance web developer, working entirely online with clients around the world, including New Zealand."
           valueProps={valueProps}
           industries={industries}
           faqs={faqs}

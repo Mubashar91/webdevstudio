@@ -25,6 +25,8 @@ export interface GeoGraph {
   cities: string[];
   heading: string;
   intro: string;
+  /** Second paragraph: work in these cities that the reader can check. */
+  proof?: string;
   note: string;
 }
 
@@ -47,9 +49,11 @@ export const nzGeo: GeoGraph = {
 export const cyGeo: GeoGraph = {
   country: "Cyprus",
   cities: ["Limassol", "Nicosia", "Larnaca", "Paphos", "Famagusta"],
-  heading: "Cities I work with across Cyprus",
+  heading: "Web design in Larnaca, Famagusta, Paphos, Limassol and Nicosia",
   intro:
     "I work remotely with businesses across Cyprus — Limassol, Nicosia, Larnaca, Paphos and Famagusta. A 2–3 hour time zone gap means genuine live overlap most afternoons, so it feels closer to working with someone locally than a typical offshore arrangement.",
+  proof:
+    "In Larnaca and Nicosia you can see my work for yourself: MK Nails & Beauty has a salon in both cities, and I built their website. When you compare website developers in Cyprus, ask each one for a live site like that.",
   note: "Fixed-price quotes in EUR or USD, with the scope and the number agreed before any work starts.",
 };
 

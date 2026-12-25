@@ -95,9 +95,9 @@ const WebDeveloperNicosia = () => {
       <Navigation />
       <main id="main-content" className="pt-20">
         <PageHeader
-          title="Web Design in Nicosia —"
-          highlight="Fixed-Price Websites"
-          description="Web design in Nicosia without the studio overhead — fast, mobile-first websites at a fixed price agreed before work starts, with a real working overlap most afternoons."
+          title="Web Developer & Web Design in"
+          highlight="Nicosia"
+          description="A web developer for Nicosia businesses, without the studio overhead: fast, mobile-first websites at a fixed price agreed before work starts, with a real working overlap most afternoons."
           breadcrumbs={[
             { label: "Cyprus", href: "/web-development-cyprus" },
             { label: "Nicosia" },
@@ -136,7 +136,7 @@ const WebDeveloperNicosia = () => {
               Built for a Nicosia business
             </p>
             <h2 className="text-2xl md:text-3xl font-bold mb-6">
-              A Nicosia site you can open right now
+              Web development in Nicosia: a site you can open right now
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-8">
               MK Nails &amp; Beauty runs branches in Nicosia and Larnaca. The
@@ -168,7 +168,7 @@ const WebDeveloperNicosia = () => {
         <section className="py-16">
           <div className="container mx-auto px-6 max-w-3xl">
             <h2 className="text-2xl md:text-3xl font-bold mb-6">
-              Why hire someone who isn&apos;t in Nicosia
+              Why hire a web developer who isn&apos;t in Nicosia
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
               It&apos;s the fair question, so here are the real answers. You

@@ -381,6 +381,13 @@ export const CYPRUS_FAQS = [
     answer:
       "A single web developer. WebDevStudio is my own practice, so instead of a web development company with account managers, you work directly with the person writing the code. That is most of why the price is lower than a Cyprus studio's. If your project needs a team working in parallel, a larger company is the better fit, and I'll tell you so.",
   },
+  {
+    question: "Do you work with WordPress?",
+    answer:
+      "Yes. I maintain WordPress sites, where every plugin is third-party code that needs patching. I also maintain custom React and Node builds.",
+    // For the visible answer only; faqNode() reads the question and the answer.
+    link: { words: "maintain WordPress sites", to: "/services/website-maintenance" },
+  },
 ];
 
 /**
@@ -637,7 +644,9 @@ export const ROUTES = [
     priority: "0.8",
     changefreq: "monthly",
     lastmod: "2026-12-25",
-    title: "Website Maintenance NZ — Fixed Monthly Plans | WebDevStudio",
+    // No "|" in this title, so the breadcrumb fallback would use all of it.
+    crumbLabel: "Website Maintenance",
+    title: `Website Maintenance Plans NZ — From NZ$${MAINTENANCE_PLANS[0].price} a Month`,
     description:
       "Monthly website maintenance for NZ businesses — updates, backups, security and uptime monitoring. Fixed price, no lock-in contract, cancel anytime.",
     faqs: MAINTENANCE_FAQS,
@@ -722,10 +731,9 @@ export const ROUTES = [
     path: "/web-development-new-zealand",
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-10-03",
-    // No "|" in this title, so the breadcrumb fallback would use all of it.
+    lastmod: "2026-12-25",
     crumbLabel: "New Zealand",
-    title: "Web Development New Zealand | Fixed-Price Websites",
+    title: "Web Developer NZ | Fixed-Price Web Development New Zealand",
     // Names the main centres, because Search Console showed geo queries
     // ("web developer nicosia", "react developers hamilton") are what this
     // site actually surfaces for. Price stays $900 to match SERVICE_PACKAGES
@@ -738,7 +746,7 @@ export const ROUTES = [
     path: "/web-development-cyprus",
     priority: "0.85",
     changefreq: "monthly",
-    lastmod: "2026-12-12",
+    lastmod: "2026-12-25",
     // Leads with "web development" / "web developer". Search Console (3 months
     // to 2026-12-10) shows this page's impressions come from "web development
     // cyprus" (370), "web developers cyprus" (329), "web development in
@@ -774,16 +782,16 @@ export const ROUTES = [
   {
     // Cyprus city page, nested under /web-development-cyprus. Unlike Auckland,
     // this one has genuine per-city substance: MK Nails & Beauty is a Nicosia
-    // client with a live, public site. Retargeted 2026-11 from "web developer
-    // nicosia" (page 1 is job boards, ~0 searches) to "web design nicosia".
-    // The URL is unchanged on purpose — only the title, H1 and copy moved.
+    // client with a live, public site. Targets "web developer nicosia" first
+    // (page 1 in Cyprus, position 8.7 in December 2026), then "web design
+    // nicosia". The 2026-12-12 copy had dropped "web developer" altogether.
     path: "/web-developer-nicosia",
     priority: "0.8",
     changefreq: "monthly",
-    lastmod: "2026-12-12",
+    lastmod: "2026-12-25",
     crumbLabel: "Nicosia",
-    title: "Web Design Nicosia — Fixed-Price Websites | WebDevStudio",
-    description: `Fast, mobile-first websites for Nicosia businesses at a fixed price from €${CYPRUS_EUR_FROM}. Remote, English-speaking, live in 2–3 weeks. Free 30-min call.`,
+    title: "Web Developer & Web Design Nicosia — Fixed Prices",
+    description: `Web developer for Nicosia businesses: fast, mobile-first websites at a fixed price from €${CYPRUS_EUR_FROM}. Remote, English-speaking, live in 2–3 weeks. Free 30-min call.`,
     faqs: NICOSIA_FAQS,
   },
   {

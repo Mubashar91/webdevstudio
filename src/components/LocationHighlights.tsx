@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { LucideIcon, HelpCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { INLINE_LINK } from "@/components/home/styles";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import { NAV_ALIGNED } from "@/lib/layout";
 import {
@@ -18,10 +20,16 @@ export interface LocationValueProp {
 export interface LocationFAQ {
   question: string;
   answer: string;
+  /** Turns these words of the answer into a link. The FAQ schema stays plain text. */
+  link?: { words: string; to: string };
 }
 
 interface LocationHighlightsProps {
   countryName: string;
+  title: string;
+  /** End of the title, in the accent colour. */
+  highlight: string;
+  intro: string;
   valueProps: LocationValueProp[];
   industries: string[];
   faqs: LocationFAQ[];
@@ -40,8 +48,25 @@ interface LocationHighlightsProps {
   aboveFold?: boolean;
 }
 
+const Answer = ({ answer, link }: LocationFAQ) => {
+  if (!link) return <>{answer}</>;
+  const [before, after] = answer.split(link.words);
+  return (
+    <>
+      {before}
+      <Link to={link.to} className={INLINE_LINK}>
+        {link.words}
+      </Link>
+      {after}
+    </>
+  );
+};
+
 export const LocationHighlights = ({
   countryName,
+  title,
+  highlight,
+  intro,
   valueProps,
   industries,
   faqs,
@@ -67,12 +92,10 @@ export const LocationHighlights = ({
         >
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold mb-4 tracking-tight">
-              Why {countryName} Businesses{" "}
-              <span className="text-primary">Work With Me</span>
+              {title} <span className="text-primary">{highlight}</span>
             </h2>
             <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-              A remote React &amp; MERN stack developer, working entirely online with
-              clients around the world — including {countryName}.
+              {intro}
             </p>
           </div>
 
@@ -137,7 +160,7 @@ export const LocationHighlights = ({
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent forceMount className="text-muted-foreground leading-relaxed">
-                  {faq.answer}
+                  <Answer {...faq} />
                 </AccordionContent>
               </AccordionItem>
             ))}

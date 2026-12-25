@@ -111,7 +111,7 @@ const WebDevelopmentCyprus = () => {
             to: "/contact",
             note: "Work directly with your developer. Scope agreed before work starts.",
           }}
-          footnote="Working remotely from Pakistan, with a 2–3 hour time difference from Cyprus."
+          footnote="Working remotely from Pakistan for businesses in every part of Cyprus, with a 2–3 hour time difference."
         />
         <section aria-labelledby="cyprus-offer" className="py-12 md:py-16 border-b border-border/40">
           <div className={`${NAV_ALIGNED} grid lg:grid-cols-2 gap-10 lg:gap-14 items-start`}>
@@ -173,6 +173,9 @@ const WebDevelopmentCyprus = () => {
         </section>
         <LocationHighlights
           countryName="Cyprus"
+          title="Why hire me instead of"
+          highlight="web developers in Cyprus?"
+          intro="A remote React & MERN stack developer, working entirely online with clients around the world — including Cyprus."
           valueProps={valueProps}
           industries={industries}
           faqs={faqs}
@@ -180,6 +183,7 @@ const WebDevelopmentCyprus = () => {
           <CitiesServed
             heading={cyGeo.heading}
             intro={cyGeo.intro}
+            proof={cyGeo.proof}
             cities={cyGeo.cities}
             // Nicosia and Limassol have their own pages, so they link rather
             // than sitting as plain text. Larnaca and the rest stay plain
@@ -195,7 +199,12 @@ const WebDevelopmentCyprus = () => {
         {/* Keep the full service set visible here; the maintenance card carries
             its own clearly labelled NZD pricing so it cannot be mistaken for
             the EUR/USD project pricing below. */}
-        <ServicesSection />
+        <ServicesSection
+          intro={{
+            heading: "Website development services in Cyprus",
+            text: "Custom website development for small businesses: from a simple business website to a full web application. One website developer does all the work, for a fixed price.",
+          }}
+        />
         <Pricing
           showMaintenance={false}
           marketContext={

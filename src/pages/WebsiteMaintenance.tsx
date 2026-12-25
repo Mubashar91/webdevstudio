@@ -182,7 +182,7 @@ const WebsiteMaintenance = () => {
               doesn't jump when the web font replaces the fallback. */}
           <h1 className="text-[clamp(1.5rem,calc((100vw-3rem)/11),4.5rem)] font-extrabold leading-[1.05] tracking-[-0.035em]">
             Website Maintenance <br />
-            for <span className="text-primary">NZ Businesses</span>
+            Plans for <span className="text-primary">NZ Businesses</span>
           </h1>
           <div className="mt-5 flex flex-col gap-x-16 gap-y-6 md:mt-7 lg:flex-row lg:items-end lg:justify-between">
             <p className="max-w-[36rem] text-pretty leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">
@@ -204,7 +204,7 @@ const WebsiteMaintenance = () => {
         <section className={`${NAV_ALIGNED} py-14 md:py-20`}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
             <h2 id="plans" className={HEADING}>
-              Plans
+              Website maintenance plans
             </h2>
             <p className="text-sm text-muted-foreground md:text-base">
               All prices NZD, excluding GST. Month to month — no contract, cancel anytime.
@@ -338,6 +338,14 @@ const WebsiteMaintenance = () => {
               </div>
             </div>
           </div>
+        </section>
+
+        <section className={`${NAV_ALIGNED} ${SPLIT} pt-16 md:pt-24`}>
+          <h2 className={HEADING}>WordPress website maintenance</h2>
+          <p className="max-w-[46rem] text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">
+            WordPress is where maintenance matters most: every plugin is third-party code that needs
+            patching on someone else's schedule. The plans above cover WordPress sites too.
+          </p>
         </section>
 
         <section className={`${NAV_ALIGNED} ${SPLIT} py-16 md:py-24`}>

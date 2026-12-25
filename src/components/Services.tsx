@@ -15,11 +15,14 @@ interface ServicesProps {
   aboveFold?: boolean;
   /** Whether to show the maintenance card. */
   showMaintenance?: boolean;
+  /** Visible heading and text above the cards. Without it the heading is for screen readers only. */
+  intro?: { heading: string; text: string };
 }
 
 export const Services = ({
   aboveFold = false,
   showMaintenance = true,
+  intro,
 }: ServicesProps) => {
   const [ref, isVisible] = useIntersectionObserver({
     threshold: 0.05,
@@ -39,7 +42,18 @@ export const Services = ({
 
         {/* Keeps the heading outline intact: the card <h3>s would otherwise
             follow the page <h1> directly and skip a level. */}
-        <h2 className="sr-only">Web development services</h2>
+        {intro ? (
+          <div className="mb-12">
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 max-w-3xl">
+              {intro.heading}
+            </h2>
+            <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-2xl">
+              {intro.text}
+            </p>
+          </div>
+        ) : (
+          <h2 className="sr-only">Web development services</h2>
+        )}
 
         {/* Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">

@@ -1050,7 +1050,7 @@ const Job = new Schema({
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=450&fit=crop",
     category: "Pricing",
     publishedAt: "2026-08-07",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-25",
     tags: ["Website Cost", "New Zealand", "Small Business"],
     content: [
       {
@@ -1230,6 +1230,10 @@ const Job = new Schema({
       {
         type: "p",
         text: "For a fixed-price example and what's included, see the [web development options for New Zealand businesses](/web-development-new-zealand).",
+      },
+      {
+        type: "p",
+        text: "In Auckland? See how I work as a [web developer for Auckland businesses](/web-developer-auckland).",
       },
     ],
   },
@@ -3069,7 +3073,7 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
   },
   {
     slug: "website-redesign-cost-new-zealand",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-25",
     // 43 chars, so withBrand() still fits the brand inside 62.
     title: "Website Redesign Cost in New Zealand (2026)",
     excerpt:
@@ -3285,6 +3289,10 @@ _dmarc.example.com.  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@example.com; pct=1
       {
         type: "p",
         text: "Still deciding whether a redesign is the right move? [Should you fix your website or build a new one](/blogs/fix-or-rebuild-website) works through that decision. If a rebuild is in scope, see [web design and development in New Zealand](/web-development-new-zealand) for what a fixed-price build includes.",
+      },
+      {
+        type: "p",
+        text: "In Auckland? See how I work as a [web developer for Auckland businesses](/web-developer-auckland).",
       },
     ],
   },
@@ -3768,7 +3776,7 @@ wp core verify-checksums   # flags modified core files, a common malware signal`
   },
   {
     slug: "annual-website-maintenance-costs-nz",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-25",
     title: "Annual Website Maintenance Costs in NZ (2026)",
     excerpt:
       "What a NZ website costs to keep running each year — hosting, domain, SSL, plugins, updates and support — with three annual budgets and what a plan must include.",
@@ -4017,6 +4025,10 @@ updates:
       {
         type: "p",
         text: "If you can't reach whoever built the site, start with [taking over a website from another developer](/blogs/take-over-existing-website-developer). If you're budgeting for a rebuild as well as upkeep, see [web development for New Zealand businesses](/web-development-new-zealand) for build scope and pricing.",
+      },
+      {
+        type: "p",
+        text: "In Auckland? See how I work as a [web developer for Auckland businesses](/web-developer-auckland).",
       },
     ],
   },
@@ -8003,7 +8015,7 @@ PEOPLE
       "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=800&h=450&fit=crop",
     category: "Pricing",
     publishedAt: "2026-08-15",
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-12-25",
     tags: ["Pricing", "Cyprus", "Small Business"],
     content: [
       {
@@ -8151,11 +8163,15 @@ PEOPLE
         type: "p",
         text: "For an example of a country-wide starting price, see [web design and development in Cyprus](/web-development-cyprus) and compare the included work with your city quotes.",
       },
+      {
+        type: "p",
+        text: "See how I work in each city: [web developer for Nicosia businesses](/web-developer-nicosia) and [web design in Limassol](/web-design-limassol).",
+      },
     ],
   },
   {
     slug: "cyprus-multilingual-website",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-25",
     // Search Console 2026-12: position 7.3, 17 impressions, 0 clicks. Names
     // the two languages a searcher is actually weighing.
     title: "Does Your Cyprus Website Need Greek and English?",
@@ -8292,6 +8308,10 @@ PEOPLE
       {
         type: "p",
         text: "The guide to [website development for Cyprus businesses](/web-development-cyprus) shows where translation and extra language versions fit into a website scope.",
+      },
+      {
+        type: "p",
+        text: "See how I work in each city: [web developer for Nicosia businesses](/web-developer-nicosia) and [web design in Limassol](/web-design-limassol).",
       },
     ],
   },
@@ -8458,7 +8478,7 @@ PEOPLE
     // Search Console 2026-12: position 8, 77 impressions, 0 clicks under the
     // old question-only title. The number and "costs" promise the answer.
     title: "Who Updates Your Website After Launch? 3 Options + Costs",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-25",
     excerpt:
       "You, your developer, or nobody — the three options after launch, what each costs, and the question to ask before you sign anything.",
     coverImage:
@@ -8561,6 +8581,11 @@ PEOPLE
         type: "p",
         text: "**Monthly plan.** A retainer covering updates, monitoring and small changes. Predictable, and someone's paying attention to your site rather than waiting to be asked. Worth it once you're changing things regularly or the site is generating real revenue. Not worth it for a five-page brochure site that changes twice a year.",
       },
+      { type: "h2", text: "How do I know if my web developer is actually doing the updates I'm paying for?" },
+      {
+        type: "p",
+        text: "Ask for a short report each month. It should say what was updated, on which date, and when the last backup was made. If your developer can't show you that, the updates may not be happening.",
+      },
       { type: "h2", text: "When you don't need anyone" },
       {
         type: "p",
@@ -8609,10 +8634,11 @@ PEOPLE
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=450&fit=crop",
     category: "Business",
     publishedAt: "2026-08-16",
+    updatedAt: "2026-12-25",
     tags: ["Small Business", "New Zealand", "Pricing"],
     serviceCta: {
       text: "Already decided you want one? Here's exactly what my plans cover and what they cost — fixed monthly, cancel anytime.",
-      label: "See the plans",
+      label: "See my website maintenance plans",
       href: "/services/website-maintenance",
     },
     content: [
