@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Github, ArrowRight, Layers, FolderOpen } from "lucide-react";
+import { ExternalLink, Github, ArrowRight, Layers } from "lucide-react";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import { NAV_ALIGNED } from "@/lib/layout";
 import { CARD_IMAGE, optimizedImage } from "@/lib/images";
@@ -32,7 +32,6 @@ const FILTERS: { value: ProjectType | "all"; label: string }[] = [
 ];
 
 interface ProjectsProps {
-  compactHeader?: boolean;
   /**
    * Set on /projects, where this section sits directly under the page header
    * and the first card cover is the LCP element. See `initialVisible` in
@@ -41,7 +40,7 @@ interface ProjectsProps {
   aboveFold?: boolean;
 }
 
-export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsProps) => {
+export const Projects = ({ aboveFold = false }: ProjectsProps) => {
   const [filter, setFilter] = useState<ProjectType | "all">("all");
   const [projects, setProjects] = useState<Project[]>(STATIC_PROJECTS);
   // false, not true: STATIC_PROJECTS is already populated on the first render,
@@ -77,34 +76,15 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
   }, []);
 
   return (
-    <section id="projects" className={`relative overflow-hidden ${compactHeader ? "py-24" : "py-32"}`}>
+    <section id="projects" className="relative overflow-hidden py-24">
       <div className="absolute inset-0 bg-surface-alt pointer-events-none" />
       <div className="absolute inset-0 dot-grid opacity-[0.15] pointer-events-none" />
       <div className="absolute -top-64 left-1/3 w-[800px] h-[800px] bg-primary/8 rounded-full blur-[160px] pointer-events-none" />
 
       <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
-        {compactHeader && (
-          /* Keeps the heading outline intact when the visible section
-             heading is hidden — the card <h3>s would otherwise follow
-             the page <h1> directly and skip a level. */
-          <h2 className="sr-only">Selected projects</h2>
-        )}
-
-        {!compactHeader && (
-          <div className={`text-center mb-12 md:mb-20 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-            <div className="section-label mb-5 md:mb-8">
-              <FolderOpen className="h-5 w-5" />
-              Portfolio
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 md:mb-6 tracking-tight">
-              Featured{" "}
-              <span className="text-primary">Projects</span>
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-              A curated selection of web applications showcasing expertise in modern technologies and real-world problem solving.
-            </p>
-          </div>
-        )}
+        {/* Keeps the heading outline intact: the card <h3>s would otherwise
+            follow the page <h1> directly and skip a level. */}
+        <h2 className="sr-only">Selected projects</h2>
 
         {/* flex-wrap, not inline-flex: five px-6 pills measure ~550px, so on a
             375px screen the row overflowed its centred container on both sides
@@ -155,9 +135,6 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
               // discovery until layout resolved — a measured ~317ms of pure
               // delay added to that page's own LCP. Cards further down keep
               // lazy loading, which is what the attribute is actually for.
-              // Only when the grid itself is above the fold: on the homepage it
-              // sits far below the hero, and eager/high-priority covers there
-              // competed with the hero image (the mobile LCP) for bandwidth.
               const isAboveFold = aboveFold && i < 2;
 
               return (
@@ -262,22 +239,6 @@ export const Projects = ({ compactHeader = false, aboveFold = false }: ProjectsP
                 </article>
               );
             })}
-          </div>
-        )}
-
-        {/* Homepage only. `compactHeader` is set exactly where this section is
-            already the whole page (/projects), and there "Browse All Projects"
-            pointed at the URL the visitor was standing on — a dead end at the
-            bottom of the portfolio. The page's own CTA follows immediately
-            after, so nothing needs to replace it. */}
-        {!loading && !compactHeader && filtered.length > 0 && (
-          <div className={`text-center mt-10 md:mt-12 transition-all duration-700 delay-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-            <Link to="/projects">
-              <Button variant="outline" size="lg" className="px-10 h-12 border-border/55 hover:border-primary/45 hover:bg-primary/5 font-bold group gap-2.5 rounded-2xl shadow-card">
-                Browse All Projects
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1.5 transition-transform duration-200" />
-              </Button>
-            </Link>
           </div>
         )}
       </div>

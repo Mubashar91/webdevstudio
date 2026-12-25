@@ -1,20 +1,6 @@
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
+import { TECH_STACK } from "@/data/tech-stack";
 import { NAV_ALIGNED } from "@/lib/layout";
-
-const techs = [
-  { name: "React",      icon: "⚛️",  cat: "Frontend" },
-  { name: "Next.js",    icon: "▲",   cat: "Frontend" },
-  { name: "TypeScript", icon: "TS",  cat: "Language" },
-  { name: "Node.js",    icon: "🟢",  cat: "Backend" },
-  { name: "Express",    icon: "⚡",  cat: "Backend" },
-  { name: "MongoDB",    icon: "🍃",  cat: "Database" },
-  { name: "PostgreSQL", icon: "🐘",  cat: "Database" },
-  { name: "Redis",      icon: "🔴",  cat: "Cache" },
-  { name: "Docker",     icon: "🐳",  cat: "DevOps" },
-  { name: "AWS",        icon: "☁️",  cat: "Cloud" },
-  { name: "GraphQL",    icon: "◈",   cat: "API" },
-  { name: "Tailwind",   icon: "🎨",  cat: "Styling" },
-];
 
 export const TechStack = () => {
   const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 });
@@ -37,7 +23,7 @@ export const TechStack = () => {
 
         {/* Grid */}
         <div className="grid grid-cols-4 sm:grid-cols-6 gap-4 md:gap-5 max-w-5xl mx-auto">
-          {techs.map((t, i) => (
+          {TECH_STACK.map((t, i) => (
             <div
               key={t.name}
               className={`tilt-card group flex flex-col items-center justify-center gap-3 p-5 rounded-2xl

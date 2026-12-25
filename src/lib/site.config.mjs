@@ -613,7 +613,7 @@ export const ROUTES = [
     path: "/",
     priority: "1.0",
     changefreq: "weekly",
-    lastmod: "2026-12-12",
+    lastmod: "2026-12-25",
     title: "Web Developer for Small Businesses | WebDevStudio",
     description:
       "Fast, conversion-focused websites and web apps. Fixed scope, fixed price — from $900. Remote developer serving NZ, Cyprus and worldwide.",

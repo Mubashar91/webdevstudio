@@ -1,74 +1,53 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen } from "lucide-react";
-import { BlogCard } from "@/components/BlogCard";
-import { Button } from "@/components/ui/button";
-import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
-import { NAV_ALIGNED } from "@/lib/layout";
+import { SectionHeading } from "@/components/home/SectionHeading";
+import { CARD, CARD_LINK } from "@/components/home/styles";
 import { POSTS_BY_NEWEST } from "@/data/blog-index";
+import { TECH_STACK } from "@/data/tech-stack";
+import { NAV_ALIGNED } from "@/lib/layout";
 
-/** Homepage teaser. The full listing on /blogs is BlogArchive. */
-export const Blogs = () => {
-  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.05 });
-  // Newest first — the three most recent posts, not the three that happen to
-  // sit at the top of BLOG_POSTS.
-  const posts = POSTS_BY_NEWEST.slice(0, 3);
+/** Homepage teaser: the three newest guides. The full listing on /blogs is BlogArchive. */
+export const Blogs = () => (
+  <section id="blog" className="scroll-mt-16 pb-10 pt-16 md:pb-14 md:pt-24">
+    <div className={NAV_ALIGNED}>
+      {/* The link names the full count, so the three cards read as a sample of
+          the archive that the number strip counts. */}
+      <SectionHeading
+        label="Free guides"
+        title="Straight answers on cost & care"
+        link={{ to: "/blogs", text: `View all ${POSTS_BY_NEWEST.length} guides` }}
+      />
 
-  return (
-    <section id="blog" className="relative overflow-hidden py-28">
-      <div className="absolute inset-0 bg-surface-alt pointer-events-none" />
-      <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
-
-      <div ref={ref} className={`${NAV_ALIGNED} relative z-10`}>
-          <div
-            className={`text-center mb-16 transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
+      <ul className="grid gap-5 md:grid-cols-3">
+        {POSTS_BY_NEWEST.slice(0, 3).map((post) => (
+          <li
+            key={post.slug}
+            className={`${CARD} relative p-6 transition-colors hover:border-primary/50`}
           >
-            <div className="section-label mb-8">
-              <BookOpen className="h-5 w-5" />
-              Insights
-            </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">
-              Latest{" "}
-              <span className="text-primary">Blog Posts</span>
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-              Practical guides on website costs, hiring a developer, and getting more from your business website.
-            </p>
-          </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posts.map((post, i) => (
-            <BlogCard
-              key={post.slug}
-              post={post}
-              className={isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}
-              style={{ transitionDelay: `${i * 80}ms` }}
-            />
-          ))}
-        </div>
-
-          <div
-            className={`text-center mt-14 transition-all duration-700 delay-300 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
-          >
-            {/* Names the full count, so the three cards above read as a
-                sample of the archive the stats tile counts. asChild, because
-                a <button> inside an <a> is invalid interactive nesting. */}
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="px-10 h-12 border-border/55 hover:border-primary/45 hover:bg-primary/5 font-bold gap-2.5 rounded-2xl"
-            >
-              <Link to="/blogs">
-                View all {POSTS_BY_NEWEST.length} guides
-                <ArrowRight className="h-4 w-4" />
+            <p className="text-sm text-muted-foreground">{post.readTime}</p>
+            <h3 className="mt-2 text-balance text-lg leading-snug">
+              <Link to={`/blogs/${post.slug}`} className={CARD_LINK}>
+                {post.title}
               </Link>
-            </Button>
-          </div>
+            </h3>
+          </li>
+        ))}
+      </ul>
+
+      {/* Labelled, because on their own under the guides these look like topics
+          to filter by. Not a heading: it isn't part of the guides. */}
+      <div className="mt-8 flex flex-col gap-x-5 gap-y-3 lg:flex-row lg:items-center">
+        <p id="home-tech" className="shrink-0 text-sm font-semibold">Technologies I work with</p>
+        <ul aria-labelledby="home-tech" className="flex flex-wrap gap-2">
+          {TECH_STACK.map(({ name }) => (
+            <li
+              key={name}
+              className="inline-flex min-h-8 items-center rounded-full border border-border bg-card px-3 text-sm text-muted-foreground"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

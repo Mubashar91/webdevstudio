@@ -82,7 +82,7 @@ const Services = () => {
             </>
           }
         />
-        <ServicesSection compactHeader aboveFold />
+        <ServicesSection aboveFold />
         <Pricing />
         <Process />
         <Testimonials />

@@ -64,7 +64,7 @@ const Projects = () => {
             note: "Free 30-min call · Fixed quote before work starts",
           }}
         />
-        <ProjectsSection compactHeader aboveFold />
+        <ProjectsSection aboveFold />
         <CTA />
       </main>
       <Footer />

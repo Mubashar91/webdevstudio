@@ -195,7 +195,7 @@ const WebDevelopmentCyprus = () => {
         {/* Keep the full service set visible here; the maintenance card carries
             its own clearly labelled NZD pricing so it cannot be mistaken for
             the EUR/USD project pricing below. */}
-        <ServicesSection compactHeader />
+        <ServicesSection />
         <Pricing
           showMaintenance={false}
           marketContext={

@@ -6,15 +6,8 @@ import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
 import { SERVICE_PACKAGES } from "@/lib/seo";
 import { MAINTENANCE_PLANS } from "@/lib/site.config.mjs";
 import { STATIC_PROJECTS } from "@/data/projects";
-import { contactAbout, type Enquiry } from "@/lib/enquiry";
+import { contactAbout, PACKAGE_ENQUIRY } from "@/lib/enquiry";
 import { NAV_ALIGNED } from "@/lib/layout";
-
-/** What the contact form opens on for each package. */
-const PACKAGE_ENQUIRY: Record<string, Enquiry> = {
-  landing: "website",
-  webapp: "webApp",
-  retainer: "maintenance",
-};
 
 /** Resolves a package's `proofSlug` against real case-study data — see the
  *  matching helper in components/Services.tsx for why this throws. */
@@ -66,10 +59,6 @@ export const Pricing = ({
 
   return (
     <section id="pricing" className="py-24 relative overflow-hidden">
-      {/* No alt band here. On the homepage this sits between Projects and
-          Blogs, which are both alt — three identical bands in a row merged
-          into one undifferentiated slab. Alternating base/alt gives the page
-          its rhythm. */}
       <div className="absolute inset-0 dot-grid opacity-[0.12] pointer-events-none" />
       <div className="absolute top-0 right-1/4 w-[520px] h-[520px] bg-primary/4 rounded-full blur-[130px] pointer-events-none" />
 

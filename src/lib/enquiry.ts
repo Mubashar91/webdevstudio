@@ -49,6 +49,13 @@ export const ENQUIRIES = {
 
 export type Enquiry = keyof typeof ENQUIRIES;
 
+/** What the form opens on for each package, by its id in SERVICE_PACKAGES. */
+export const PACKAGE_ENQUIRY: Record<string, Enquiry> = {
+  landing: "website",
+  webapp: "webApp",
+  retainer: "maintenance",
+};
+
 /**
  * State for a link to the contact page:
  * `<Link to="/contact" state={contactAbout("check")}>`.

@@ -25,32 +25,15 @@ const currentState = (pathname: string, to: string) => {
 };
 
 export const Navigation = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const onHero = pathname === "/" && !scrolled && !open;
-
-  useEffect(() => {
-    const syncPosition = () => setScrolled(window.scrollY > 40);
-    syncPosition();
-    window.addEventListener("scroll", syncPosition, { passive: true });
-    return () => window.removeEventListener("scroll", syncPosition);
-  }, []);
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
-  const surface = onHero
-    ? "border-white/10 bg-surface-deep text-white"
-    : open
-      ? "border-border bg-background"
-      : "border-border/70 bg-background/95 backdrop-blur-md";
-  const contactColor = onHero
-    ? "bg-deep-accent text-slate-950 hover:bg-deep-accent/90 focus-visible:ring-offset-surface-deep"
-    : "bg-primary text-primary-foreground hover:bg-primary/90";
-  const activeColor = onHero ? "text-deep-accent" : "text-primary";
-  const inactiveColor = onHero
-    ? "text-white/75 hover:text-white"
-    : "text-muted-foreground hover:text-foreground";
+  const surface = open
+    ? "border-border bg-background"
+    : "border-border/70 bg-background/95 backdrop-blur-md";
+  const contactColor = "bg-primary text-primary-foreground hover:bg-primary/90";
 
   return (
     <>
@@ -63,7 +46,7 @@ export const Navigation = () => {
           <div className="flex items-center justify-between gap-3 py-3.5">
             <Link
               to="/"
-              className={`flex shrink-0 items-center gap-2.5 rounded-md font-bold tracking-tight ${onHero ? "focus-visible:ring-offset-surface-deep" : ""}`}
+              className="flex shrink-0 items-center gap-2.5 rounded-md font-bold tracking-tight"
             >
               <span className={`flex size-9 items-center justify-center rounded-lg ${contactColor}`}>
                 <Code2 aria-hidden="true" className="size-5" />
@@ -78,8 +61,7 @@ export const Navigation = () => {
                   to={to}
                   aria-current={currentState(pathname, to)}
                   className={`flex min-h-10 items-center rounded-sm px-2.5 text-sm font-semibold transition-colors lg:px-3
-                    ${onHero ? "focus-visible:ring-offset-surface-deep" : ""}
-                    ${currentState(pathname, to) ? `${activeColor} underline decoration-2 underline-offset-8` : inactiveColor}`}
+                    ${currentState(pathname, to) ? "text-primary underline decoration-2 underline-offset-8" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   {label}
                 </Link>
@@ -87,7 +69,7 @@ export const Navigation = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              <ThemeToggle className={onHero ? "text-white hover:bg-white/10 focus-visible:ring-offset-surface-deep" : ""} />
+              <ThemeToggle />
               <Link
                 to={contactPath}
                 aria-current={pathname === contactPath ? "page" : undefined}
@@ -98,7 +80,7 @@ export const Navigation = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                className={`size-11 rounded-lg md:hidden ${onHero ? "text-white hover:bg-white/10 focus-visible:ring-offset-surface-deep" : ""}`}
+                className="size-11 rounded-lg md:hidden"
                 onClick={() => setOpen((wasOpen) => !wasOpen)}
                 aria-label="Toggle menu"
                 aria-controls="mobile-navigation"

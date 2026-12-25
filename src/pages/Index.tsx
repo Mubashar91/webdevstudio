@@ -1,14 +1,13 @@
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
-import { Services } from "@/components/Services";
-import { Projects } from "@/components/Projects";
+import { HomeStats } from "@/components/home/HomeStats";
+import { HomeTestimonials } from "@/components/home/HomeTestimonials";
+import { HomeServices } from "@/components/home/HomeServices";
+import { HomeProjects } from "@/components/home/HomeProjects";
+import { HomeRemote } from "@/components/home/HomeRemote";
+import { HomePricing } from "@/components/home/HomePricing";
+import { HomeCTA } from "@/components/home/HomeCTA";
 import { Blogs } from "@/components/Blogs";
-import { TechStack } from "@/components/TechStack";
-import { CTA } from "@/components/CTA";
-import { Pricing } from "@/components/Pricing";
-import { Testimonials } from "@/components/Testimonials";
-import { RemoteWorking } from "@/components/RemoteWorking";
 import { Footer } from "@/components/Footer";
 import { useSEO } from "@/hooks/use-seo";
 import { canonicalPath, pageGraph, routeMeta } from "@/lib/seo";
@@ -32,15 +31,15 @@ const Index = () => {
       <Navigation />
       <main id="main-content">
         <Hero />
-        <Stats />
-        <Services />
-        <Projects />
-        <Testimonials />
-        <RemoteWorking />
-        <Pricing />
+        <HomeStats />
+        {/* Shows nothing until src/data/testimonials.ts has a verified quote. */}
+        <HomeTestimonials />
+        <HomeServices />
+        <HomeProjects />
+        <HomeRemote />
+        <HomePricing />
         <Blogs />
-        <TechStack />
-        <CTA />
+        <HomeCTA />
       </main>
       <Footer />
     </div>
